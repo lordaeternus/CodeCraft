@@ -1,0 +1,9 @@
+renders/
+assets/captures/
+assets/audio/
+*.mp4
+*.webm
+*.wav
+*.mp3
+.cache/
+.debug/

@@ -1,0 +1,87 @@
+/* CodeCraft — Dark Tactical (tokens do vídeo 9:16). Valores espelham :root[data-theme='dark'] de src/web/styles.css. */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+}
+
+:root {
+  /* Dark Tactical */
+  --cc-bg: #11141d;
+  --cc-panel: #161922;
+  --cc-panel-2: #1e2330;
+  --cc-gold: #facc15;
+  --cc-gold-deep: #eab308;
+  --cc-teal: #2dd4bf;
+  --cc-green: #22c55e;
+  --cc-red: #ef4444;
+  --cc-ink: #eef2f7;
+  --cc-ink-muted: #a6b1c7;
+  --cc-shadow: #0b0d13;
+
+  /* Parchment (créditos / quadro final) */
+  --cc-parchment: #f7ecd2;
+  --cc-parchment-2: #ead8b0;
+  --cc-wood: #6b3f24;
+  --cc-wood-dark: #4d2c19;
+
+  /* Tipografia */
+  --font-pixel: 'Press Start 2P', 'Space Mono', monospace;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Safe-zone 9:16 (1080x1920): conteúdo útil */
+  --safe-x-min: 120px;
+  --safe-x-max: 888px;
+  --safe-x-max-low: 780px;     /* abaixo de y=840 (rail de ações das redes) */
+  --safe-low-from-y: 840px;
+  --safe-y-min: 288px;
+  --safe-y-max: 1248px;
+  --safe-w: 768px;             /* 888 - 120 */
+  --safe-h: 960px;             /* 1248 - 288 */
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.font-pixel { font-family: var(--font-pixel); }
+
+/* Utilitários de borda RPG */
+.rpg-border {
+  border: 4px solid var(--cc-bg);
+  box-shadow: 0 4px 0 var(--cc-shadow);
+  background: var(--cc-panel-2);
+  color: var(--cc-ink);
+}
+
+.rpg-border-gold {
+  border: 4px solid var(--cc-gold);
+  box-shadow: 0 4px 0 var(--cc-shadow);
+  background: var(--cc-panel);
+  color: var(--cc-ink);
+}
+
+.rpg-border-teal {
+  border: 4px solid var(--cc-teal);
+  box-shadow: 0 4px 0 var(--cc-shadow);
+  background: var(--cc-panel);
+  color: var(--cc-ink);
+}
+
+.rpg-border-red {
+  border: 4px solid var(--cc-red);
+  box-shadow: 0 4px 0 var(--cc-shadow);
+  background: var(--cc-panel);
+  color: var(--cc-ink);
+}
+
+/* Região segura: caixa 768x960 posicionada na safe-zone */
+.safe-zone {
+  position: absolute;
+  left: var(--safe-x-min);
+  top: var(--safe-y-min);
+  width: var(--safe-w);
+  height: var(--safe-h);
+}
