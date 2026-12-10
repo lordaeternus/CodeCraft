@@ -1,0 +1,42 @@
+[
+  {
+    "key": "hero_prop_bench",
+    "url": "assets/hero-props/bench.png",
+    "type": "sheet",
+    "width": 192,
+    "height": 64,
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frames": 3
+  },
+  {
+    "key": "hero_prop_compass",
+    "url": "assets/hero-props/compass.png",
+    "type": "sheet",
+    "width": 192,
+    "height": 64,
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frames": 3
+  },
+  {
+    "key": "hero_prop_lens",
+    "url": "assets/hero-props/lens.png",
+    "type": "sheet",
+    "width": 192,
+    "height": 64,
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frames": 3
+  },
+  {
+    "key": "hero_prop_order",
+    "url": "assets/hero-props/order.png",
+    "type": "sheet",
+    "width": 192,
+    "height": 64,
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frames": 3
+  }
+]

@@ -1,0 +1,204 @@
+{
+  "snapshotSequence": 373509,
+  "projection": {
+    "thread": {
+      "id": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "title": "Teste de pergunta e parada"
+    },
+    "turnItems": [
+      {
+        "id": "turn-item:message:mcp%3Aeeeeeeee-0000-4000-8000-000000000001",
+        "threadId": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "runId": "run:thread:mcp%3Aeeeeeeee-0000-4000-8000-000000000001:ordinal:1",
+        "nodeId": "node:run:run%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": null,
+        "nativeItemRef": null,
+        "parentItemId": null,
+        "ordinal": 1000001,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T22:22:53.026Z",
+        "completedAt": "2026-12-04T22:22:53.026Z",
+        "updatedAt": "2026-12-04T22:22:53.026Z",
+        "createdBy": "agent",
+        "creationSource": "mcp",
+        "type": "user_message",
+        "messageId": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "inputIntent": "turn_start",
+        "text": "Conteúdo de exemplo 1.",
+        "attachments": []
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:workspace-preparation%3Arun%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "threadId": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "runId": "run:thread:mcp%3Aeeeeeeee-0000-4000-8000-000000000001:ordinal:1",
+        "nodeId": "node:run:run%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": null,
+        "nativeItemRef": null,
+        "parentItemId": null,
+        "ordinal": 1000002,
+        "status": "completed",
+        "title": "Workspace ready",
+        "startedAt": "2026-12-04T22:22:53.026Z",
+        "completedAt": "2026-12-04T22:22:53.108Z",
+        "updatedAt": "2026-12-04T22:22:53.108Z",
+        "type": "command_execution",
+        "input": "Preparing workspace",
+        "outputOmitted": true,
+        "exitCode": 0
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_011ChhU4JpFVu5Dba4tDqTqt%3Athinking%3A0",
+        "threadId": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "runId": "run:thread:mcp%3Aeeeeeeee-0000-4000-8000-000000000001:ordinal:1",
+        "nodeId": "node:run:run%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253Amcp%25253Aeeeeeeee-0000-4000-8000-000000000001%253Aordinal%253A1%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_011ChhU4JpFVu5Dba4tDqTqt:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 1000003,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T22:22:57.022Z",
+        "completedAt": "2026-12-04T22:22:58.399Z",
+        "updatedAt": "2026-12-04T22:22:58.399Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 2.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_01Md5yp7S3Aqfki9g4ztB2o5",
+        "threadId": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "runId": "run:thread:mcp%3Aeeeeeeee-0000-4000-8000-000000000001:ordinal:1",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_01Md5yp7S3Aqfki9g4ztB2o5",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253Amcp%25253Aeeeeeeee-0000-4000-8000-000000000001%253Aordinal%253A1%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_01Md5yp7S3Aqfki9g4ztB2o5",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 1000004,
+        "status": "running",
+        "title": null,
+        "startedAt": "2026-12-04T22:22:58.412Z",
+        "completedAt": null,
+        "updatedAt": "2026-12-04T22:22:58.412Z",
+        "type": "dynamic_tool",
+        "toolName": "AskUserQuestion",
+        "input": {
+          "questions": [
+            {
+              "question": "Qual cor?",
+              "header": "Cor",
+              "multiSelect": false,
+              "options": [
+                {
+                  "label": "Azul",
+                  "description": "Escolher a cor azul"
+                },
+                {
+                  "label": "Verde",
+                  "description": "Escolher a cor verde"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "turn-item:runtime-request:runtime-request%3Aprovider%3AclaudeAgent%3Aprovider-turn%3Aprovider-turn%253Aprovider%253AclaudeAgent%253Anative-turn%253Aturn%25253Arun-attempt%25253Arun%25253Arun%2525253Athread%2525253Amcp%252525253Aeeeeeeee-0000-4000-8000-000000000001%2525253Aordinal%2525253A1%25253Aattempt%25253A1%3Anative-request%3Atoolu_01Md5yp7S3Aqfki9g4ztB2o5%3Aeeeeeeee-0000-4000-8000-000000000002",
+        "threadId": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "runId": "run:thread:mcp%3Aeeeeeeee-0000-4000-8000-000000000001:ordinal:1",
+        "nodeId": "node:runtime-request:runtime-request%3Aprovider%3AclaudeAgent%3Aprovider-turn%3Aprovider-turn%253Aprovider%253AclaudeAgent%253Anative-turn%253Aturn%25253Arun-attempt%25253Arun%25253Arun%2525253Athread%2525253Amcp%252525253Aeeeeeeee-0000-4000-8000-000000000001%2525253Aordinal%2525253A1%25253Aattempt%25253A1%3Anative-request%3Atoolu_01Md5yp7S3Aqfki9g4ztB2o5%3Aeeeeeeee-0000-4000-8000-000000000002",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253Amcp%25253Aeeeeeeee-0000-4000-8000-000000000001%253Aordinal%253A1%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_01Md5yp7S3Aqfki9g4ztB2o5",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 1000005,
+        "status": "waiting",
+        "title": null,
+        "startedAt": "2026-12-04T22:22:58.444Z",
+        "completedAt": null,
+        "updatedAt": "2026-12-04T22:22:58.444Z",
+        "type": "user_input_request",
+        "requestId": "runtime-request:provider:claudeAgent:provider-turn:provider-turn%3Aprovider%3AclaudeAgent%3Anative-turn%3Aturn%253Arun-attempt%253Arun%253Arun%25253Athread%25253Amcp%2525253Aeeeeeeee-0000-4000-8000-000000000001%25253Aordinal%25253A1%253Aattempt%253A1:native-request:toolu_01Md5yp7S3Aqfki9g4ztB2o5:eeeeeeee-0000-4000-8000-000000000002",
+        "questions": [
+          {
+            "id": "Qual cor?",
+            "header": "Cor",
+            "question": "Qual cor?",
+            "options": [
+              {
+                "label": "Azul",
+                "description": "Escolher a cor azul"
+              },
+              {
+                "label": "Verde",
+                "description": "Escolher a cor verde"
+              }
+            ],
+            "multiSelect": false
+          }
+        ]
+      }
+    ],
+    "subagents": [],
+    "providerTurns": [
+      {
+        "id": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253Amcp%25253Aeeeeeeee-0000-4000-8000-000000000001%253Aordinal%253A1%3Aattempt%3A1",
+        "ordinal": 1,
+        "status": "running",
+        "tokenUsage": {
+          "usedTokens": 59697,
+          "maxTokens": 1000000,
+          "inputTokens": 59407,
+          "cachedInputTokens": 0,
+          "outputTokens": 290,
+          "reasoningOutputTokens": 0,
+          "promptCacheTtlMs": 3600000,
+          "promptCacheExpiresAt": "2026-12-04T23:22:57.019Z",
+          "updatedAt": "2026-12-04T22:22:58.425Z"
+        }
+      }
+    ],
+    "runtimeRequests": [
+      {
+        "id": "runtime-request:provider:claudeAgent:provider-turn:provider-turn%3Aprovider%3AclaudeAgent%3Anative-turn%3Aturn%253Arun-attempt%253Arun%253Arun%25253Athread%25253Amcp%2525253Aeeeeeeee-0000-4000-8000-000000000001%25253Aordinal%25253A1%253Aattempt%253A1:native-request:toolu_01Md5yp7S3Aqfki9g4ztB2o5:eeeeeeee-0000-4000-8000-000000000002",
+        "kind": "user_input",
+        "status": "pending",
+        "createdAt": "2026-12-04T22:22:58.444Z"
+      }
+    ],
+    "messages": [
+      {
+        "createdBy": "agent",
+        "creationSource": "mcp",
+        "id": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "threadId": "mcp:eeeeeeee-0000-4000-8000-000000000001",
+        "runId": "run:thread:mcp%3Aeeeeeeee-0000-4000-8000-000000000001:ordinal:1",
+        "nodeId": "node:run:run%3Athread%3Amcp%253Aeeeeeeee-0000-4000-8000-000000000001%3Aordinal%3A1:root",
+        "role": "user",
+        "text": "Conteúdo de exemplo 1.",
+        "attachments": [],
+        "streaming": false,
+        "createdAt": "2026-12-04T22:22:53.026Z",
+        "updatedAt": "2026-12-04T22:22:53.026Z"
+      }
+    ]
+  },
+  "historyCursor": null,
+  "hasMoreHistory": false
+}

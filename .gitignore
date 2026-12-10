@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+assets-src/
+public/assets/ts/
+docs/shots/
+*.log
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+.codegraph/
+.playwright-mcp/
+.impeccable/
+.ruff_cache/

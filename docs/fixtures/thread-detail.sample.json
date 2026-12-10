@@ -1,0 +1,2510 @@
+{
+  "snapshotSequence": 372547,
+  "projection": {
+    "thread": {
+      "createdBy": "user",
+      "creationSource": "web",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "title": "Criar tela de login",
+      "providerInstanceId": "claudeAgent",
+      "modelSelection": {
+        "instanceId": "claudeAgent",
+        "model": "claude-fable-5-2",
+        "options": [
+          {
+            "id": "effort",
+            "value": "high"
+          },
+          {
+            "id": "fastMode",
+            "value": false
+          }
+        ]
+      },
+      "runtimeMode": "full-access",
+      "interactionMode": "default",
+      "branch": null,
+      "worktreePath": null,
+      "pullRequests": [],
+      "activeProviderThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+      "lineage": {
+        "parentThreadId": null,
+        "relationshipToParent": null,
+        "rootThreadId": "00000000-0000-4000-8000-000000000001"
+      },
+      "forkedFrom": null,
+      "createdAt": "2026-12-04T19:54:34.366Z",
+      "updatedAt": "2026-12-04T20:51:59.737Z",
+      "archivedAt": null,
+      "settledOverride": null,
+      "settledAt": null,
+      "snoozedUntil": null,
+      "snoozedAt": null,
+      "lastVisitedAt": "2026-12-04T20:49:54.148Z",
+      "opens": {},
+      "titleRegeneration": null,
+      "titleRenamed": false,
+      "deletedAt": null
+    },
+    "runs": [
+      {
+        "id": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:7",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "ordinal": 7,
+        "providerInstanceId": "claudeAgent",
+        "modelSelection": {
+          "instanceId": "claudeAgent",
+          "model": "claude-opus-5-5",
+          "options": [
+            {
+              "id": "effort",
+              "value": "high"
+            },
+            {
+              "id": "fastMode",
+              "value": false
+            }
+          ]
+        },
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "userMessageId": "00000000-0000-4000-8000-000000000022",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A7:root",
+        "activeAttemptId": "run-attempt:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A7:attempt:1",
+        "status": "completed",
+        "queuePosition": null,
+        "requestedAt": "2026-12-04T20:10:29.687Z",
+        "startedAt": "2026-12-04T20:10:29.748Z",
+        "completedAt": "2026-12-04T20:11:30.392Z",
+        "checkpointId": "checkpoint:scope:checkpoint-scope%3Athread%3A00000000-0000-4000-8000-000000000001%3Aname%3Aroot:name:7",
+        "contextHandoffId": null
+      },
+      {
+        "id": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "ordinal": 8,
+        "providerInstanceId": "claudeAgent",
+        "modelSelection": {
+          "instanceId": "claudeAgent",
+          "model": "claude-fable-5-2",
+          "options": [
+            {
+              "id": "effort",
+              "value": "high"
+            },
+            {
+              "id": "fastMode",
+              "value": false
+            }
+          ]
+        },
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "userMessageId": "00000000-0000-4000-8000-000000000023",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "activeAttemptId": "run-attempt:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:attempt:1",
+        "status": "running",
+        "queuePosition": null,
+        "requestedAt": "2026-12-04T20:36:21.397Z",
+        "startedAt": "2026-12-04T20:36:21.466Z",
+        "completedAt": null,
+        "checkpointId": null,
+        "contextHandoffId": null
+      }
+    ],
+    "attempts": [
+      {
+        "id": "run-attempt:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A7:attempt:1",
+        "nativeThreadId": "00000000-0000-4000-8000-000000000024",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:7",
+        "attemptOrdinal": 1,
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A7:root",
+        "providerInstanceId": "claudeAgent",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": null,
+        "reason": "Conteúdo de exemplo 16.",
+        "status": "completed",
+        "startedAt": "2026-12-04T20:10:29.748Z",
+        "completedAt": "2026-12-04T20:11:30.392Z",
+        "startedModes": {
+          "runtimeMode": "full-access",
+          "interactionMode": "default"
+        }
+      },
+      {
+        "id": "run-attempt:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:attempt:1",
+        "nativeThreadId": "00000000-0000-4000-8000-000000000024",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "attemptOrdinal": 1,
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerInstanceId": "claudeAgent",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": null,
+        "reason": "Conteúdo de exemplo 16.",
+        "status": "running",
+        "startedAt": "2026-12-04T20:36:21.466Z",
+        "completedAt": null,
+        "startedModes": {
+          "runtimeMode": "full-access",
+          "interactionMode": "default"
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0003",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "tool_call",
+        "status": "completed",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0003",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:24.884Z",
+        "completedAt": "2026-12-04T20:51:24.918Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0004",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "tool_call",
+        "status": "completed",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0004",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:25.384Z",
+        "completedAt": "2026-12-04T20:51:25.405Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0005",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "tool_call",
+        "status": "completed",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0005",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:26.239Z",
+        "completedAt": "2026-12-04T20:51:26.263Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0006",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "tool_call",
+        "status": "completed",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0006",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:26.265Z",
+        "completedAt": "2026-12-04T20:51:26.301Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "assistant_message",
+        "status": "completed",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0007:text:0",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:33.982Z",
+        "completedAt": "2026-12-04T20:51:33.986Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0008",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "tool_call",
+        "status": "completed",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0008",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:35.370Z",
+        "completedAt": "2026-12-04T20:51:36.503Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0009",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "tool_call",
+        "status": "completed",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0009",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:44.582Z",
+        "completedAt": "2026-12-04T20:51:45.426Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0010",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "rootNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "kind": "tool_call",
+        "status": "running",
+        "countsForRun": false,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0010",
+          "strength": "strong"
+        },
+        "runtimeRequestId": null,
+        "checkpointScopeId": null,
+        "startedAt": "2026-12-04T20:51:59.726Z",
+        "completedAt": null
+      }
+    ],
+    "subagents": [
+      {
+        "id": "node:provider:claudeAgent:native-item:task%3Aa396075925524af0b",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:1",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1:root",
+        "origin": "provider_native",
+        "createdBy": "agent",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "providerThreadId": null,
+        "childThreadId": "thread:subagent:abc0000000000002",
+        "nativeTaskRef": {
+          "driver": "claudeAgent",
+          "nativeId": "abc0000000000011",
+          "strength": "strong"
+        },
+        "prompt": "Conteúdo de exemplo 17.",
+        "title": "Pesquisar bibliotecas de formulário",
+        "model": "claude-opus-5-5",
+        "modelSelection": {
+          "instanceId": "claudeAgent",
+          "model": "claude-opus-5-5",
+          "options": [
+            {
+              "id": "effort",
+              "value": "high"
+            }
+          ]
+        },
+        "status": "completed",
+        "progress": "Running Ler arquivos de autenticação",
+        "result": "Conteúdo de exemplo 18.",
+        "startedAt": "2026-12-04T19:55:21.339Z",
+        "completedAt": "2026-12-04T19:57:18.467Z",
+        "updatedAt": "2026-12-04T19:57:18.479Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:task%3Aaee6fbe4d5b779604",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:1",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1:root",
+        "origin": "provider_native",
+        "createdBy": "agent",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "providerThreadId": null,
+        "childThreadId": "thread:subagent:abc0000000000001",
+        "nativeTaskRef": {
+          "driver": "claudeAgent",
+          "nativeId": "abc0000000000012",
+          "strength": "strong"
+        },
+        "prompt": "Conteúdo de exemplo 17.",
+        "title": "Pesquisar bibliotecas de formulário",
+        "model": "claude-opus-5-5",
+        "modelSelection": {
+          "instanceId": "claudeAgent",
+          "model": "claude-opus-5-5",
+          "options": [
+            {
+              "id": "effort",
+              "value": "high"
+            }
+          ]
+        },
+        "status": "completed",
+        "progress": "Running Ler arquivos de autenticação",
+        "result": "Conteúdo de exemplo 18.",
+        "startedAt": "2026-12-04T19:55:31.382Z",
+        "completedAt": "2026-12-04T19:57:15.821Z",
+        "updatedAt": "2026-12-04T19:57:15.837Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:task%3Aa4815ca6758b3b8c4",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:1",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1:root",
+        "origin": "provider_native",
+        "createdBy": "agent",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "providerThreadId": null,
+        "childThreadId": "thread:subagent:abc0000000000013",
+        "nativeTaskRef": {
+          "driver": "claudeAgent",
+          "nativeId": "abc0000000000014",
+          "strength": "strong"
+        },
+        "prompt": "Conteúdo de exemplo 17.",
+        "title": "Pesquisar bibliotecas de formulário",
+        "model": "claude-opus-5-5",
+        "modelSelection": {
+          "instanceId": "claudeAgent",
+          "model": "claude-opus-5-5",
+          "options": [
+            {
+              "id": "effort",
+              "value": "high"
+            }
+          ]
+        },
+        "status": "completed",
+        "progress": "Running Ler arquivos de autenticação",
+        "result": "Conteúdo de exemplo 18.",
+        "startedAt": "2026-12-04T19:55:38.775Z",
+        "completedAt": "2026-12-04T19:57:25.803Z",
+        "updatedAt": "2026-12-04T19:57:25.816Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "origin": "provider_native",
+        "createdBy": "agent",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "providerThreadId": null,
+        "childThreadId": "thread:subagent:abc0000000000015",
+        "nativeTaskRef": {
+          "driver": "claudeAgent",
+          "nativeId": "abc0000000000016",
+          "strength": "strong"
+        },
+        "prompt": "Conteúdo de exemplo 17.",
+        "title": "Pesquisar bibliotecas de formulário",
+        "model": "claude-fable-5-2",
+        "modelSelection": {
+          "instanceId": "claudeAgent",
+          "model": "claude-fable-5-2",
+          "options": [
+            {
+              "id": "effort",
+              "value": "high"
+            }
+          ]
+        },
+        "status": "completed",
+        "progress": "Running Ler arquivos de autenticação",
+        "result": "Conteúdo de exemplo 18.",
+        "startedAt": "2026-12-04T20:41:12.163Z",
+        "completedAt": "2026-12-04T20:48:57.647Z",
+        "updatedAt": "2026-12-04T20:48:57.655Z"
+      },
+      {
+        "id": "node:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "parentNodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "origin": "provider_native",
+        "createdBy": "agent",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "providerThreadId": null,
+        "childThreadId": "thread:subagent:abc0000000000017",
+        "nativeTaskRef": {
+          "driver": "claudeAgent",
+          "nativeId": "abc0000000000018",
+          "strength": "strong"
+        },
+        "prompt": "Conteúdo de exemplo 17.",
+        "title": "Pesquisar bibliotecas de formulário",
+        "model": "claude-fable-5-2",
+        "modelSelection": {
+          "instanceId": "claudeAgent",
+          "model": "claude-fable-5-2",
+          "options": [
+            {
+              "id": "effort",
+              "value": "high"
+            }
+          ]
+        },
+        "status": "running",
+        "progress": "Running Ler arquivos de autenticação",
+        "result": null,
+        "startedAt": "2026-12-04T20:41:28.722Z",
+        "completedAt": null,
+        "updatedAt": "2026-12-04T20:48:45.690Z"
+      }
+    ],
+    "providerSessions": [
+      {
+        "id": "provider-session:provider-instance:claudeAgent:thread:00000000-0000-4000-8000-000000000001:00000000-0000-4000-8000-000000000025",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "status": "ready",
+        "cwd": "C:\\ProjetosExemplo\\CodeCraft",
+        "model": "claude-fable-5-2",
+        "capabilities": {
+          "sessions": {
+            "supportsMultipleProviderThreadsPerSession": false,
+            "supportsModelSwitchInSession": true,
+            "supportsProviderSwitchingViaHandoff": true,
+            "supportsRuntimeModeSwitchInSession": false,
+            "pendingRequestsSurviveRestart": false
+          },
+          "threads": {
+            "canCreateEmptyThread": true,
+            "canReadThreadSnapshot": false,
+            "canRollbackThread": true,
+            "canForkThread": true,
+            "canForkFromTurn": true,
+            "canForkWhileSourceRunning": true,
+            "canForkFromSubagentThread": false,
+            "exposesNativeThreadId": true
+          },
+          "turns": {
+            "exposesNativeTurnId": false,
+            "emitsTurnStarted": true,
+            "emitsTurnCompleted": true,
+            "supportsInterrupt": true,
+            "supportsNativeResume": true,
+            "supportsActiveSteering": true,
+            "activeSteeringInterruptsTools": false,
+            "supportsSteeringByInterruptRestart": false,
+            "supportsQueuedMessages": true,
+            "terminalStatusQuality": "strong"
+          },
+          "streaming": {
+            "streamsAssistantText": true,
+            "streamsReasoning": true,
+            "streamsToolOutput": false,
+            "streamsPlanText": false,
+            "emitsMessageCompleted": true
+          },
+          "tools": {
+            "exposesToolItemIds": true,
+            "emitsToolStarted": true,
+            "emitsToolCompleted": true,
+            "emitsToolOutput": true,
+            "supportsMcpTools": true,
+            "supportsDynamicToolCallbacks": true,
+            "supportsBackgroundWait": true
+          },
+          "approvals": {
+            "supportsCommandApproval": true,
+            "supportsFileReadApproval": true,
+            "supportsFileChangeApproval": true,
+            "supportsApplyPatchApproval": false,
+            "approvalsHaveNativeRequestIds": true,
+            "approvalCallbacksAreLiveOnly": true,
+            "approvalsCanOriginateFromSubagents": false
+          },
+          "planning": {
+            "emitsPlanUpdated": true,
+            "emitsTodoList": true,
+            "emitsProposedPlan": true,
+            "supportsStructuredQuestions": true,
+            "planDeltasHaveItemIds": false
+          },
+          "subagents": {
+            "supportsSubagents": true,
+            "exposesSubagentThreadIds": false,
+            "emitsSubagentLifecycle": true,
+            "canWaitForSubagents": false,
+            "canCloseSubagents": false,
+            "canForkSubagentThread": false
+          },
+          "context": {
+            "acceptsSystemContext": true,
+            "acceptsDeveloperContext": true,
+            "acceptsSyntheticUserContext": true,
+            "canGenerateSummaries": true,
+            "canConsumeHandoffSummaries": true,
+            "supportsDeltaHandoff": true,
+            "supportsFullThreadHandoff": true,
+            "maxRecommendedHandoffChars": null
+          },
+          "checkpointing": {
+            "appCanCheckpointFilesystem": true,
+            "supportsNestedCheckpointScopes": true,
+            "providerCanRollbackConversation": true,
+            "providerRollbackReturnsSnapshot": true,
+            "providerCanReadConversationSnapshot": false
+          },
+          "identity": {
+            "nativeThreadIds": "strong",
+            "nativeTurnIds": "weak",
+            "nativeItemIds": "strong",
+            "nativeRequestIds": "strong"
+          },
+          "runtimePolicy": {
+            "enforcement": "native"
+          }
+        },
+        "extensionStatuses": [],
+        "createdAt": "2026-12-04T20:36:21.451Z",
+        "updatedAt": "2026-12-04T20:36:31.181Z",
+        "lastError": null
+      }
+    ],
+    "providerThreads": [
+      {
+        "id": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "providerSessionId": "provider-session:provider-instance:claudeAgent:thread:00000000-0000-4000-8000-000000000001:00000000-0000-4000-8000-000000000025",
+        "appThreadId": "00000000-0000-4000-8000-000000000001",
+        "ownerNodeId": null,
+        "nativeThreadRef": {
+          "driver": "claudeAgent",
+          "nativeId": "00000000-0000-4000-8000-000000000024",
+          "strength": "strong"
+        },
+        "nativeConversationHeadRef": null,
+        "status": "active",
+        "firstRunOrdinal": 1,
+        "lastRunOrdinal": 8,
+        "handoffIds": [],
+        "forkedFrom": null,
+        "pendingBackgroundTasks": [],
+        "contextUsage": {
+          "usedTokens": 154323,
+          "maxTokens": 1000000
+        },
+        "nativeMetadata": {
+          "title": "Título de exemplo",
+          "claudeAttachmentBudget": {
+            "bytesUsed": 3737,
+            "pagesUsed": 0
+          }
+        },
+        "goal": null,
+        "createdAt": "2026-12-04T19:54:34.371Z",
+        "updatedAt": "2026-12-04T20:36:26.938Z"
+      }
+    ],
+    "providerTurns": [
+      {
+        "id": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A7%3Aattempt%3A1",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A7:root",
+        "runAttemptId": "run-attempt:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A7:attempt:1",
+        "nativeTurnRef": {
+          "driver": "claudeAgent",
+          "nativeId": "00000000-0000-4000-8000-000000000026",
+          "strength": "weak"
+        },
+        "ordinal": 7,
+        "status": "completed",
+        "startedAt": "2026-12-04T20:10:29.813Z",
+        "completedAt": "2026-12-04T20:11:30.378Z",
+        "tokenUsage": {
+          "usedTokens": 154323,
+          "maxTokens": 1000000,
+          "inputTokens": 151926,
+          "cachedInputTokens": 150916,
+          "outputTokens": 2397,
+          "reasoningOutputTokens": 0,
+          "promptCacheTtlMs": 3600000,
+          "promptCacheExpiresAt": "2026-12-04T21:11:05.015Z",
+          "updatedAt": "2026-12-04T20:11:30.143Z"
+        },
+        "turnTokenUsage": {
+          "usageScope": "main_agent",
+          "cachedInputTokens": 868917,
+          "cacheCreationTokens": 13182,
+          "reasoningTokens": 2990,
+          "hasSubagents": false,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "otherUsage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          "usageStatus": "complete",
+          "inputTokens": 882113,
+          "outputTokens": 5614
+        },
+        "model": "claude-opus-5-5"
+      },
+      {
+        "id": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "runAttemptId": "run-attempt:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:attempt:1",
+        "nativeTurnRef": {
+          "driver": "claudeAgent",
+          "nativeId": "turn:run-attempt:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:attempt:1",
+          "strength": "strong"
+        },
+        "ordinal": 8,
+        "status": "running",
+        "startedAt": "2026-12-04T20:36:21.542Z",
+        "completedAt": null,
+        "tokenUsage": {
+          "usedTokens": 224948,
+          "maxTokens": 1000000,
+          "inputTokens": 223955,
+          "cachedInputTokens": 223431,
+          "outputTokens": 993,
+          "reasoningOutputTokens": 0,
+          "promptCacheTtlMs": 3600000,
+          "promptCacheExpiresAt": "2026-12-04T21:51:51.172Z",
+          "updatedAt": "2026-12-04T20:51:59.736Z"
+        },
+        "model": "claude-fable-5-2"
+      }
+    ],
+    "runtimeRequests": [],
+    "messages": [
+      {
+        "createdBy": "agent",
+        "creationSource": "provider",
+        "id": "message:provider:claudeAgent:native-item:msg_EXEMPLO0019%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0019%3Atext%3A0",
+        "role": "assistant",
+        "text": "Conteúdo de exemplo 19.",
+        "attachments": [],
+        "streaming": false,
+        "createdAt": "2026-12-04T20:37:52.704Z",
+        "updatedAt": "2026-12-04T20:37:52.713Z"
+      },
+      {
+        "createdBy": "agent",
+        "creationSource": "provider",
+        "id": "message:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+        "role": "assistant",
+        "text": "Conteúdo de exemplo 19.",
+        "attachments": [],
+        "streaming": false,
+        "createdAt": "2026-12-04T20:39:07.927Z",
+        "updatedAt": "2026-12-04T20:39:07.933Z"
+      },
+      {
+        "createdBy": "agent",
+        "creationSource": "provider",
+        "id": "message:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+        "role": "assistant",
+        "text": "Conteúdo de exemplo 19.",
+        "attachments": [],
+        "streaming": false,
+        "createdAt": "2026-12-04T20:50:15.733Z",
+        "updatedAt": "2026-12-04T20:50:15.739Z"
+      },
+      {
+        "createdBy": "agent",
+        "creationSource": "provider",
+        "id": "message:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+        "role": "assistant",
+        "text": "Conteúdo de exemplo 19.",
+        "attachments": [],
+        "streaming": false,
+        "createdAt": "2026-12-04T20:51:33.982Z",
+        "updatedAt": "2026-12-04T20:51:33.986Z"
+      }
+    ],
+    "plans": [],
+    "turnItems": [
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0020:text:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000016,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:39:07.927Z",
+        "completedAt": "2026-12-04T20:39:07.933Z",
+        "updatedAt": "2026-12-04T20:39:07.933Z",
+        "type": "assistant_message",
+        "messageId": "message:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0022",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0022",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0022",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000017,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:39:16.720Z",
+        "completedAt": "2026-12-04T20:39:40.997Z",
+        "updatedAt": "2026-12-04T20:39:40.997Z",
+        "type": "command_execution",
+        "input": "npm run test -- login",
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0023%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0023:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000018,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:39:45.045Z",
+        "completedAt": "2026-12-04T20:40:03.442Z",
+        "updatedAt": "2026-12-04T20:40:03.442Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0024",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0024",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0024",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000019,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:40:05.737Z",
+        "completedAt": "2026-12-04T20:40:06.877Z",
+        "updatedAt": "2026-12-04T20:40:06.877Z",
+        "type": "dynamic_tool",
+        "toolName": "PowerShell",
+        "input": {
+          "command": "npm run lint",
+          "description": "Rodar lint"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0025%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0025:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000020,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:40:10.942Z",
+        "completedAt": "2026-12-04T20:40:55.044Z",
+        "updatedAt": "2026-12-04T20:40:55.044Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d%3Asubagent",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "abc0000000000016",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000021,
+        "status": "completed",
+        "title": "Pesquisar bibliotecas de formulário",
+        "startedAt": "2026-12-04T20:41:12.163Z",
+        "completedAt": "2026-12-04T20:48:57.647Z",
+        "updatedAt": "2026-12-04T20:48:57.655Z",
+        "type": "subagent",
+        "subagentId": "node:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d",
+        "origin": "provider_native",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "childThreadId": "thread:subagent:abc0000000000015",
+        "prompt": "Conteúdo de exemplo 17.",
+        "progress": "Running Ler arquivos de autenticação",
+        "result": "Conteúdo de exemplo 18."
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8%3Asubagent",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "abc0000000000018",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000022,
+        "status": "completed",
+        "title": "Pesquisar bibliotecas de formulário",
+        "startedAt": "2026-12-04T20:41:28.722Z",
+        "completedAt": "2026-12-04T20:48:45.680Z",
+        "updatedAt": "2026-12-04T20:48:45.690Z",
+        "type": "subagent",
+        "subagentId": "node:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8",
+        "origin": "provider_native",
+        "driver": "claudeAgent",
+        "providerInstanceId": "claudeAgent",
+        "childThreadId": "thread:subagent:abc0000000000017",
+        "prompt": "Conteúdo de exemplo 17.",
+        "progress": "Running Ler arquivos de autenticação",
+        "result": "Conteúdo de exemplo 18."
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0021:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000023,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:49:00.721Z",
+        "completedAt": "2026-12-04T20:50:15.732Z",
+        "updatedAt": "2026-12-04T20:50:15.732Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0021:text:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000024,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:50:15.733Z",
+        "completedAt": "2026-12-04T20:50:15.739Z",
+        "updatedAt": "2026-12-04T20:50:15.739Z",
+        "type": "assistant_message",
+        "messageId": "message:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0026",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0026",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0026",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000025,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:50:16.048Z",
+        "completedAt": "2026-12-04T20:50:16.231Z",
+        "updatedAt": "2026-12-04T20:50:16.231Z",
+        "type": "command_execution",
+        "input": "npm run test -- login",
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0027%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0027:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000026,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:50:19.851Z",
+        "completedAt": "2026-12-04T20:50:22.922Z",
+        "updatedAt": "2026-12-04T20:50:22.922Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0028",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0028",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0028",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000027,
+        "status": "failed",
+        "title": null,
+        "startedAt": "2026-12-04T20:50:24.701Z",
+        "completedAt": "2026-12-04T20:50:24.868Z",
+        "updatedAt": "2026-12-04T20:50:24.868Z",
+        "type": "command_execution",
+        "input": "npm run test -- login",
+        "outputOmitted": true,
+        "outputIndicatesFailure": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0029",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0029",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0029",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000028,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:50:34.998Z",
+        "completedAt": "2026-12-04T20:50:35.144Z",
+        "updatedAt": "2026-12-04T20:50:35.144Z",
+        "type": "command_execution",
+        "input": "npm run test -- login",
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0030%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0030:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000029,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:50:38.199Z",
+        "completedAt": "2026-12-04T20:50:40.993Z",
+        "updatedAt": "2026-12-04T20:50:40.993Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0031",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0031",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0031",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000030,
+        "status": "completed",
+        "title": "Título de exemplo",
+        "startedAt": "2026-12-04T20:50:40.999Z",
+        "completedAt": "2026-12-04T20:50:41.025Z",
+        "updatedAt": "2026-12-04T20:50:41.025Z",
+        "type": "dynamic_tool",
+        "toolName": "Read",
+        "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+        "input": {
+          "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0032",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0032",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0032",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000031,
+        "status": "completed",
+        "title": "Título de exemplo",
+        "startedAt": "2026-12-04T20:50:41.700Z",
+        "completedAt": "2026-12-04T20:50:41.722Z",
+        "updatedAt": "2026-12-04T20:50:41.722Z",
+        "type": "dynamic_tool",
+        "toolName": "Read",
+        "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+        "input": {
+          "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0033",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0033",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0033",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000032,
+        "status": "completed",
+        "title": "Título de exemplo",
+        "startedAt": "2026-12-04T20:50:41.724Z",
+        "completedAt": "2026-12-04T20:50:41.751Z",
+        "updatedAt": "2026-12-04T20:50:41.751Z",
+        "type": "dynamic_tool",
+        "toolName": "Read",
+        "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+        "input": {
+          "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0034%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0034:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000033,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:50:50.902Z",
+        "completedAt": "2026-12-04T20:51:02.301Z",
+        "updatedAt": "2026-12-04T20:51:02.301Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0035",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0035",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0035",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000034,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:51:02.308Z",
+        "completedAt": "2026-12-04T20:51:04.968Z",
+        "updatedAt": "2026-12-04T20:51:04.968Z",
+        "type": "command_execution",
+        "input": "npm run test -- login",
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0036%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0036:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000035,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:51:09.371Z",
+        "completedAt": "2026-12-04T20:51:24.880Z",
+        "updatedAt": "2026-12-04T20:51:24.880Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0003",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0003",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0003",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000036,
+        "status": "completed",
+        "title": "Título de exemplo",
+        "startedAt": "2026-12-04T20:51:24.884Z",
+        "completedAt": "2026-12-04T20:51:24.918Z",
+        "updatedAt": "2026-12-04T20:51:24.918Z",
+        "type": "dynamic_tool",
+        "toolName": "Read",
+        "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+        "input": {
+          "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0004",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0004",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0004",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000037,
+        "status": "completed",
+        "title": "Título de exemplo",
+        "startedAt": "2026-12-04T20:51:25.384Z",
+        "completedAt": "2026-12-04T20:51:25.405Z",
+        "updatedAt": "2026-12-04T20:51:25.405Z",
+        "type": "dynamic_tool",
+        "toolName": "Read",
+        "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+        "input": {
+          "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0005",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0005",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0005",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000038,
+        "status": "completed",
+        "title": "Título de exemplo",
+        "startedAt": "2026-12-04T20:51:26.239Z",
+        "completedAt": "2026-12-04T20:51:26.263Z",
+        "updatedAt": "2026-12-04T20:51:26.263Z",
+        "type": "dynamic_tool",
+        "toolName": "Read",
+        "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+        "input": {
+          "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0006",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0006",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0006",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000039,
+        "status": "completed",
+        "title": "Título de exemplo",
+        "startedAt": "2026-12-04T20:51:26.265Z",
+        "completedAt": "2026-12-04T20:51:26.301Z",
+        "updatedAt": "2026-12-04T20:51:26.301Z",
+        "type": "dynamic_tool",
+        "toolName": "Read",
+        "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+        "input": {
+          "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0007:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000040,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:51:31.474Z",
+        "completedAt": "2026-12-04T20:51:33.982Z",
+        "updatedAt": "2026-12-04T20:51:33.982Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0007:text:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000041,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:51:33.982Z",
+        "completedAt": "2026-12-04T20:51:33.986Z",
+        "updatedAt": "2026-12-04T20:51:33.986Z",
+        "type": "assistant_message",
+        "messageId": "message:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0008",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0008",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0008",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000042,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:51:35.370Z",
+        "completedAt": "2026-12-04T20:51:36.503Z",
+        "updatedAt": "2026-12-04T20:51:36.503Z",
+        "type": "dynamic_tool",
+        "toolName": "PowerShell",
+        "input": {
+          "command": "npm run lint",
+          "description": "Rodar lint"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0037%3Athinking%3A0",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "msg_EXEMPLO0037:thinking:0",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000043,
+        "status": "completed",
+        "title": "Thinking",
+        "startedAt": "2026-12-04T20:51:39.955Z",
+        "completedAt": "2026-12-04T20:51:42.645Z",
+        "updatedAt": "2026-12-04T20:51:42.645Z",
+        "type": "reasoning",
+        "text": "Conteúdo de exemplo 19.",
+        "streaming": false
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0009",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0009",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0009",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000044,
+        "status": "completed",
+        "title": null,
+        "startedAt": "2026-12-04T20:51:44.582Z",
+        "completedAt": "2026-12-04T20:51:45.426Z",
+        "updatedAt": "2026-12-04T20:51:45.426Z",
+        "type": "dynamic_tool",
+        "toolName": "PowerShell",
+        "input": {
+          "command": "npm run lint",
+          "description": "Rodar lint"
+        },
+        "outputOmitted": true
+      },
+      {
+        "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0010",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0010",
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+        "nativeItemRef": {
+          "driver": "claudeAgent",
+          "nativeId": "toolu_EXEMPLO0010",
+          "strength": "strong"
+        },
+        "parentItemId": null,
+        "ordinal": 8000045,
+        "status": "running",
+        "title": null,
+        "startedAt": "2026-12-04T20:51:59.726Z",
+        "completedAt": null,
+        "updatedAt": "2026-12-04T20:51:59.726Z",
+        "type": "command_execution",
+        "input": "npm run test -- login"
+      }
+    ],
+    "checkpointScopes": [
+      {
+        "id": "checkpoint-scope:thread:00000000-0000-4000-8000-000000000001:name:root",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+        "parentScopeId": null,
+        "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+        "kind": "root_run",
+        "ordinalWithinParent": 0,
+        "advancesAppRunCount": true,
+        "cwd": "C:\\ProjetosExemplo\\CodeCraft",
+        "createdAt": "2026-12-04T20:36:21.397Z"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "checkpoint:scope:checkpoint-scope%3Athread%3A00000000-0000-4000-8000-000000000001%3Aname%3Aroot:name:6",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "scopeId": "checkpoint-scope:thread:00000000-0000-4000-8000-000000000001:name:root",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:6",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A6:root",
+        "parentCheckpointId": "checkpoint:scope:checkpoint-scope%3Athread%3A00000000-0000-4000-8000-000000000001%3Aname%3Aroot:name:5",
+        "ordinalWithinScope": 6,
+        "appRunOrdinal": 6,
+        "ref": "refs/t3/orchestration-v2/checkpoints/YTYzZTliMzU3MzVhODljZDVlOTUyOWIxYWVlYmFlY2I/ordinal/6",
+        "status": "missing",
+        "files": [],
+        "capturedAt": "2026-12-04T20:09:49.184Z"
+      },
+      {
+        "id": "checkpoint:scope:checkpoint-scope%3Athread%3A00000000-0000-4000-8000-000000000001%3Aname%3Aroot:name:7",
+        "threadId": "00000000-0000-4000-8000-000000000001",
+        "scopeId": "checkpoint-scope:thread:00000000-0000-4000-8000-000000000001:name:root",
+        "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:7",
+        "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A7:root",
+        "parentCheckpointId": "checkpoint:scope:checkpoint-scope%3Athread%3A00000000-0000-4000-8000-000000000001%3Aname%3Aroot:name:6",
+        "ordinalWithinScope": 7,
+        "appRunOrdinal": 7,
+        "ref": "refs/t3/orchestration-v2/checkpoints/YTYzZTliMzU3MzVhODljZDVlOTUyOWIxYWVlYmFlY2I/ordinal/7",
+        "status": "missing",
+        "files": [],
+        "capturedAt": "2026-12-04T20:11:30.418Z"
+      }
+    ],
+    "contextHandoffs": [],
+    "contextTransfers": [],
+    "visibleTurnItems": [
+      {
+        "position": 103,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0020:text:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000016,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:39:07.927Z",
+          "completedAt": "2026-12-04T20:39:07.933Z",
+          "updatedAt": "2026-12-04T20:39:07.933Z",
+          "type": "assistant_message",
+          "messageId": "message:provider:claudeAgent:native-item:msg_EXEMPLO0020%3Atext%3A0",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 104,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0022",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0022",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0022",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0022",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000017,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:39:16.720Z",
+          "completedAt": "2026-12-04T20:39:40.997Z",
+          "updatedAt": "2026-12-04T20:39:40.997Z",
+          "type": "command_execution",
+          "input": "npm run test -- login",
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 105,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0023%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0023%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0023:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000018,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:39:45.045Z",
+          "completedAt": "2026-12-04T20:40:03.442Z",
+          "updatedAt": "2026-12-04T20:40:03.442Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 106,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0024",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0024",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0024",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0024",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000019,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:40:05.737Z",
+          "completedAt": "2026-12-04T20:40:06.877Z",
+          "updatedAt": "2026-12-04T20:40:06.877Z",
+          "type": "dynamic_tool",
+          "toolName": "PowerShell",
+          "input": {
+            "command": "npm run lint",
+            "description": "Rodar lint"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 107,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0025%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0025%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0025:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000020,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:40:10.942Z",
+          "completedAt": "2026-12-04T20:40:55.044Z",
+          "updatedAt": "2026-12-04T20:40:55.044Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 108,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d%3Asubagent",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d%3Asubagent",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "abc0000000000016",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000021,
+          "status": "completed",
+          "title": "Pesquisar bibliotecas de formulário",
+          "startedAt": "2026-12-04T20:41:12.163Z",
+          "completedAt": "2026-12-04T20:48:57.647Z",
+          "updatedAt": "2026-12-04T20:48:57.655Z",
+          "type": "subagent",
+          "subagentId": "node:provider:claudeAgent:native-item:task%3Aa69fd03f1b2ffd67d",
+          "origin": "provider_native",
+          "driver": "claudeAgent",
+          "providerInstanceId": "claudeAgent",
+          "childThreadId": "thread:subagent:abc0000000000015",
+          "prompt": "Conteúdo de exemplo 17.",
+          "progress": "Running Ler arquivos de autenticação",
+          "result": "Conteúdo de exemplo 18."
+        }
+      },
+      {
+        "position": 109,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8%3Asubagent",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8%3Asubagent",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "abc0000000000018",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000022,
+          "status": "completed",
+          "title": "Pesquisar bibliotecas de formulário",
+          "startedAt": "2026-12-04T20:41:28.722Z",
+          "completedAt": "2026-12-04T20:48:45.680Z",
+          "updatedAt": "2026-12-04T20:48:45.690Z",
+          "type": "subagent",
+          "subagentId": "node:provider:claudeAgent:native-item:task%3Aacfff8c06f9399fa8",
+          "origin": "provider_native",
+          "driver": "claudeAgent",
+          "providerInstanceId": "claudeAgent",
+          "childThreadId": "thread:subagent:abc0000000000017",
+          "prompt": "Conteúdo de exemplo 17.",
+          "progress": "Running Ler arquivos de autenticação",
+          "result": "Conteúdo de exemplo 18."
+        }
+      },
+      {
+        "position": 110,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0021:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000023,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:49:00.721Z",
+          "completedAt": "2026-12-04T20:50:15.732Z",
+          "updatedAt": "2026-12-04T20:50:15.732Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 111,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0021:text:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000024,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:50:15.733Z",
+          "completedAt": "2026-12-04T20:50:15.739Z",
+          "updatedAt": "2026-12-04T20:50:15.739Z",
+          "type": "assistant_message",
+          "messageId": "message:provider:claudeAgent:native-item:msg_EXEMPLO0021%3Atext%3A0",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 112,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0026",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0026",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0026",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0026",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000025,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:50:16.048Z",
+          "completedAt": "2026-12-04T20:50:16.231Z",
+          "updatedAt": "2026-12-04T20:50:16.231Z",
+          "type": "command_execution",
+          "input": "npm run test -- login",
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 113,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0027%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0027%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0027:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000026,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:50:19.851Z",
+          "completedAt": "2026-12-04T20:50:22.922Z",
+          "updatedAt": "2026-12-04T20:50:22.922Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 114,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0028",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0028",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0028",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0028",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000027,
+          "status": "failed",
+          "title": null,
+          "startedAt": "2026-12-04T20:50:24.701Z",
+          "completedAt": "2026-12-04T20:50:24.868Z",
+          "updatedAt": "2026-12-04T20:50:24.868Z",
+          "type": "command_execution",
+          "input": "npm run test -- login",
+          "outputOmitted": true,
+          "outputIndicatesFailure": true
+        }
+      },
+      {
+        "position": 115,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0029",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0029",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0029",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0029",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000028,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:50:34.998Z",
+          "completedAt": "2026-12-04T20:50:35.144Z",
+          "updatedAt": "2026-12-04T20:50:35.144Z",
+          "type": "command_execution",
+          "input": "npm run test -- login",
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 116,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0030%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0030%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0030:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000029,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:50:38.199Z",
+          "completedAt": "2026-12-04T20:50:40.993Z",
+          "updatedAt": "2026-12-04T20:50:40.993Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 117,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0031",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0031",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0031",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0031",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000030,
+          "status": "completed",
+          "title": "Título de exemplo",
+          "startedAt": "2026-12-04T20:50:40.999Z",
+          "completedAt": "2026-12-04T20:50:41.025Z",
+          "updatedAt": "2026-12-04T20:50:41.025Z",
+          "type": "dynamic_tool",
+          "toolName": "Read",
+          "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+          "input": {
+            "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 118,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0032",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0032",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0032",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0032",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000031,
+          "status": "completed",
+          "title": "Título de exemplo",
+          "startedAt": "2026-12-04T20:50:41.700Z",
+          "completedAt": "2026-12-04T20:50:41.722Z",
+          "updatedAt": "2026-12-04T20:50:41.722Z",
+          "type": "dynamic_tool",
+          "toolName": "Read",
+          "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+          "input": {
+            "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 119,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0033",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0033",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0033",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0033",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000032,
+          "status": "completed",
+          "title": "Título de exemplo",
+          "startedAt": "2026-12-04T20:50:41.724Z",
+          "completedAt": "2026-12-04T20:50:41.751Z",
+          "updatedAt": "2026-12-04T20:50:41.751Z",
+          "type": "dynamic_tool",
+          "toolName": "Read",
+          "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+          "input": {
+            "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 120,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0034%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0034%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0034:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000033,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:50:50.902Z",
+          "completedAt": "2026-12-04T20:51:02.301Z",
+          "updatedAt": "2026-12-04T20:51:02.301Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 121,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0035",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0035",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0035",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0035",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000034,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:51:02.308Z",
+          "completedAt": "2026-12-04T20:51:04.968Z",
+          "updatedAt": "2026-12-04T20:51:04.968Z",
+          "type": "command_execution",
+          "input": "npm run test -- login",
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 122,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0036%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0036%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0036:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000035,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:51:09.371Z",
+          "completedAt": "2026-12-04T20:51:24.880Z",
+          "updatedAt": "2026-12-04T20:51:24.880Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 123,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0003",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0003",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0003",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0003",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000036,
+          "status": "completed",
+          "title": "Título de exemplo",
+          "startedAt": "2026-12-04T20:51:24.884Z",
+          "completedAt": "2026-12-04T20:51:24.918Z",
+          "updatedAt": "2026-12-04T20:51:24.918Z",
+          "type": "dynamic_tool",
+          "toolName": "Read",
+          "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+          "input": {
+            "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 124,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0004",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0004",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0004",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0004",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000037,
+          "status": "completed",
+          "title": "Título de exemplo",
+          "startedAt": "2026-12-04T20:51:25.384Z",
+          "completedAt": "2026-12-04T20:51:25.405Z",
+          "updatedAt": "2026-12-04T20:51:25.405Z",
+          "type": "dynamic_tool",
+          "toolName": "Read",
+          "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+          "input": {
+            "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 125,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0005",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0005",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0005",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0005",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000038,
+          "status": "completed",
+          "title": "Título de exemplo",
+          "startedAt": "2026-12-04T20:51:26.239Z",
+          "completedAt": "2026-12-04T20:51:26.263Z",
+          "updatedAt": "2026-12-04T20:51:26.263Z",
+          "type": "dynamic_tool",
+          "toolName": "Read",
+          "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+          "input": {
+            "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 126,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0006",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0006",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0006",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0006",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000039,
+          "status": "completed",
+          "title": "Título de exemplo",
+          "startedAt": "2026-12-04T20:51:26.265Z",
+          "completedAt": "2026-12-04T20:51:26.301Z",
+          "updatedAt": "2026-12-04T20:51:26.301Z",
+          "type": "dynamic_tool",
+          "toolName": "Read",
+          "viewedImagePath": "C:\\ProjetosExemplo\\demo\\imagem.png",
+          "input": {
+            "file_path": "C:\\ProjetosExemplo\\demo\\src\\demo.ts"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 127,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0007:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000040,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:51:31.474Z",
+          "completedAt": "2026-12-04T20:51:33.982Z",
+          "updatedAt": "2026-12-04T20:51:33.982Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 128,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0007:text:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000041,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:51:33.982Z",
+          "completedAt": "2026-12-04T20:51:33.986Z",
+          "updatedAt": "2026-12-04T20:51:33.986Z",
+          "type": "assistant_message",
+          "messageId": "message:provider:claudeAgent:native-item:msg_EXEMPLO0007%3Atext%3A0",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 129,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0008",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0008",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0008",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0008",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000042,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:51:35.370Z",
+          "completedAt": "2026-12-04T20:51:36.503Z",
+          "updatedAt": "2026-12-04T20:51:36.503Z",
+          "type": "dynamic_tool",
+          "toolName": "PowerShell",
+          "input": {
+            "command": "npm run lint",
+            "description": "Rodar lint"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 130,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0037%3Athinking%3A0",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:msg_EXEMPLO0037%3Athinking%3A0",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:run:run%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A8:root",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "msg_EXEMPLO0037:thinking:0",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000043,
+          "status": "completed",
+          "title": "Thinking",
+          "startedAt": "2026-12-04T20:51:39.955Z",
+          "completedAt": "2026-12-04T20:51:42.645Z",
+          "updatedAt": "2026-12-04T20:51:42.645Z",
+          "type": "reasoning",
+          "text": "Conteúdo de exemplo 19.",
+          "streaming": false
+        }
+      },
+      {
+        "position": 131,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0009",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0009",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0009",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0009",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000044,
+          "status": "completed",
+          "title": null,
+          "startedAt": "2026-12-04T20:51:44.582Z",
+          "completedAt": "2026-12-04T20:51:45.426Z",
+          "updatedAt": "2026-12-04T20:51:45.426Z",
+          "type": "dynamic_tool",
+          "toolName": "PowerShell",
+          "input": {
+            "command": "npm run lint",
+            "description": "Rodar lint"
+          },
+          "outputOmitted": true
+        }
+      },
+      {
+        "position": 132,
+        "visibility": "local",
+        "sourceThreadId": "00000000-0000-4000-8000-000000000001",
+        "sourceItemId": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0010",
+        "item": {
+          "id": "turn-item:provider:claudeAgent:native-item:toolu_EXEMPLO0010",
+          "threadId": "00000000-0000-4000-8000-000000000001",
+          "runId": "run:thread:00000000-0000-4000-8000-000000000001:ordinal:8",
+          "nodeId": "node:provider:claudeAgent:native-item:toolu_EXEMPLO0010",
+          "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3A00000000-0000-4000-8000-000000000001%3Aordinal%3A1",
+          "providerTurnId": "provider-turn:provider:claudeAgent:native-turn:turn%3Arun-attempt%3Arun%3Arun%253Athread%253A00000000-0000-4000-8000-000000000001%253Aordinal%253A8%3Aattempt%3A1",
+          "nativeItemRef": {
+            "driver": "claudeAgent",
+            "nativeId": "toolu_EXEMPLO0010",
+            "strength": "strong"
+          },
+          "parentItemId": null,
+          "ordinal": 8000045,
+          "status": "running",
+          "title": null,
+          "startedAt": "2026-12-04T20:51:59.726Z",
+          "completedAt": null,
+          "updatedAt": "2026-12-04T20:51:59.726Z",
+          "type": "command_execution",
+          "input": "npm run test -- login"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-04T20:51:59.737Z"
+  },
+  "historyCursor": null,
+  "hasMoreHistory": true,
+  "latestLocalTurnOrdinal": 8000045
+}

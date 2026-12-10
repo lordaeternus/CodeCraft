@@ -1,0 +1,1602 @@
+[
+  {
+    "key": "race_human_Blue_idle",
+    "url": "assets/races/race_human_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_human_Blue_walk",
+    "url": "assets/races/race_human_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Blue_work",
+    "url": "assets/races/race_human_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Blue_cast",
+    "url": "assets/races/race_human_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_human_Red_idle",
+    "url": "assets/races/race_human_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_human_Red_walk",
+    "url": "assets/races/race_human_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Red_work",
+    "url": "assets/races/race_human_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Red_cast",
+    "url": "assets/races/race_human_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_human_Purple_idle",
+    "url": "assets/races/race_human_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_human_Purple_walk",
+    "url": "assets/races/race_human_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Purple_work",
+    "url": "assets/races/race_human_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Purple_cast",
+    "url": "assets/races/race_human_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_human_Yellow_idle",
+    "url": "assets/races/race_human_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_human_Yellow_walk",
+    "url": "assets/races/race_human_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Yellow_work",
+    "url": "assets/races/race_human_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Yellow_cast",
+    "url": "assets/races/race_human_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_human_Black_idle",
+    "url": "assets/races/race_human_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_human_Black_walk",
+    "url": "assets/races/race_human_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Black_work",
+    "url": "assets/races/race_human_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_human_Black_cast",
+    "url": "assets/races/race_human_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_undead_Blue_idle",
+    "url": "assets/races/race_undead_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_undead_Blue_walk",
+    "url": "assets/races/race_undead_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Blue_work",
+    "url": "assets/races/race_undead_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Blue_cast",
+    "url": "assets/races/race_undead_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_undead_Red_idle",
+    "url": "assets/races/race_undead_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_undead_Red_walk",
+    "url": "assets/races/race_undead_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Red_work",
+    "url": "assets/races/race_undead_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Red_cast",
+    "url": "assets/races/race_undead_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_undead_Purple_idle",
+    "url": "assets/races/race_undead_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_undead_Purple_walk",
+    "url": "assets/races/race_undead_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Purple_work",
+    "url": "assets/races/race_undead_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Purple_cast",
+    "url": "assets/races/race_undead_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_undead_Yellow_idle",
+    "url": "assets/races/race_undead_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_undead_Yellow_walk",
+    "url": "assets/races/race_undead_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Yellow_work",
+    "url": "assets/races/race_undead_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Yellow_cast",
+    "url": "assets/races/race_undead_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_undead_Black_idle",
+    "url": "assets/races/race_undead_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_undead_Black_walk",
+    "url": "assets/races/race_undead_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Black_work",
+    "url": "assets/races/race_undead_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_undead_Black_cast",
+    "url": "assets/races/race_undead_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_gnome_Blue_idle",
+    "url": "assets/races/race_gnome_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_gnome_Blue_walk",
+    "url": "assets/races/race_gnome_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Blue_work",
+    "url": "assets/races/race_gnome_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Blue_cast",
+    "url": "assets/races/race_gnome_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_gnome_Red_idle",
+    "url": "assets/races/race_gnome_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_gnome_Red_walk",
+    "url": "assets/races/race_gnome_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Red_work",
+    "url": "assets/races/race_gnome_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Red_cast",
+    "url": "assets/races/race_gnome_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_gnome_Purple_idle",
+    "url": "assets/races/race_gnome_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_gnome_Purple_walk",
+    "url": "assets/races/race_gnome_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Purple_work",
+    "url": "assets/races/race_gnome_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Purple_cast",
+    "url": "assets/races/race_gnome_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_gnome_Yellow_idle",
+    "url": "assets/races/race_gnome_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_gnome_Yellow_walk",
+    "url": "assets/races/race_gnome_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Yellow_work",
+    "url": "assets/races/race_gnome_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Yellow_cast",
+    "url": "assets/races/race_gnome_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_gnome_Black_idle",
+    "url": "assets/races/race_gnome_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_gnome_Black_walk",
+    "url": "assets/races/race_gnome_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Black_work",
+    "url": "assets/races/race_gnome_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_gnome_Black_cast",
+    "url": "assets/races/race_gnome_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_minotaur_Blue_idle",
+    "url": "assets/races/race_minotaur_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_minotaur_Blue_walk",
+    "url": "assets/races/race_minotaur_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Blue_work",
+    "url": "assets/races/race_minotaur_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Blue_cast",
+    "url": "assets/races/race_minotaur_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_minotaur_Red_idle",
+    "url": "assets/races/race_minotaur_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_minotaur_Red_walk",
+    "url": "assets/races/race_minotaur_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Red_work",
+    "url": "assets/races/race_minotaur_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Red_cast",
+    "url": "assets/races/race_minotaur_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_minotaur_Purple_idle",
+    "url": "assets/races/race_minotaur_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_minotaur_Purple_walk",
+    "url": "assets/races/race_minotaur_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Purple_work",
+    "url": "assets/races/race_minotaur_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Purple_cast",
+    "url": "assets/races/race_minotaur_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_minotaur_Yellow_idle",
+    "url": "assets/races/race_minotaur_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_minotaur_Yellow_walk",
+    "url": "assets/races/race_minotaur_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Yellow_work",
+    "url": "assets/races/race_minotaur_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Yellow_cast",
+    "url": "assets/races/race_minotaur_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_minotaur_Black_idle",
+    "url": "assets/races/race_minotaur_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_minotaur_Black_walk",
+    "url": "assets/races/race_minotaur_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Black_work",
+    "url": "assets/races/race_minotaur_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_minotaur_Black_cast",
+    "url": "assets/races/race_minotaur_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_dwarf_Blue_idle",
+    "url": "assets/races/race_dwarf_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_dwarf_Blue_walk",
+    "url": "assets/races/race_dwarf_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Blue_work",
+    "url": "assets/races/race_dwarf_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Blue_cast",
+    "url": "assets/races/race_dwarf_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_dwarf_Red_idle",
+    "url": "assets/races/race_dwarf_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_dwarf_Red_walk",
+    "url": "assets/races/race_dwarf_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Red_work",
+    "url": "assets/races/race_dwarf_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Red_cast",
+    "url": "assets/races/race_dwarf_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_dwarf_Purple_idle",
+    "url": "assets/races/race_dwarf_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_dwarf_Purple_walk",
+    "url": "assets/races/race_dwarf_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Purple_work",
+    "url": "assets/races/race_dwarf_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Purple_cast",
+    "url": "assets/races/race_dwarf_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_dwarf_Yellow_idle",
+    "url": "assets/races/race_dwarf_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_dwarf_Yellow_walk",
+    "url": "assets/races/race_dwarf_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Yellow_work",
+    "url": "assets/races/race_dwarf_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Yellow_cast",
+    "url": "assets/races/race_dwarf_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_dwarf_Black_idle",
+    "url": "assets/races/race_dwarf_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_dwarf_Black_walk",
+    "url": "assets/races/race_dwarf_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Black_work",
+    "url": "assets/races/race_dwarf_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_dwarf_Black_cast",
+    "url": "assets/races/race_dwarf_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_elf_Blue_idle",
+    "url": "assets/races/race_elf_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_elf_Blue_walk",
+    "url": "assets/races/race_elf_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Blue_work",
+    "url": "assets/races/race_elf_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Blue_cast",
+    "url": "assets/races/race_elf_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_elf_Red_idle",
+    "url": "assets/races/race_elf_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_elf_Red_walk",
+    "url": "assets/races/race_elf_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Red_work",
+    "url": "assets/races/race_elf_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Red_cast",
+    "url": "assets/races/race_elf_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_elf_Purple_idle",
+    "url": "assets/races/race_elf_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_elf_Purple_walk",
+    "url": "assets/races/race_elf_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Purple_work",
+    "url": "assets/races/race_elf_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Purple_cast",
+    "url": "assets/races/race_elf_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_elf_Yellow_idle",
+    "url": "assets/races/race_elf_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_elf_Yellow_walk",
+    "url": "assets/races/race_elf_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Yellow_work",
+    "url": "assets/races/race_elf_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Yellow_cast",
+    "url": "assets/races/race_elf_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_elf_Black_idle",
+    "url": "assets/races/race_elf_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_elf_Black_walk",
+    "url": "assets/races/race_elf_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Black_work",
+    "url": "assets/races/race_elf_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_elf_Black_cast",
+    "url": "assets/races/race_elf_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_orc_Blue_idle",
+    "url": "assets/races/race_orc_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_orc_Blue_walk",
+    "url": "assets/races/race_orc_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Blue_work",
+    "url": "assets/races/race_orc_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Blue_cast",
+    "url": "assets/races/race_orc_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_orc_Red_idle",
+    "url": "assets/races/race_orc_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_orc_Red_walk",
+    "url": "assets/races/race_orc_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Red_work",
+    "url": "assets/races/race_orc_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Red_cast",
+    "url": "assets/races/race_orc_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_orc_Purple_idle",
+    "url": "assets/races/race_orc_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_orc_Purple_walk",
+    "url": "assets/races/race_orc_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Purple_work",
+    "url": "assets/races/race_orc_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Purple_cast",
+    "url": "assets/races/race_orc_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_orc_Yellow_idle",
+    "url": "assets/races/race_orc_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_orc_Yellow_walk",
+    "url": "assets/races/race_orc_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Yellow_work",
+    "url": "assets/races/race_orc_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Yellow_cast",
+    "url": "assets/races/race_orc_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_orc_Black_idle",
+    "url": "assets/races/race_orc_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_orc_Black_walk",
+    "url": "assets/races/race_orc_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Black_work",
+    "url": "assets/races/race_orc_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_orc_Black_cast",
+    "url": "assets/races/race_orc_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_troll_Blue_idle",
+    "url": "assets/races/race_troll_Blue_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_troll_Blue_walk",
+    "url": "assets/races/race_troll_Blue_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Blue_work",
+    "url": "assets/races/race_troll_Blue_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Blue_cast",
+    "url": "assets/races/race_troll_Blue_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_troll_Red_idle",
+    "url": "assets/races/race_troll_Red_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_troll_Red_walk",
+    "url": "assets/races/race_troll_Red_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Red_work",
+    "url": "assets/races/race_troll_Red_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Red_cast",
+    "url": "assets/races/race_troll_Red_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_troll_Purple_idle",
+    "url": "assets/races/race_troll_Purple_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_troll_Purple_walk",
+    "url": "assets/races/race_troll_Purple_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Purple_work",
+    "url": "assets/races/race_troll_Purple_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Purple_cast",
+    "url": "assets/races/race_troll_Purple_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_troll_Yellow_idle",
+    "url": "assets/races/race_troll_Yellow_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_troll_Yellow_walk",
+    "url": "assets/races/race_troll_Yellow_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Yellow_work",
+    "url": "assets/races/race_troll_Yellow_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Yellow_cast",
+    "url": "assets/races/race_troll_Yellow_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  },
+  {
+    "key": "race_troll_Black_idle",
+    "url": "assets/races/race_troll_Black_idle.png",
+    "type": "sheet",
+    "width": 2304,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 12
+  },
+  {
+    "key": "race_troll_Black_walk",
+    "url": "assets/races/race_troll_Black_walk.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Black_work",
+    "url": "assets/races/race_troll_Black_work.png",
+    "type": "sheet",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 9
+  },
+  {
+    "key": "race_troll_Black_cast",
+    "url": "assets/races/race_troll_Black_cast.png",
+    "type": "sheet",
+    "width": 1920,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frames": 10
+  }
+]
