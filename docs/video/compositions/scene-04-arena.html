@@ -1,0 +1,513 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0d13;
+      font-family: 'Space Mono', monospace;
+      color: #eef2f7;
+    }
+    #root * { box-sizing: border-box; }
+    .s4-fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+    /* ---------- fundo dividido em diagonal ---------- */
+    .s4-split { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .s4-split.l {
+      clip-path: polygon(0 0, 597px 0, 309px 1920px, 0 1920px);
+      background:
+        repeating-linear-gradient(-81deg, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0.16) 26px, transparent 26px, transparent 52px),
+        radial-gradient(ellipse 60% 40% at 25% 38%, rgba(254, 202, 202, 0.5), rgba(254, 202, 202, 0) 70%),
+        #7f1d1d;
+    }
+    .s4-split.r {
+      clip-path: polygon(597px 0, 1080px 0, 1080px 1920px, 309px 1920px);
+      background:
+        repeating-linear-gradient(-81deg, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0.16) 26px, transparent 26px, transparent 52px),
+        radial-gradient(ellipse 60% 40% at 75% 38%, rgba(153, 246, 228, 0.5), rgba(153, 246, 228, 0) 70%),
+        #0f4f4a;
+    }
+    .s4-shade { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0, rgba(0, 0, 0, 0.2) 2px, transparent 2px, transparent 4px); }
+    .s4-ray { position: absolute; left: 504px; top: 605px; width: 440px; height: 10px; background: linear-gradient(90deg, #fff7c2, rgba(250, 204, 21, 0)); transform-origin: 0 50%; opacity: 0; }
+    .s4-spark { position: absolute; left: 497px; top: 603px; width: 14px; height: 14px; background: #facc15; opacity: 0; }
+    .s4-spark.w { background: #fff7c2; }
+    .s4-spark.r { background: #ef4444; }
+    .s4-spark.t { background: #2dd4bf; }
+    .s4-shock { position: absolute; left: 416px; top: 566px; width: 176px; height: 88px; border: 8px solid #fff7c2; opacity: 0; }
+
+    /* ---------- cena do VS ---------- */
+    .s4-kick {
+      position: absolute; left: 130px; top: 382px; width: 820px; text-align: left; opacity: 0;
+      font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 34px; color: #eef2f7; white-space: nowrap;
+      text-shadow: 4px 4px 0 #05060a;
+    }
+    .s4-kick i { font-style: normal; color: #facc15; }
+    .s4-face { position: absolute; top: 470px; width: 288px; height: 288px; image-rendering: pixelated; transform-origin: 0 0; border: 0; background: transparent; opacity: 0; }
+    .s4-face.a { left: 136px; }
+    .s4-face.b { left: 584px; }
+    .s4-faceframe { position: absolute; top: 462px; width: 304px; height: 304px; border: 8px solid #0b0d13; box-shadow: 0 0 0 6px #facc15, 12px 12px 0 #05060a; opacity: 0; }
+    .s4-faceframe.a { left: 128px; }
+    .s4-faceframe.b { left: 576px; }
+    .s4-tag {
+      position: absolute; top: 778px; height: 48px; padding: 0 14px; display: flex; align-items: center; opacity: 0;
+      font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; white-space: nowrap; box-shadow: 6px 6px 0 #05060a;
+    }
+    .s4-tag.a { left: 136px; background: #ef4444; color: #fff; border: 4px solid #fecaca; }
+    .s4-tag.b { left: 560px; background: #2dd4bf; color: #0b0d13; border: 4px solid #ccfbf1; }
+    .s4-vs {
+      position: absolute; left: 416px; top: 566px; width: 176px; height: 88px; opacity: 0;
+      font-family: 'Press Start 2P', monospace; font-size: 88px; line-height: 88px; color: #facc15; white-space: nowrap;
+      text-shadow: -4px 0 #0b0d13, 4px 0 #0b0d13, 0 -4px #0b0d13, 0 4px #0b0d13, 8px 8px 0 #a16207, 12px 12px 0 #05060a;
+    }
+    .s4-bar { position: absolute; top: 868px; width: 316px; height: 30px; background: #0b0d13; border: 4px solid #eef2f7; box-shadow: 6px 6px 0 #05060a; opacity: 0; }
+    .s4-bar.a { left: 136px; }
+    .s4-bar.b { left: 464px; }
+    .s4-barfill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    .s4-bar.a .s4-barfill { background: #ef4444; transform-origin: 0 50%; }
+    .s4-bar.b .s4-barfill { background: #2dd4bf; transform-origin: 100% 50%; }
+
+    /* ---------- janela da arena ---------- */
+    .s4-win {
+      position: absolute; left: 120px; top: 375px; width: 655px; height: 680px;
+      background: #11141d; border: 5px solid #facc15;
+      box-shadow: 10px 10px 0 #a16207, 18px 18px 0 #0b0d13; opacity: 0;
+    }
+    .s4-head { position: absolute; left: 0; top: 0; width: 645px; height: 64px; background: #161922; border-bottom: 4px solid #facc15; }
+    .s4-vp { position: absolute; left: 0; top: 64px; width: 645px; height: 606px; overflow: hidden; background: #0b0d13; }
+    .s4-pan { position: absolute; left: 0; top: 0; width: 960px; height: 1280px; transform-origin: 0 0; }
+    #root .s4-pan video.clip { position: absolute; left: 0; top: 0; width: 960px; height: 1280px; object-fit: fill; }
+    .s4-vpshade { position: absolute; left: 0; top: 0; width: 645px; height: 606px; box-shadow: inset 0 0 50px rgba(11, 13, 19, 0.55); }
+    .s4-stud { position: absolute; width: 18px; height: 18px; background: #eab308; border: 3px solid #0b0d13; }
+    .s4-stud.a { left: -14px; top: -14px; } .s4-stud.b { right: -14px; top: -14px; }
+    .s4-stud.c { left: -14px; bottom: -14px; } .s4-stud.d { right: -14px; bottom: -14px; }
+    .s4-hn {
+      position: absolute; top: 392px; width: 230px; opacity: 0;
+      font-family: 'Archivo Black', 'Inter', sans-serif; font-size: 28px; line-height: 56px; color: #eef2f7; white-space: nowrap;
+    }
+    .s4-hn.a { left: 190px; text-align: left; }
+    .s4-hn.b { left: 480px; text-align: right; }
+    .s4-hn.a i { font-style: normal; color: #fca5a5; }
+    .s4-hn.b i { font-style: normal; color: #5eead4; }
+
+    /* ---------- destaques sobre o comparativo ---------- */
+    .s4-hl { position: absolute; border: 5px solid #facc15; box-shadow: 0 0 0 3px #0b0d13, inset 0 0 0 3px #0b0d13; opacity: 0; }
+    .s4-hl.t { border-color: #2dd4bf; }
+    .s4-dim { position: absolute; left: 597px; top: 485px; width: 172px; height: 262px; background: rgba(11, 13, 19, 0.58); opacity: 0; }
+
+    /* ---------- chips ---------- */
+    .s4-chip {
+      position: absolute; left: 132px; height: 48px; padding: 0 20px 0 14px; display: flex; align-items: center; gap: 12px;
+      background: rgba(11, 13, 19, 0.95); border: 4px solid #facc15; box-shadow: 6px 6px 0 #05060a; opacity: 0; white-space: nowrap;
+    }
+    .s4-chip span.tx { font-family: 'Archivo Black', 'Inter', sans-serif; font-size: 28px; line-height: 32px; color: #eef2f7; }
+    .s4-chip span.tx i { font-style: normal; color: #facc15; }
+    .s4-chip.c1 { top: 884px; }
+    .s4-chip.c2 { top: 940px; border-color: #2dd4bf; }
+    .s4-chip.c2 span.tx i { color: #2dd4bf; }
+    .s4-chip.c3 { top: 996px; border-color: #22c55e; }
+    .s4-chip.c3 span.tx i { color: #22c55e; }
+
+    /* ---------- carimbo de vitoria ---------- */
+    .s4-stamp {
+      position: absolute; left: 155px; top: 805px; width: 572px; height: 136px; padding: 0 26px 0 24px; opacity: 0;
+      display: flex; align-items: center; gap: 18px;
+      background: linear-gradient(180deg, #16a34a, #14532d); border: 6px solid #facc15;
+      box-shadow: inset 0 0 0 4px #0b0d13, 10px 10px 0 #05060a;
+    }
+    .s4-stamp-k { font-family: 'Archivo Black', 'Inter', sans-serif; font-size: 41px; line-height: 50px; color: #facc15; white-space: nowrap; text-shadow: 4px 4px 0 #0b0d13; }
+    .s4-stamp-s { margin-top: 6px; font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #eef2f7; white-space: nowrap; text-shadow: 3px 3px 0 #0b0d13; }
+    .s4-shock2 { position: absolute; left: 155px; top: 805px; width: 572px; height: 136px; border: 8px solid #facc15; opacity: 0; }
+    .s4-conf { position: absolute; left: 433px; top: 859px; width: 20px; height: 20px; background: #facc15; opacity: 0; }
+    .s4-conf.w { background: #fff7c2; }
+    .s4-conf.g { background: #22c55e; }
+    .s4-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff7c2; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920">
+    <div id="s4-cam" class="s4-fill">
+      <!-- FASE 0: fundo dividido + clash -->
+      <div class="s4-split l" id="s4-splitL" data-layout-ignore></div>
+      <div class="s4-split r" id="s4-splitR" data-layout-ignore></div>
+      <svg class="s4-fill" id="s4-seam" viewBox="0 0 1080 1920" shape-rendering="crispEdges" aria-hidden="true" data-layout-ignore style="opacity:0">
+        <line x1="597" y1="0" x2="309" y2="1920" stroke="#0b0d13" stroke-width="22"/>
+        <line x1="597" y1="0" x2="309" y2="1920" stroke="#fff7c2" stroke-width="8"/>
+      </svg>
+      <div class="s4-shade" data-layout-ignore></div>
+      <div id="s4-rays" data-layout-ignore></div>
+
+      <div class="s4-kick" id="s4-kick">WANT THE <i>BEST CODE?</i></div>
+
+      <div class="s4-faceframe a" id="s4-ffA" data-layout-ignore></div>
+      <div class="s4-faceframe b" id="s4-ffB" data-layout-ignore></div>
+
+      <svg class="s4-fill" id="s4-bolts" viewBox="0 0 1080 1920" shape-rendering="crispEdges" aria-hidden="true" data-layout-ignore>
+        <polyline id="s4-bolt1" points="470,470 540,530 488,574 566,640 506,690 552,770" fill="none" stroke="#0b0d13" stroke-width="22" stroke-linejoin="miter" opacity="0"/>
+        <polyline id="s4-bolt1b" points="470,470 540,530 488,574 566,640 506,690 552,770" fill="none" stroke="#facc15" stroke-width="10" stroke-linejoin="miter" opacity="0"/>
+        <polyline id="s4-bolt2" points="600,470 520,540 574,590 500,650 560,716 520,770" fill="none" stroke="#0b0d13" stroke-width="22" stroke-linejoin="miter" opacity="0"/>
+        <polyline id="s4-bolt2b" points="600,470 520,540 574,590 500,650 560,716 520,770" fill="none" stroke="#fff7c2" stroke-width="8" stroke-linejoin="miter" opacity="0"/>
+      </svg>
+
+      <div class="s4-tag a" id="s4-tagA">CLAUDE OPUS</div>
+      <div class="s4-tag b" id="s4-tagB">GEMINI PRO</div>
+      <div class="s4-bar a" id="s4-barA" data-layout-ignore><div class="s4-barfill" id="s4-barfillA"></div></div>
+      <div class="s4-bar b" id="s4-barB" data-layout-ignore><div class="s4-barfill" id="s4-barfillB"></div></div>
+
+      <div class="s4-shock" id="s4-shock" data-layout-ignore></div>
+      <div id="s4-sparks" data-layout-ignore></div>
+
+      <!-- FASE 1: janela da arena -->
+      <div class="s4-win" id="s4-win" data-layout-ignore>
+        <div class="s4-head"></div>
+        <div class="s4-vp">
+          <div class="s4-pan" id="s4-pan">
+            <video id="s4-vid-arena1" class="clip" src="assets/captures/clip_06_arena_duel.mp4" data-start="2.2" data-duration="9.96" data-media-start="0" muted playsinline></video>
+            <video id="s4-vid-arena2" class="clip" src="assets/captures/clip_06_arena_duel.mp4" data-start="12.16" data-duration="0.57" data-media-start="9.38" muted playsinline></video>
+          </div>
+          <div class="s4-vpshade"></div>
+          <div class="s4-hl" id="s4-hlRows" style="left:3px;top:77px;width:639px;height:76px;"></div>
+          <div class="s4-hl t" id="s4-hlTrust" style="left:3px;top:263px;width:639px;height:40px;"></div>
+          <div class="s4-hl" id="s4-hlWin" style="left:207px;top:36px;width:266px;height:268px;"></div>
+        </div>
+        <i class="s4-stud a"></i><i class="s4-stud b"></i><i class="s4-stud c"></i><i class="s4-stud d"></i>
+      </div>
+      <div class="s4-dim" id="s4-dim" data-layout-ignore></div>
+
+      <div class="s4-hn a" id="s4-hnA">CLAUDE OPUS</div>
+      <div class="s4-hn b" id="s4-hnB">GEMINI PRO</div>
+
+      <!-- as faces e o VS migram para o cabecalho -->
+      <img class="s4-face a" id="s4-faceA" src="assets/sprites/face_human_Red.png" alt="">
+      <img class="s4-face b" id="s4-faceB" src="assets/sprites/face_elf_Blue.png" alt="">
+      <div class="s4-vs" id="s4-vs">VS</div>
+
+      <!-- chips -->
+      <div class="s4-chip c1" id="s4-chip1"><span id="s4-ic1"></span><span class="tx"><i>ISOLATED</i> GIT WORKTREES</span></div>
+      <div class="s4-chip c2" id="s4-chip2"><span id="s4-ic2"></span><span class="tx"><i>LIVE DIFFS</i> &amp; TRUST CHECKS</span></div>
+      <div class="s4-chip c3" id="s4-chip3"><span id="s4-ic3"></span><span class="tx"><i>ZERO</i> BRANCH CONFLICTS</span></div>
+
+      <!-- carimbo -->
+      <div id="s4-confs" data-layout-ignore></div>
+      <div class="s4-shock2" id="s4-shock2" data-layout-ignore></div>
+      <div class="s4-stamp" id="s4-stamp">
+        <span id="s4-trophy"></span>
+        <div>
+          <div class="s4-stamp-k">WINNER CROWNED</div>
+          <div class="s4-stamp-s" id="s4-stamp-s">1-CLICK MERGE</div>
+        </div>
+      </div>
+    </div>
+    <div class="s4-flash" id="s4-flash" data-layout-ignore></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // ---------- tempos (s LOCAIS da cena = global - 25.45), lidos de transcript.json ----------
+      var T_VS = 0.35;        // plano: VS explode em 0.35 s
+      var T_CLAUDE = 1.52;    // "Claude"      26.97
+      var T_GEMINI = 2.66;    // "Gemini"      28.11
+      var T_ARENA = 2.2;      // janela da arena entra
+      var T_WORKTREE = 5.97;  // "isolated"    31.42
+      var T_DIFFS = 7.32;     // "live"        32.77
+      var T_TRUST = 8.24;     // "trust"       33.69
+      var T_COMPARE = 9.27;   // "Compare"     34.72
+      var T_CROWN = 10.81;    // "crown"       36.26
+      var T_MERGE = 12.07;    // "merge"       37.52
+      var T_CHIPS_OUT = 10.62;
+
+      function rng(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      // fromTo com protecao: so o 1o tween de cada propriedade renderiza imediatamente
+      var used = new Map();
+      function ft(el, from, to, at) {
+        var u = used.get(el);
+        if (!u) { u = {}; used.set(el, u); }
+        var imm = true, k;
+        for (k in from) { if (u[k]) { imm = false; } }
+        for (k in from) { u[k] = true; }
+        if (!imm) { to.immediateRender = false; }
+        tl.fromTo(el, from, to, at);
+      }
+      function $(id) { return document.getElementById(id); }
+
+      // ---------- pixel art em SVG inline ----------
+      function pixelSVG(grid, pal) {
+        var w = grid[0].length, h = grid.length, out = '';
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var c = grid[y].charAt(x);
+            if (pal[c]) { out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[c] + '"/>'; }
+          }
+        }
+        return { w: w, h: h, body: out };
+      }
+      function svgOf(grid, pal, wpx) {
+        var g = pixelSVG(grid, pal);
+        return '<svg viewBox="0 0 ' + g.w + ' ' + g.h + '" width="' + wpx + '" height="' + Math.round(wpx * g.h / g.w) + '" shape-rendering="crispEdges" aria-hidden="true">' + g.body + '</svg>';
+      }
+      var BRANCH = [
+        '##...##',
+        '##...##',
+        '##..##.',
+        '.####..',
+        '..##...',
+        '..##...',
+        '.####..'
+      ];
+      var DIFF = [
+        '..#......',
+        '..#......',
+        '#####....',
+        '..#......',
+        '..#......',
+        '.........',
+        '....#####'
+      ];
+      var SHIELD = [
+        '.#######.',
+        '#.......#',
+        '#.....#.#',
+        '#.#..#..#',
+        '#..##...#',
+        '.#.....#.',
+        '..#...#..',
+        '...###...'
+      ];
+      var TROPHY = [
+        '###########',
+        '#.#######.#',
+        '#.#######.#',
+        '.#.#####.#.',
+        '..#.###.#..',
+        '...#####...',
+        '....###....',
+        '.....#.....',
+        '.....#.....',
+        '....###....',
+        '...#####...'
+      ];
+      $('s4-ic1').innerHTML = svgOf(BRANCH, { '#': '#facc15' }, 31);
+      $('s4-ic2').innerHTML = svgOf(DIFF, { '#': '#2dd4bf' }, 33);
+      $('s4-ic3').innerHTML = svgOf(SHIELD, { '#': '#22c55e' }, 33);
+      $('s4-trophy').innerHTML = svgOf(TROPHY, { '#': '#facc15' }, 72);
+
+      // ---------- camera ----------
+      var cam = $('s4-cam');
+      ft(cam, { x: 0, y: 0 }, { x: 0, y: 0, duration: 0.01, ease: 'none' }, 0);
+      function shake(at, pts, axis) {
+        var px = 0, py = 0;
+        for (var i = 0; i < pts.length; i++) {
+          var nx = axis === 'x' ? pts[i] : 0;
+          var ny = axis === 'y' ? pts[i] : 0;
+          ft(cam, { x: px, y: py }, { x: nx, y: ny, duration: 0.05, ease: 'none' }, at + i * 0.05);
+          px = nx; py = ny;
+        }
+      }
+      // tremor do VS: 3 micro-keyframes de +-10 px + assentamento
+      shake(T_VS, [10, -10, 7, -4, 0], 'x');
+
+      // ---------- fundo dividido ----------
+      var sL = $('s4-splitL'), sR = $('s4-splitR');
+      ft(sL, { x: -720, opacity: 1 }, { x: 0, opacity: 1, duration: 0.32, ease: 'expo.out' }, 0);
+      ft(sR, { x: 720, opacity: 1 }, { x: 0, opacity: 1, duration: 0.32, ease: 'expo.out' }, 0);
+      ft(sL, { opacity: 1 }, { opacity: 0.34, duration: 0.5, ease: 'power2.out' }, T_ARENA);
+      ft(sR, { opacity: 1 }, { opacity: 0.34, duration: 0.5, ease: 'power2.out' }, T_ARENA);
+      var seam = $('s4-seam');
+      ft(seam, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, 0.14);
+      ft(seam, { opacity: 1 }, { opacity: 0.22, duration: 0.5, ease: 'power2.out' }, T_ARENA);
+
+      // flash de corte (mascara o corte da cena anterior)
+      var flash = $('s4-flash');
+      ft(flash, { opacity: 0.9 }, { opacity: 0, duration: 0.22, ease: 'power2.out' }, 0);
+      ft(flash, { opacity: 0 }, { opacity: 0.7, duration: 0.03, ease: 'none' }, T_VS);
+      ft(flash, { opacity: 0.7 }, { opacity: 0, duration: 0.25, ease: 'power2.out' }, T_VS + 0.03);
+
+      // ---------- kicker ----------
+      var kick = $('s4-kick');
+      ft(kick, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.34, ease: 'expo.out' }, 0.26);
+      ft(kick, { opacity: 1, x: 0 }, { opacity: 0, x: 40, duration: 0.2, ease: 'power3.in' }, 1.98);
+
+      // ---------- faces (4x pixelated) ----------
+      var fA = $('s4-faceA'), fB = $('s4-faceB');
+      var ffA = $('s4-ffA'), ffB = $('s4-ffB');
+      ft(fA, { opacity: 0, x: -560 }, { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' }, 0.04);
+      ft(fB, { opacity: 0, x: 560 }, { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' }, 0.04);
+      ft(ffA, { opacity: 0, x: -560 }, { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' }, 0.04);
+      ft(ffB, { opacity: 0, x: 560 }, { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' }, 0.04);
+      // golpe de impacto nas faces junto com o VS
+      ft(fA, { y: 0 }, { y: -14, duration: 0.05, ease: 'power2.out' }, T_VS);
+      ft(fA, { y: -14 }, { y: 0, duration: 0.2, ease: 'bounce.out' }, T_VS + 0.05);
+      ft(fB, { y: 0 }, { y: -14, duration: 0.05, ease: 'power2.out' }, T_VS);
+      ft(fB, { y: -14 }, { y: 0, duration: 0.2, ease: 'bounce.out' }, T_VS + 0.05);
+      // migram para o cabecalho da janela (continuam sendo a mesma imagem 72 px escalada)
+      ft(fA, { x: 0, y: 0, scale: 1 }, { x: -3, y: -82, scale: 0.16667, duration: 0.5, ease: 'expo.inOut' }, 2.0);
+      ft(fB, { x: 0, y: 0, scale: 1 }, { x: 134, y: -82, scale: 0.16667, duration: 0.5, ease: 'expo.inOut' }, 2.0);
+      ft(ffA, { opacity: 1 }, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 2.0);
+      ft(ffB, { opacity: 1 }, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 2.0);
+
+      // ---------- tags ----------
+      var tA = $('s4-tagA'), tB = $('s4-tagB');
+      ft(tA, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }, 0.3);
+      ft(tB, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }, 0.38);
+      ft(tA, { backgroundColor: '#ef4444', color: '#ffffff' }, { backgroundColor: '#ffffff', color: '#b91c1c', duration: 0.08, ease: 'none' }, T_CLAUDE);
+      ft(tA, { backgroundColor: '#ffffff', color: '#b91c1c' }, { backgroundColor: '#ef4444', color: '#ffffff', duration: 0.3, ease: 'power2.out' }, T_CLAUDE + 0.12);
+      ft(tB, { backgroundColor: '#2dd4bf', color: '#0b0d13' }, { backgroundColor: '#ffffff', color: '#0f766e', duration: 0.08, ease: 'none' }, 1.85);
+      ft(tB, { backgroundColor: '#ffffff', color: '#0f766e' }, { backgroundColor: '#2dd4bf', color: '#0b0d13', duration: 0.3, ease: 'power2.out' }, 1.97);
+      ft(tA, { opacity: 1 }, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 2.05);
+      ft(tB, { opacity: 1 }, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 2.05);
+
+      // barras de vida
+      var bA = $('s4-barA'), bB = $('s4-barB');
+      ft(bA, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, 0.5);
+      ft(bB, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, 0.5);
+      ft($('s4-barfillA'), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.6);
+      ft($('s4-barfillB'), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.6);
+      ft(bA, { opacity: 1 }, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 2.0);
+      ft(bB, { opacity: 1 }, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 2.0);
+
+      // ---------- VS ----------
+      var vs = $('s4-vs');
+      ft(vs, { opacity: 0, scale: 4.6, x: 0, y: 0, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.12, ease: 'power4.in' }, T_VS - 0.12);
+      ft(vs, { scale: 1 }, { scale: 1.28, duration: 0.07, ease: 'power2.out' }, T_VS);
+      ft(vs, { scale: 1.28 }, { scale: 1, duration: 0.3, ease: 'elastic.out(1, 0.4)' }, T_VS + 0.07);
+      ft(vs, { x: 0, y: 0, scale: 1 }, { x: -57, y: -236, scale: 0.5, duration: 0.5, ease: 'expo.inOut' }, 2.0);
+      // VS responde a cada nome
+      ft(vs, { scale: 0.5 }, { scale: 0.64, duration: 0.1, ease: 'power2.out' }, T_GEMINI);
+      ft(vs, { scale: 0.64 }, { scale: 0.5, duration: 0.25, ease: 'power2.inOut' }, T_GEMINI + 0.1);
+
+      var shock = $('s4-shock');
+      ft(shock, { opacity: 0, scale: 1 }, { opacity: 0.95, scale: 1, duration: 0.01, ease: 'none' }, T_VS);
+      ft(shock, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 4.4, duration: 0.5, ease: 'power2.out' }, T_VS + 0.01);
+
+      // raios (12 linhas) saindo do VS
+      var raysHost = $('s4-rays');
+      for (var ry = 0; ry < 12; ry++) {
+        var rdiv = document.createElement('i');
+        rdiv.className = 's4-ray';
+        raysHost.appendChild(rdiv);
+        var ra = ry * 30 + 15;
+        ft(rdiv, { opacity: 0, scaleX: 0.1, rotation: ra }, { opacity: 0.95, scaleX: 1, rotation: ra, duration: 0.14, ease: 'power3.out' }, T_VS);
+        ft(rdiv, { opacity: 0.95 }, { opacity: 0, duration: 0.4, ease: 'power2.in' }, T_VS + 0.14);
+      }
+
+      // faiscas pixel (deterministicas)
+      var sparksHost = $('s4-sparks');
+      var sr = rng(2026);
+      for (var sp = 0; sp < 20; sp++) {
+        var sd = document.createElement('i');
+        var kind = ['', 'w', 'r', 't'][sp % 4];
+        sd.className = 's4-spark' + (kind ? ' ' + kind : '');
+        var szz = 10 + Math.floor(sr() * 3) * 4;
+        sd.style.width = szz + 'px'; sd.style.height = szz + 'px';
+        sparksHost.appendChild(sd);
+        var ang = (sp / 20) * Math.PI * 2 + sr() * 0.25;
+        var dist = 180 + sr() * 260;
+        ft(sd, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.01, ease: 'none' }, T_VS);
+        ft(sd, { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: Math.round(Math.cos(ang) * dist), y: Math.round(Math.sin(ang) * dist), duration: 0.65, ease: 'power3.out' }, T_VS + 0.01);
+      }
+
+      // relampagos pixel entre os dois: flicker deterministico
+      var bolts = [['s4-bolt1', 's4-bolt1b'], ['s4-bolt2', 's4-bolt2b']];
+      var flick = [[0.35, 1], [0.5, 0], [0.58, 1], [0.72, 0], [0.82, 1], [0.96, 0], [1.3, 1], [1.38, 0], [1.52, 1], [1.62, 0]];
+      for (var bi = 0; bi < bolts.length; bi++) {
+        for (var bj = 0; bj < 2; bj++) {
+          var be = $(bolts[bi][bj]);
+          var prev = 0;
+          for (var fi = 0; fi < flick.length; fi++) {
+            var tt = flick[fi][0] + (bi === 1 ? 0.07 : 0);
+            ft(be, { opacity: prev }, { opacity: flick[fi][1], duration: 0.01, ease: 'none' }, tt);
+            prev = flick[fi][1];
+          }
+        }
+      }
+
+      // ---------- janela da arena ----------
+      var win = $('s4-win');
+      ft(win, { opacity: 0, y: 70, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'expo.out' }, T_ARENA);
+
+      // cabecalho
+      var hnA = $('s4-hnA'), hnB = $('s4-hnB');
+      ft(hnA, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 2.4);
+      ft(hnB, { opacity: 0, x: 20, scale: 1 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: 'power3.out' }, 2.45);
+      ft(hnB, { scale: 1 }, { scale: 1.1, duration: 0.1, ease: 'power2.out' }, T_GEMINI);
+      ft(hnB, { scale: 1.1 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }, T_GEMINI + 0.1);
+
+      // enquadramento do video: acompanha a rolagem real da gravacao (media 3.3-6.1 s => cena 5.5-8.3 s)
+      var pan = $('s4-pan');
+      ft(pan, { scale: 1.065, x: -355.7, y: -287.6 }, { scale: 1.065, x: -355.7, y: -287.6, duration: 0.01, ease: 'none' }, T_ARENA);
+      ft(pan, { scale: 1.065, x: -355.7, y: -287.6 }, { scale: 1.065, x: -355.7, y: -63.9, duration: 2.8, ease: 'power2.out' }, 5.5);
+
+      // ---------- chips ----------
+      var chips = [['s4-chip1', T_WORKTREE], ['s4-chip2', T_DIFFS], ['s4-chip3', T_COMPARE]];
+      for (var ci = 0; ci < chips.length; ci++) {
+        var ce = $(chips[ci][0]);
+        ft(ce, { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, chips[ci][1] - 0.04);
+        ft(ce, { scale: 1 }, { scale: 1.06, duration: 0.1, ease: 'power2.out' }, chips[ci][1] + 0.02);
+        ft(ce, { scale: 1.06 }, { scale: 1, duration: 0.26, ease: 'back.out(2)' }, chips[ci][1] + 0.12);
+        ft(ce, { opacity: 1, x: 0 }, { opacity: 0, x: -70, duration: 0.2, ease: 'power3.in' }, T_CHIPS_OUT + ci * 0.04);
+      }
+
+      // ---------- destaques no comparativo ----------
+      var hlTrust = $('s4-hlTrust'), hlRows = $('s4-hlRows'), hlWin = $('s4-hlWin');
+      ft(hlTrust, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, T_TRUST + 0.06);
+      ft(hlTrust, { opacity: 1 }, { opacity: 0, duration: 0.2, ease: 'power2.in' }, T_COMPARE - 0.08);
+      ft(hlRows, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, T_COMPARE + 0.02);
+      ft(hlRows, { opacity: 1 }, { opacity: 0, duration: 0.2, ease: 'power2.in' }, T_CHIPS_OUT + 0.02);
+
+      // ---------- carimbo de vitoria ----------
+      var stamp = $('s4-stamp');
+      ft(stamp, { opacity: 0, scale: 2.4, rotation: -22 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.17, ease: 'power4.in' }, T_CROWN);
+      ft(stamp, { scale: 1 }, { scale: 1.08, duration: 0.08, ease: 'power2.out' }, T_CROWN + 0.17);
+      ft(stamp, { scale: 1.08 }, { scale: 1, duration: 0.3, ease: 'bounce.out' }, T_CROWN + 0.25);
+      ft(stamp, { scale: 1 }, { scale: 1.07, duration: 0.1, ease: 'power2.out' }, T_MERGE);
+      ft(stamp, { scale: 1.07 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }, T_MERGE + 0.1);
+      var stS = $('s4-stamp-s');
+      ft(stS, { color: '#eef2f7' }, { color: '#facc15', duration: 0.08, ease: 'none' }, T_MERGE);
+      ft(stS, { color: '#facc15' }, { color: '#eef2f7', duration: 0.4, ease: 'none' }, T_MERGE + 0.2);
+
+      // vencedor: A destacado, B apagado
+      ft(hlWin, { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, T_CROWN + 0.17);
+      ft($('s4-dim'), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, T_CROWN + 0.17);
+
+      // impacto: tremor vertical + flash + onda + 8 particulas
+      shake(T_CROWN + 0.17, [9, -9, 6, -3, 0], 'y');
+      ft(flash, { opacity: 0 }, { opacity: 0.55, duration: 0.03, ease: 'none' }, T_CROWN + 0.17);
+      ft(flash, { opacity: 0.55 }, { opacity: 0, duration: 0.3, ease: 'power2.out' }, T_CROWN + 0.2);
+      var shock2 = $('s4-shock2');
+      ft(shock2, { opacity: 0, scale: 1, rotation: -8 }, { opacity: 0.95, scale: 1, rotation: -8, duration: 0.01, ease: 'none' }, T_CROWN + 0.17);
+      ft(shock2, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 1.55, duration: 0.5, ease: 'power2.out' }, T_CROWN + 0.18);
+
+      var confHost = $('s4-confs');
+      var cr = rng(1881);
+      for (var pc = 0; pc < 8; pc++) {
+        var cd = document.createElement('i');
+        cd.className = 's4-conf' + (pc % 3 === 1 ? ' w' : (pc % 3 === 2 ? ' g' : ''));
+        var cs = 14 + Math.floor(cr() * 3) * 4;
+        cd.style.width = cs + 'px'; cd.style.height = cs + 'px';
+        confHost.appendChild(cd);
+        var ca = (pc / 8) * Math.PI * 2 + 0.2 + cr() * 0.2;
+        var cdist = 230 + cr() * 120;
+        ft(cd, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.01, ease: 'none' }, T_CROWN + 0.17);
+        ft(cd, { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: Math.round(Math.cos(ca) * cdist), y: Math.round(Math.sin(ca) * cdist * 0.8), duration: 0.8, ease: 'power3.out' }, T_CROWN + 0.18);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-04'] = tl;
+    })();
+  </script>
+</template>

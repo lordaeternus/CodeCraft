@@ -1,0 +1,404 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0d13;
+      font-family: 'Space Mono', monospace;
+      color: #eef2f7;
+    }
+    #root * { box-sizing: border-box; }
+
+    /* ---------- fundo ---------- */
+    .s3-bg {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background:
+        radial-gradient(ellipse 78% 40% at 50% 40%, rgba(250, 204, 21, 0.16), rgba(250, 204, 21, 0) 70%),
+        radial-gradient(ellipse 70% 30% at 50% 90%, rgba(45, 212, 191, 0.12), rgba(45, 212, 191, 0) 70%),
+        linear-gradient(rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        linear-gradient(90deg, rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        #0b0d13;
+    }
+    .s3-part { position: absolute; background: #facc15; }
+    .s3-part.t { background: #2dd4bf; }
+    .s3-scan { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0, rgba(0, 0, 0, 0.18) 2px, transparent 2px, transparent 4px); }
+
+    /* ---------- alerta "SOMEONE NEEDS YOU?" ---------- */
+    .s3-q { position: absolute; left: 120px; top: 396px; width: 768px; text-align: center; }
+    .s3-q div {
+      font-family: 'Press Start 2P', monospace; font-size: 64px; line-height: 80px; color: #eef2f7;
+      white-space: nowrap; text-shadow: 6px 6px 0 #05060a; opacity: 0;
+    }
+    .s3-q div.g { color: #facc15; text-shadow: 6px 6px 0 #a16207, 10px 10px 0 #05060a; }
+
+    .s3-bang {
+      position: absolute; left: 465px; top: 686px; width: 150px; height: 150px;
+      background: #facc15; border: 6px solid #0b0d13; box-shadow: 8px 8px 0 #a16207, 0 0 0 4px #facc15;
+      display: flex; align-items: center; justify-content: center; opacity: 0;
+    }
+    .s3-bang span { font-family: 'Press Start 2P', monospace; font-size: 96px; line-height: 96px; color: #0b0d13; margin-left: 10px; }
+    .s3-ring { position: absolute; left: 465px; top: 686px; width: 150px; height: 150px; border: 6px solid #facc15; opacity: 0; }
+    .s3-ring.t { border-color: #2dd4bf; }
+    .s3-spark { position: absolute; left: 533px; top: 754px; width: 14px; height: 14px; background: #facc15; opacity: 0; }
+    .s3-spark.t { background: #2dd4bf; }
+    .s3-spark.w { background: #fff7c2; }
+
+    /* ---------- janela Tactical Obsidian ---------- */
+    .s3-win {
+      position: absolute; left: 120px; top: 380px; width: 650px; height: 660px;
+      background: #11141d; border: 3px solid #facc15;
+      box-shadow: 10px 10px 0 #a16207, 18px 18px 0 #0b0d13; transform-origin: 0% 50%; opacity: 0;
+    }
+    .s3-head { position: absolute; left: 0; top: 0; width: 644px; height: 60px; background: #161922; border-bottom: 3px solid #facc15; }
+    .s3-vp { position: absolute; left: 0; top: 60px; width: 644px; height: 594px; overflow: hidden; background: #0b0d13; }
+    .s3-view { position: absolute; left: 0; top: 0; width: 644px; height: 594px; overflow: hidden; }
+    .s3-pan { position: absolute; left: 0; top: 0; width: 900px; height: 1200px; transform-origin: 0 0; }
+    #root .s3-pan video.clip { position: absolute; left: 0; top: 0; width: 900px; height: 1200px; object-fit: fill; }
+    .s3-shade { position: absolute; left: 0; top: 0; width: 644px; height: 594px; box-shadow: inset 0 0 60px rgba(11, 13, 19, 0.6); }
+    .s3-stud { position: absolute; width: 18px; height: 18px; background: #eab308; border: 3px solid #0b0d13; }
+    .s3-stud.a { left: -13px; top: -13px; } .s3-stud.b { right: -13px; top: -13px; }
+    .s3-stud.c { left: -13px; bottom: -13px; } .s3-stud.d { right: -13px; bottom: -13px; }
+    .s3-glow { position: absolute; left: 114px; top: 374px; width: 662px; height: 672px; border: 6px solid #2dd4bf; opacity: 0; }
+
+    /* ---------- pilulas do cabecalho ---------- */
+    .s3-pill {
+      position: absolute; left: 130px; top: 390px; height: 46px; padding: 0 16px 0 14px;
+      display: flex; align-items: center; gap: 12px; background: #0b0d13; border: 3px solid #facc15; opacity: 0;
+    }
+    .s3-pill.b { border-color: #2dd4bf; }
+    .s3-pill-k { font-family: 'Press Start 2P', monospace; font-size: 22px; line-height: 26px; color: #facc15; white-space: nowrap; }
+    .s3-pill.b .s3-pill-k { color: #2dd4bf; }
+    .s3-pill-v { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 22px; line-height: 26px; color: #a6b1c7; white-space: nowrap; }
+    .s3-pill svg { flex: none; }
+    .s3-pillping { position: absolute; left: 130px; top: 390px; width: 600px; height: 46px; border: 4px solid #facc15; opacity: 0; }
+
+    /* ---------- legendas sobre o video ---------- */
+    .s3-ban {
+      position: absolute; left: 132px; top: 938px; height: 56px; padding: 0 22px 0 18px; display: flex; align-items: center;
+      background: rgba(11, 13, 19, 0.94); border-left: 10px solid #facc15; box-shadow: 6px 6px 0 #05060a; opacity: 0;
+    }
+    .s3-ban span { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #eef2f7; white-space: nowrap; }
+    .s3-ban span i { font-style: normal; color: #facc15; }
+    .s3-ban.t { border-left-color: #2dd4bf; }
+    .s3-ban.t span i { color: #2dd4bf; }
+
+    /* ---------- keycap CTRL + K ---------- */
+    .s3-keys { position: absolute; left: 488px; top: 1004px; height: 68px; display: flex; align-items: center; gap: 14px; opacity: 0; }
+    .s3-key {
+      height: 64px; padding: 0 22px; display: flex; align-items: center; justify-content: center;
+      background: #eef2f7; border: 4px solid #0b0d13; box-shadow: 0 8px 0 #7b869d, 0 8px 0 4px #0b0d13;
+      font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #0b0d13; white-space: nowrap;
+    }
+    .s3-key.k { min-width: 68px; padding: 0 18px; background: #facc15; box-shadow: 0 8px 0 #a16207, 0 8px 0 4px #0b0d13; }
+    .s3-plus { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #facc15; text-shadow: 3px 3px 0 #05060a; }
+    .s3-keyring { position: absolute; left: 484px; top: 1004px; width: 288px; height: 64px; border: 5px solid #facc15; opacity: 0; }
+
+    /* ---------- efeitos ---------- */
+    .s3-wipe { position: absolute; left: 120px; top: 380px; width: 650px; height: 660px; }
+    .s3-cell { position: absolute; opacity: 0; }
+    .s3-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff7c2; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene-03" data-width="1080" data-height="1920">
+    <div class="s3-bg" data-layout-ignore></div>
+    <div id="s3-parts" data-layout-ignore></div>
+    <div class="s3-scan" data-layout-ignore></div>
+
+    <!-- FASE 0: alerta -->
+    <div class="s3-q">
+      <div id="s3-w1">SOMEONE</div>
+      <div id="s3-w2">NEEDS</div>
+      <div id="s3-w3" class="g">YOU?</div>
+    </div>
+    <div id="s3-sparks" data-layout-ignore></div>
+    <div class="s3-ring" id="s3-ring1" data-layout-ignore></div>
+    <div class="s3-ring t" id="s3-ring2" data-layout-ignore></div>
+    <div class="s3-ring" id="s3-ring3" data-layout-ignore></div>
+
+    <!-- FASE 1/2: janela -->
+    <div class="s3-win" id="s3-win" data-layout-ignore>
+      <div class="s3-head"></div>
+      <div class="s3-vp">
+        <!-- Fila de Decisoes -->
+        <div class="s3-view" id="s3-viewA">
+          <div class="s3-pan" id="s3-panA">
+            <video id="s3-vid-dec" class="clip" src="assets/captures/clip_04_decisions.mp4" data-start="2.3" data-duration="3.2" data-media-start="0.5" muted playsinline></video>
+          </div>
+          <div class="s3-shade"></div>
+        </div>
+        <!-- Kanban + paleta (dois segmentos: a paleta abre em 8.77) -->
+        <div class="s3-view" id="s3-viewB">
+          <div class="s3-pan" id="s3-panB">
+            <video id="s3-vid-kan1" class="clip" src="assets/captures/clip_05_board_palette.mp4" data-start="5.3" data-duration="1.24" data-media-start="0.2" muted playsinline></video>
+            <video id="s3-vid-kan2" class="clip" src="assets/captures/clip_05_board_palette.mp4" data-start="6.54" data-duration="4.36" data-media-start="0" muted playsinline></video>
+          </div>
+          <div class="s3-shade"></div>
+        </div>
+      </div>
+      <i class="s3-stud a"></i><i class="s3-stud b"></i><i class="s3-stud c"></i><i class="s3-stud d"></i>
+    </div>
+    <div class="s3-glow" id="s3-glow" data-layout-ignore></div>
+
+    <div class="s3-pillping" id="s3-pillping" data-layout-ignore></div>
+    <div class="s3-pill" id="s3-pillA">
+      <span id="s3-icA"></span>
+      <span class="s3-pill-k">DECISION QUEUE</span>
+      <span class="s3-pill-v">REPLY FROM MAP</span>
+    </div>
+    <div class="s3-pill b" id="s3-pillB">
+      <span id="s3-icB"></span>
+      <span class="s3-pill-k">KANBAN BOARD</span>
+      <span class="s3-pill-v">ALL MISSIONS</span>
+    </div>
+
+    <div class="s3-ban" id="s3-banA"><span><i>ANSWER</i> AI QUESTIONS</span></div>
+    <div class="s3-ban" id="s3-banB"><span>FLIP TO <i>KANBAN</i></span></div>
+    <div class="s3-ban t" id="s3-banC"><span>TELEPORT <i>ANYWHERE</i></span></div>
+
+    <div class="s3-keyring" id="s3-keyring" data-layout-ignore></div>
+    <div class="s3-keys" id="s3-keys">
+      <div class="s3-key" id="s3-keyCtrl">CTRL</div>
+      <div class="s3-plus">+</div>
+      <div class="s3-key k" id="s3-keyK">K</div>
+    </div>
+
+
+    <div class="s3-wipe" id="s3-wipe" data-layout-ignore></div>
+
+    <div class="s3-bang" id="s3-bang"><span>!</span></div>
+    <!-- selo do alerta no canto da janela (fica por cima do wipe) -->
+    <div class="s3-flash" id="s3-flash" data-layout-ignore></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // ---------- tempos (s LOCAIS da cena = global - 14.55), lidos de transcript.json ----------
+      var T_SOMEONE = 0.29;  // "Someone"     14.84
+      var T_NEEDS = 0.52;    // "needs"       15.07
+      var T_YOU = 0.75;      // "you"         15.30
+      var T_POP = 1.39;      // "exclamation" 15.94
+      var T_MAP = 2.52;      // "map"         17.07
+      var T_ANSWER = 3.25;   // "Answer"      17.80
+      var T_QUEUE = 4.73;    // "Decision"    19.28
+      var T_FLIP = 5.82;     // "flip"        20.37
+      var T_KANBAN = 6.29;   // "Kanban"      20.84
+      var T_TELE = 7.59;     // "teleport"    22.14
+      var T_CTRLK = 8.77;    // "Control-K"   23.32
+      var WIPE_IN = 5.12;    // pixel-wipe cobre 5.12-5.44 e revela 5.44-5.75 (termina antes de "flip")
+      var SWAP = 5.44;
+
+      function rng(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      // fromTo com protecao: so o 1o tween de cada propriedade renderiza imediatamente
+      var used = new Map();
+      function ft(el, from, to, at) {
+        var u = used.get(el);
+        if (!u) { u = {}; used.set(el, u); }
+        var imm = true, k;
+        for (k in from) { if (u[k]) { imm = false; } }
+        for (k in from) { u[k] = true; }
+        if (!imm) { to.immediateRender = false; }
+        tl.fromTo(el, from, to, at);
+      }
+      function $(id) { return document.getElementById(id); }
+
+      // ---------- pixel art em SVG inline ----------
+      function pixelSVG(grid, pal) {
+        var w = grid[0].length, h = grid.length, out = '';
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var c = grid[y].charAt(x);
+            if (pal[c]) { out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[c] + '"/>'; }
+          }
+        }
+        return { w: w, h: h, body: out };
+      }
+      function svgOf(grid, pal, wpx) {
+        var g = pixelSVG(grid, pal);
+        return '<svg viewBox="0 0 ' + g.w + ' ' + g.h + '" width="' + wpx + '" height="' + Math.round(wpx * g.h / g.w) + '" shape-rendering="crispEdges" aria-hidden="true">' + g.body + '</svg>';
+      }
+      var TARGET = [
+        '#########',
+        '#.......#',
+        '#.#####.#',
+        '#.#...#.#',
+        '#.#.#.#.#',
+        '#.#...#.#',
+        '#.#####.#',
+        '#.......#',
+        '#########'
+      ];
+      var BOARD = [
+        '###.###.###',
+        '#o#.#o#.#o#',
+        '###.###.###',
+        '...........',
+        '###.###.###',
+        '#o#.....#o#',
+        '###.....###'
+      ];
+      $('s3-icA').innerHTML = svgOf(TARGET, { '#': '#facc15' }, 27);
+      $('s3-icB').innerHTML = svgOf(BOARD, { '#': '#2dd4bf', 'o': '#0b0d13' }, 33);
+
+      // ---------- particulas de fundo ----------
+      var parts = $('s3-parts');
+      var pr = rng(20260315);
+      var partEls = [];
+      for (var p = 0; p < 18; p++) {
+        var d = document.createElement('i');
+        var sz = 6 + Math.floor(pr() * 3) * 3;
+        d.className = 's3-part' + (p % 3 === 0 ? ' t' : '');
+        d.style.width = sz + 'px'; d.style.height = sz + 'px';
+        d.style.left = Math.floor(pr() * 1040) + 'px';
+        d.style.top = (pr() < 0.5 ? Math.floor(pr() * 270) : 1290 + Math.floor(pr() * 600)) + 'px';
+        parts.appendChild(d);
+        partEls.push({ el: d, dy: 120 + pr() * 220, a: 0.25 + pr() * 0.4 });
+      }
+      for (var q = 0; q < partEls.length; q++) {
+        ft(partEls[q].el, { y: 0, opacity: partEls[q].a }, { y: -partEls[q].dy, opacity: partEls[q].a, duration: 10.9, ease: 'none' }, 0);
+      }
+
+      // ---------- FASE 0: "SOMEONE NEEDS YOU?" + "!" ----------
+      var words = [['s3-w1', T_SOMEONE], ['s3-w2', T_NEEDS], ['s3-w3', T_YOU]];
+      for (var wi = 0; wi < words.length; wi++) {
+        var we = $(words[wi][0]);
+        ft(we, { opacity: 0, scale: 1.5, y: 8 }, { opacity: 1, scale: 1, y: 0, duration: 0.2, ease: 'back.out(2.2)' }, words[wi][1]);
+        ft(we, { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.25, ease: 'power3.in' }, 2.1 + wi * 0.05);
+      }
+
+      // "!" explode em T_POP
+      var bang = $('s3-bang');
+      ft(bang, { opacity: 0, scale: 0.2, x: 0, y: 0, rotation: -14 }, { opacity: 1, scale: 1.35, rotation: 6, duration: 0.16, ease: 'power3.out' }, T_POP);
+      ft(bang, { scale: 1.35, rotation: 6 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(2.6)' }, T_POP + 0.16);
+      // pulso batendo (pops)
+      ft(bang, { scale: 1 }, { scale: 1.12, duration: 0.1, ease: 'power2.out' }, 1.85);
+      ft(bang, { scale: 1.12 }, { scale: 1, duration: 0.18, ease: 'power2.inOut' }, 1.95);
+      // encolhe para o canto da janela
+      ft(bang, { x: 0, y: 0, scale: 1 }, { x: 226, y: -375, scale: 0.4, duration: 0.5, ease: 'expo.inOut' }, 2.15);
+      // reforcos no canto: pisca em "Answer" e em "Decision Queue"
+      ft(bang, { scale: 0.4 }, { scale: 0.5, duration: 0.1, ease: 'power2.out' }, T_ANSWER);
+      ft(bang, { scale: 0.5 }, { scale: 0.4, duration: 0.2, ease: 'power2.inOut' }, T_ANSWER + 0.1);
+      ft(bang, { scale: 0.4 }, { scale: 0.52, duration: 0.1, ease: 'power2.out' }, T_QUEUE);
+      ft(bang, { scale: 0.52 }, { scale: 0.4, duration: 0.2, ease: 'power2.inOut' }, T_QUEUE + 0.1);
+
+      var rings = ['s3-ring1', 's3-ring2', 's3-ring3'];
+      for (var ri = 0; ri < rings.length; ri++) {
+        var rg = $(rings[ri]);
+        var tr = T_POP + ri * 0.16;
+        ft(rg, { opacity: 0, scale: 1 }, { opacity: 0.95, scale: 1, duration: 0.01, ease: 'none' }, tr);
+        ft(rg, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 3.6, duration: 0.6, ease: 'power2.out' }, tr + 0.01);
+      }
+
+      // estilhacos pixel (deterministicos)
+      var sparksHost = $('s3-sparks');
+      var sr = rng(777);
+      for (var sp = 0; sp < 14; sp++) {
+        var sdiv = document.createElement('i');
+        sdiv.className = 's3-spark' + (sp % 3 === 0 ? ' t' : (sp % 3 === 1 ? ' w' : ''));
+        sparksHost.appendChild(sdiv);
+        var ang = (sp / 14) * Math.PI * 2 + sr() * 0.3;
+        var dist = 170 + sr() * 150;
+        var szz = 10 + Math.floor(sr() * 3) * 4;
+        sdiv.style.width = szz + 'px'; sdiv.style.height = szz + 'px';
+        ft(sdiv, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.01, ease: 'none' }, T_POP);
+        ft(sdiv, { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: Math.round(Math.cos(ang) * dist), y: Math.round(Math.sin(ang) * dist), duration: 0.6, ease: 'power3.out' }, T_POP + 0.01);
+      }
+
+      var flash = $('s3-flash');
+      ft(flash, { opacity: 0 }, { opacity: 0.55, duration: 0.05, ease: 'power2.out' }, T_POP);
+      ft(flash, { opacity: 0.55 }, { opacity: 0, duration: 0.3, ease: 'power2.out' }, T_POP + 0.05);
+
+      // ---------- FASE 1: janela com a Fila de Decisoes ----------
+      var win = $('s3-win');
+      ft(win, { opacity: 0, x: 140, scale: 0.94, rotationY: 34, transformPerspective: 1200 },
+        { opacity: 1, x: 0, scale: 1, rotationY: 0, transformPerspective: 1200, duration: 0.62, ease: 'expo.out' }, 2.15);
+      ft($('s3-panA'), { scale: 0.8, x: -38, y: -183 }, { scale: 0.845, x: -58.3, y: -210, duration: 3.2, ease: 'none' }, 2.3);
+
+      var pillA = $('s3-pillA');
+      ft(pillA, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, T_MAP);
+      ft(pillA, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, SWAP);
+      // pulso no pill em "Decision Queue"
+      var pping = $('s3-pillping');
+      ft(pping, { opacity: 0, scale: 1 }, { opacity: 0.95, scale: 1, duration: 0.01, ease: 'none' }, T_QUEUE);
+      ft(pping, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 1.12, duration: 0.5, ease: 'power2.out' }, T_QUEUE + 0.01);
+
+      // legenda "ANSWER AI QUESTIONS"
+      var banA = $('s3-banA');
+      ft(banA, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, T_ANSWER);
+      ft(banA, { opacity: 1, x: 0 }, { opacity: 0, x: -30, duration: 0.18, ease: 'power3.in' }, 5.0);
+
+      // ---------- TRANSICAO: pixel-wipe ----------
+      var wipe = $('s3-wipe');
+      var COLS = 13, ROWS = 12, CW = 50, CH = 55;
+      var COLORS = ['#facc15', '#eab308', '#2dd4bf', '#facc15'];
+      var wr = rng(4242);
+      for (var rr = 0; rr < ROWS; rr++) {
+        for (var cc = 0; cc < COLS; cc++) {
+          var cell = document.createElement('i');
+          cell.className = 's3-cell';
+          cell.style.left = (cc * CW) + 'px'; cell.style.top = (rr * CH) + 'px';
+          cell.style.width = CW + 'px'; cell.style.height = CH + 'px';
+          cell.style.background = COLORS[(rr * 3 + cc * 5 + Math.floor(wr() * 4)) % 4];
+          wipe.appendChild(cell);
+          var dl = cc * 0.011 + wr() * 0.035;
+          ft(cell, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: 'none' }, WIPE_IN + dl);
+          ft(cell, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: 'none' }, SWAP + dl);
+        }
+      }
+
+      // troca do conteudo escondida atras do wipe
+      var viewA = $('s3-viewA');
+      var viewB = $('s3-viewB');
+      var pillB = $('s3-pillB');
+      ft(viewA, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, SWAP);
+      ft(viewB, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: 'none' }, SWAP);
+      ft(pillB, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: 'none' }, SWAP);
+
+      // ---------- FASE 2: Kanban + Ctrl+K ----------
+      var panB = $('s3-panB');
+      ft(panB, { scale: 0.715, x: 0, y: 0 }, { scale: 1, x: -128, y: -65, duration: 3.0, ease: 'power2.inOut' }, SWAP);
+      ft(panB, { scale: 1, x: -128, y: -65 }, { scale: 1.06, x: -155, y: -86.7, duration: 2.4, ease: 'none' }, 8.5);
+
+      // legendas: FLIP TO KANBAN -> TELEPORT ANYWHERE
+      var banB = $('s3-banB');
+      ft(banB, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, T_FLIP);
+      ft(banB, { opacity: 1, x: 0 }, { opacity: 0, x: -30, duration: 0.18, ease: 'power3.in' }, 7.35);
+      var banC = $('s3-banC');
+      ft(banC, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, T_TELE);
+
+      // keycap CTRL + K pula exatamente quando a paleta abre
+      var keys = $('s3-keys');
+      ft(keys, { opacity: 0, y: 40 }, { opacity: 1, y: -22, duration: 0.14, ease: 'power2.out' }, T_CTRLK);
+      ft(keys, { y: -22 }, { y: 0, duration: 0.3, ease: 'bounce.out' }, T_CTRLK + 0.14);
+      var kk = $('s3-keyK');
+      ft(kk, { y: 0 }, { y: 7, duration: 0.07, ease: 'power2.in' }, 9.55);
+      ft(kk, { y: 7 }, { y: 0, duration: 0.14, ease: 'power2.out' }, 9.62);
+      var kring = $('s3-keyring');
+      ft(kring, { opacity: 0, scale: 1 }, { opacity: 0.95, scale: 1, duration: 0.01, ease: 'none' }, T_CTRLK);
+      ft(kring, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 1.35, duration: 0.55, ease: 'power2.out' }, T_CTRLK + 0.01);
+      var glow = $('s3-glow');
+      ft(glow, { opacity: 0 }, { opacity: 0.9, duration: 0.06, ease: 'none' }, T_CTRLK);
+      ft(glow, { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: 'power2.out' }, T_CTRLK + 0.06);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-03'] = tl;
+    })();
+  </script>
+</template>
