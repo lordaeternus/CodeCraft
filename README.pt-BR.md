@@ -12,6 +12,10 @@ Cada projeto vira um prédio. Cada conversa vira um herói. Pelo mapa, você vê
 
 O CodeCraft roda no seu computador. Ele é uma interface complementar: **o T3 Code continua sendo o servidor que executa os agentes**. A interface do app está em português do Brasil.
 
+<p align="center">
+  <img src="docs/screenshots/map.png" alt="Mapa de estratégia do CodeCraft em modo demonstração" width="100%">
+</p>
+
 - [Instalar](#instalação-no-windows)
 - [Experimentar a demonstração](#demonstração-sem-t3-code)
 - [Rodar sem a janela do T3 Code](#usar-sem-abrir-a-janela-do-t3-code)
@@ -27,6 +31,10 @@ O CodeCraft roda no seu computador. Ele é uma interface complementar: **o T3 Co
 | **Esquadrões e Sentinelas** | Organize missões em etapas e programe verificações recorrentes dos seus projetos. |
 | **Forja e entrega** | Execute scripts declarados pelo projeto, acompanhe os logs e revise arquivos alterados, PRs e CI. |
 | **Docs, tarefas e Obsidian** | Consulte a documentação do projeto e, se quiser, conecte um cofre local do Obsidian. |
+
+| Quadro (Kanban) | Arena A/B |
+| :---: | :---: |
+| ![Quadro Kanban do CodeCraft](docs/screenshots/board.png) | ![Arena A/B do CodeCraft](docs/screenshots/arena.png) |
 
 ## Instalação no Windows
 
@@ -48,7 +56,7 @@ O CodeCraft roda no seu computador. Ele é uma interface complementar: **o T3 Co
 
    A arte não vem no repositório porque a licença não permite redistribuir o pacote. O atalho abaixo gera os arquivos necessários; se preferir fazer essa etapa manualmente, rode `npm run assets`.
 
-3. Com o servidor do T3 Code rodando, dê dois cliques em `Guarnicao.cmd`. O atalho compila a interface quando necessário e abre o CodeCraft em [127.0.0.1:4317](http://127.0.0.1:4317). Para parar o CodeCraft, feche a janela do terminal aberta pelo atalho.
+3. Com o servidor do T3 Code rodando, dê dois cliques em `Guarnicao.cmd`. O atalho compila a interface quando necessário e abre o CodeCraft em `http://127.0.0.1:4317`. Para parar o CodeCraft, feche a janela do terminal aberta pelo atalho.
 
 ### Usar sem abrir a janela do T3 Code
 
@@ -63,10 +71,16 @@ Depois, abra `Guarnicao.cmd` normalmente. No Windows, o serviço roda enquanto v
 
 ## Demonstração sem T3 Code
 
-Prepare as dependências e a arte como acima. Abra `Guarnicao.cmd` e acesse uma das telas de demonstração. Nesse modo, as ações usam dados de exemplo: não enviam mensagens para agentes nem alteram projetos.
+Prepare as dependências e a arte como acima. Abra o `Guarnicao.cmd` no seu computador e depois acesse um dos endereços locais abaixo no navegador (eles só funcionam com o CodeCraft rodando na sua máquina). Nesse modo, as ações usam dados de exemplo: não enviam mensagens para agentes nem alteram projetos.
 
-- [Mapa](http://127.0.0.1:4317/?demo=1) · [Quadro](http://127.0.0.1:4317/?demo=1&view=board) · [Arena](http://127.0.0.1:4317/?demo=1&arena=1)
-- [Heróis em Ofício](http://127.0.0.1:4317/?demo=1&heroMotion=1) · [Mapa com 156 heróis](http://127.0.0.1:4317/?demo=1&stress=1) · [Tema Pergaminho](http://127.0.0.1:4317/?demo=1&theme=parchment)
+| Tela | Endereço local |
+| --- | --- |
+| **Mapa** | `http://127.0.0.1:4317/?demo=1` |
+| **Quadro** | `http://127.0.0.1:4317/?demo=1&view=board` |
+| **Arena** | `http://127.0.0.1:4317/?demo=1&arena=1` |
+| **Heróis em Ofício** | `http://127.0.0.1:4317/?demo=1&heroMotion=1` |
+| **Mapa com 156 heróis** | `http://127.0.0.1:4317/?demo=1&stress=1` |
+| **Tema Pergaminho** | `http://127.0.0.1:4317/?demo=1&theme=parchment` |
 
 **Atalhos:** `Ctrl+K` abre a busca e as ações rápidas, `Ctrl+D` abre a fila de decisões, `Alt+V` alterna as visões e `Esc` fecha o painel atual. Em uma conversa, digite `/` para ver os comandos disponíveis.
 
@@ -90,7 +104,7 @@ npm run build      # Compila a interface em dist/
 npm start          # Serve a interface compilada em 127.0.0.1:4317
 ```
 
-Com `npm run dev`, a interface abre em [127.0.0.1:5173](http://127.0.0.1:5173). Use dados de demonstração ou fixtures sintéticas ao relatar problemas; não anexe tokens, logs privados ou conversas reais a uma issue pública.
+Com `npm run dev`, a interface abre em `http://127.0.0.1:5173`. Use dados de demonstração ou fixtures sintéticas ao relatar problemas; não anexe tokens, logs privados ou conversas reais a uma issue pública.
 
 ## Créditos e licenças
 

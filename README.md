@@ -12,6 +12,10 @@ Each project becomes a building. Each conversation becomes a hero. The map shows
 
 CodeCraft runs on your computer. It's a companion interface: **T3 Code is still the server that runs the agents**. The app interface is currently in Brazilian Portuguese.
 
+<p align="center">
+  <img src="docs/screenshots/map.png" alt="CodeCraft strategy map in demo mode" width="100%">
+</p>
+
 - [Install on Windows](#install-on-windows)
 - [Try the demo](#demo-without-t3-code)
 - [Run without the T3 Code window](#run-without-the-t3-code-window)
@@ -27,6 +31,10 @@ CodeCraft runs on your computer. It's a companion interface: **T3 Code is still 
 | **Squads and Sentinels** | Organize missions into stages and schedule recurring project checks. |
 | **Forge and code review** | Run scripts defined by the project, follow their logs, and review changed files, pull requests, and CI status. |
 | **Docs, tasks, and Obsidian** | Browse project documentation and optionally connect a local Obsidian vault. |
+
+| Board (Kanban) | A/B Arena |
+| :---: | :---: |
+| ![CodeCraft Kanban board](docs/screenshots/board.png) | ![CodeCraft A/B Arena](docs/screenshots/arena.png) |
 
 ## Install on Windows
 
@@ -48,7 +56,7 @@ CodeCraft runs on your computer. It's a companion interface: **T3 Code is still 
 
    The art isn't bundled because its license doesn't allow redistribution. The launcher prepares the assets on first run. You can also generate them manually with `npm run assets`.
 
-3. With the T3 Code server running, double-click `Guarnicao.cmd`. The launcher builds the interface when needed and opens CodeCraft at [127.0.0.1:4317](http://127.0.0.1:4317). To stop CodeCraft, close the terminal window opened by the launcher.
+3. With the T3 Code server running, double-click `Guarnicao.cmd`. The launcher builds the interface when needed and opens CodeCraft at `http://127.0.0.1:4317`. To stop CodeCraft, close the terminal window opened by the launcher.
 
 ### Run without the T3 Code window
 
@@ -63,10 +71,16 @@ Then open `Guarnicao.cmd` as usual. On Windows, the service runs while you're si
 
 ## Demo without T3 Code
 
-Install the dependencies and prepare the art as described above. Open `Guarnicao.cmd`, then use one of the demo links. Demo actions use sample data: they don't send messages to agents or change your projects.
+Install the dependencies and prepare the art as described above. Start `Guarnicao.cmd` locally, then open one of these local URLs in your browser (they only work while CodeCraft is running on your computer). Demo actions use sample data: they don't send messages to agents or change your projects.
 
-- [Map](http://127.0.0.1:4317/?demo=1) · [Board](http://127.0.0.1:4317/?demo=1&view=board) · [Arena](http://127.0.0.1:4317/?demo=1&arena=1)
-- [Hero role animations](http://127.0.0.1:4317/?demo=1&heroMotion=1) · [Map with 156 heroes](http://127.0.0.1:4317/?demo=1&stress=1) · [Parchment theme](http://127.0.0.1:4317/?demo=1&theme=parchment)
+| Screen | Local URL |
+| --- | --- |
+| **Map** | `http://127.0.0.1:4317/?demo=1` |
+| **Board** | `http://127.0.0.1:4317/?demo=1&view=board` |
+| **Arena** | `http://127.0.0.1:4317/?demo=1&arena=1` |
+| **Hero role animations** | `http://127.0.0.1:4317/?demo=1&heroMotion=1` |
+| **Map with 156 heroes** | `http://127.0.0.1:4317/?demo=1&stress=1` |
+| **Parchment theme** | `http://127.0.0.1:4317/?demo=1&theme=parchment` |
 
 **Shortcuts:** `Ctrl+K` opens search and quick actions, `Ctrl+D` opens the decision queue, `Alt+V` switches views, and `Esc` closes the current panel. Type `/` in a conversation to see available commands.
 
@@ -90,7 +104,7 @@ npm run build      # Builds the UI into dist/
 npm start          # Serves the built UI at 127.0.0.1:4317
 ```
 
-With `npm run dev`, open the UI at [127.0.0.1:5173](http://127.0.0.1:5173). When reporting an issue, use demo data or synthetic fixtures. Don't attach tokens, private logs, or real conversations to a public issue.
+With `npm run dev`, open the UI at `http://127.0.0.1:5173`. When reporting an issue, use demo data or synthetic fixtures. Don't attach tokens, private logs, or real conversations to a public issue.
 
 ## Credits and licenses
 
