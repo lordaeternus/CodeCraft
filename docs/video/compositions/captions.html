@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    #root * { box-sizing: border-box; }
+
+    /* Banda de legendas: dentro da safe-zone (x 120..770, y 1088..1236). */
+    #cap-box {
+      position: absolute;
+      left: 120px;
+      top: 1088px;
+      width: 650px;
+      height: 148px;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 650px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-pill {
+      display: block;
+      max-width: 650px;
+      padding: 12px 22px;
+      text-align: center;
+      background: rgba(11, 13, 19, 0.84);
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      border-radius: 12px;
+      font-family: 'Archivo Black', 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 52px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 4px 0 #0b0d13;
+      text-wrap: balance;
+    }
+    .cap-w {
+      display: inline-block;
+      transform-origin: 50% 70%;
+      color: #ffffff;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-box" data-layout-allow-caption-zone></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="assets/captions-data.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 58.0;
+      var WHITE = '#ffffff';
+      var GOLD = '#facc15';
+      var CAPS = window.__CODECRAFT_CAPTIONS || [];
+      var box = document.getElementById('cap-box');
+
+      // 1) DOM de todos os grupos, criado de forma deterministica ANTES de registrar a timeline.
+      var groupEls = [];
+      var pillEls = [];
+      var wordEls = [];
+      CAPS.forEach(function (g) {
+        var ge = document.createElement('div');
+        ge.className = 'cap-group';
+        ge.id = 'cap-' + g.id;
+        var pill = document.createElement('div');
+        pill.className = 'cap-pill';
+        var ws = [];
+        g.words.forEach(function (w, i) {
+          if (i > 0 && g.words[i - 1].text.slice(-1) !== '/') { pill.appendChild(document.createTextNode(' ')); }
+          var se = document.createElement('span');
+          se.className = 'cap-w';
+          se.textContent = w.text;
+          pill.appendChild(se);
+          ws.push(se);
+        });
+        ge.appendChild(pill);
+        box.appendChild(ge);
+        groupEls.push(ge);
+        pillEls.push(pill);
+        wordEls.push(ws);
+      });
+
+      // 2) Timeline: entrada rapida, palavra ativa dourada com micro-pop, hard kill no fim do grupo.
+      CAPS.forEach(function (g, gi) {
+        var ge = groupEls[gi];
+        var pill = pillEls[gi];
+        var lastEnd = g.words[g.words.length - 1].end;
+
+        tl.fromTo(ge, { opacity: 0, visibility: 'hidden' }, { opacity: 1, visibility: 'visible', duration: 0.08, ease: 'power1.out' }, g.start);
+        tl.fromTo(pill, { scale: 0.9, y: 12 }, { scale: 1, y: 0, duration: 0.14, ease: 'back.out(2.2)' }, g.start);
+
+        g.words.forEach(function (w, wj) {
+          var el = wordEls[gi][wj];
+          var d = Math.max(0.03, w.end - w.start);
+          var d1 = Math.min(0.08, d * 0.4);
+          var d2 = Math.max(0.01, Math.min(0.14, d - d1));
+          tl.fromTo(el, { scale: 1, color: WHITE }, { scale: 1.12, color: GOLD, duration: d1, ease: 'power2.out' }, w.start);
+          tl.to(el, { scale: 1.04, duration: d2, ease: 'power1.inOut' }, w.start + d1);
+          tl.to(el, { scale: 1, color: WHITE, duration: 0.1, ease: 'power1.out' }, w.end);
+        });
+
+        var fd = (g.end - lastEnd >= 0.10) ? 0.10 : 0.04;
+        tl.to(ge, { opacity: 0, duration: fd, ease: 'power2.in' }, g.end - fd);
+        tl.set(ge, { opacity: 0, visibility: 'hidden' }, g.end);
+      });
+
+      // Mantem a duracao da timeline igual a da composicao.
+      tl.fromTo(box, { opacity: 1 }, { opacity: 1, duration: 0.01, immediateRender: false }, DUR - 0.01);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,226 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Press Start 2P', monospace;
+      color: #eef2f7;
+    }
+    #root * { box-sizing: border-box; }
+
+    /* Faixa do HUD: x 120..880, y 292..348 (dentro da safe-zone). */
+    #hud-bar {
+      position: absolute;
+      left: 120px;
+      top: 292px;
+      width: 760px;
+      height: 56px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #11141dcc;
+      border: 4px solid #eab308;
+      box-shadow: inset 0 0 0 2px #05060a, inset 0 -4px 0 #a16207;
+      opacity: 0;
+    }
+
+    /* ---------- esquerda: QUEST ---------- */
+    #hud-left { display: flex; align-items: center; gap: 10px; width: 329px; height: 40px; flex: none; }
+    #hud-sword { width: 27px; height: 27px; flex: none; display: block; }
+    #hud-quest { display: flex; align-items: center; gap: 12px; height: 40px; }
+    #hud-qlabel { font-size: 28px; line-height: 32px; color: #eab308; white-space: nowrap; text-shadow: 3px 3px 0 #05060a; }
+    #hud-qnum { position: relative; width: 140px; height: 32px; }
+    .hud-qn { position: absolute; left: 0; top: 0; width: 140px; height: 32px; font-size: 28px; line-height: 32px; color: #ffffff; white-space: nowrap; text-shadow: 3px 3px 0 #05060a; }
+
+    /* ---------- centro: progresso ---------- */
+    #hud-prog { position: relative; flex: none; width: 170px; height: 22px; background: #05060a; border: 3px solid #a16207; }
+    #hud-fill { position: absolute; left: 0; top: 0; width: 0px; height: 16px; background: linear-gradient(90deg, #22c55e 0%, #a3e635 55%, #eab308 100%); }
+    #hud-fill::after { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: rgba(255, 255, 255, 0.35); }
+    .hud-notch { position: absolute; top: 0; width: 3px; height: 16px; background: #05060a; }
+
+    /* ---------- direita: ouro + equalizador ---------- */
+    #hud-right { display: flex; align-items: center; gap: 8px; width: 189px; height: 40px; flex: none; }
+    #hud-coin { width: 27px; height: 27px; flex: none; display: block; }
+    #hud-gold { transform-origin: 0% 60%; width: 84px; height: 32px; font-size: 28px; line-height: 32px; color: #facc15; white-space: nowrap; text-shadow: 3px 3px 0 #05060a; }
+    #hud-eq { position: relative; width: 56px; height: 30px; margin-left: 6px; flex: none; }
+    .hud-eqb { position: absolute; bottom: 0; width: 8px; height: 6px; background: #2dd4bf; box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35); }
+  </style>
+
+  <div id="root" data-composition-id="hud-overlay" data-width="1080" data-height="1920">
+    <div id="hud-bar">
+      <div id="hud-left">
+        <div id="hud-sword"></div>
+        <div id="hud-quest">
+          <span id="hud-qlabel">QUEST</span>
+          <div id="hud-qnum">
+            <span class="hud-qn" id="hud-q1">01/05</span>
+            <span class="hud-qn" id="hud-q2">02/05</span>
+            <span class="hud-qn" id="hud-q3">03/05</span>
+            <span class="hud-qn" id="hud-q4">04/05</span>
+            <span class="hud-qn" id="hud-q5">05/05</span>
+          </div>
+        </div>
+      </div>
+      <div id="hud-prog">
+        <div id="hud-fill"></div>
+        <div id="hud-notches"></div>
+      </div>
+      <div id="hud-right">
+        <div id="hud-coin"></div>
+        <div id="hud-gold">0</div>
+        <div id="hud-eq">
+          <div class="hud-eqb" id="hud-eq0" style="left:0px"></div>
+          <div class="hud-eqb" id="hud-eq1" style="left:12px"></div>
+          <div class="hud-eqb" id="hud-eq2" style="left:24px"></div>
+          <div class="hud-eqb" id="hud-eq3" style="left:36px"></div>
+          <div class="hud-eqb" id="hud-eq4" style="left:48px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="assets/beats-data.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // ---------- tempos LOCAIS (s) = global - 3.64 ----------
+      var OFFSET = 3.64;
+      var DUR = 50.36;
+      var CUTS = [0, 10.91, 21.81, 34.54, 45.45];                 // globais 3.64 / 14.55 / 25.45 / 38.18 / 49.09
+      var GOLD_EVENTS = [                                          // [t local, valor final]
+        [13.05 - OFFSET, 100],                                     // horda
+        [19.75 - OFFSET, 220],                                     // Kanban
+        [36.26 - OFFSET, 370],                                     // "crown"
+        [47.10 - OFFSET, 500]                                      // "parchment"
+      ];
+
+      function $(id) { return document.getElementById(id); }
+
+      // ---------- pixel art (SVG) ----------
+      function svgOf(grid, pal, px) {
+        var w = 0, h = grid.length, out = '', y, x, c;
+        for (y = 0; y < h; y++) { if (grid[y].length > w) { w = grid[y].length; } }
+        for (y = 0; y < h; y++) {
+          for (x = 0; x < grid[y].length; x++) {
+            c = grid[y].charAt(x);
+            if (pal[c]) { out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[c] + '"/>'; }
+          }
+        }
+        return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + (w * px) + '" height="' + (h * px) + '" shape-rendering="crispEdges" aria-hidden="true">' + out + '</svg>';
+      }
+      var SWORD = [
+        '........w',
+        '.......ws',
+        '......ws.',
+        '.g...ws..',
+        '..g.ws...',
+        '...gs....',
+        '..hhg....',
+        '.hh..g...',
+        'pp.......'
+      ];
+      var COIN = [
+        '..ooooo..',
+        '.oyyyyyo.',
+        'oyhyydyyo',
+        'oyhyydyyo',
+        'oyyyydyyo',
+        'oyyyydyyo',
+        'oyyyyyyyo',
+        '.oyyyyyo.',
+        '..ooooo..'
+      ];
+      $('hud-sword').innerHTML = svgOf(SWORD, { w: '#f1f5f9', s: '#94a3b8', g: '#eab308', h: '#b45309', p: '#facc15' }, 3);
+      $('hud-coin').innerHTML = svgOf(COIN, { o: '#a16207', y: '#facc15', h: '#fff7c2', d: '#eab308' }, 3);
+
+      // ---------- cortes de ato no progresso (entalhes) ----------
+      var notchHost = $('hud-notches');
+      var innerW = 164; // barra de 170px menos a borda de 3px de cada lado
+      (function () {
+        var i, n;
+        for (i = 1; i < CUTS.length; i++) {
+          n = document.createElement('div');
+          n.className = 'hud-notch';
+          n.style.left = (Math.round(innerW * CUTS[i] / DUR) - 1) + 'px';
+          notchHost.appendChild(n);
+        }
+      })();
+
+      // ---------- estado inicial ----------
+      var bar = $('hud-bar');
+      var fill = $('hud-fill');
+      var gold = $('hud-gold');
+      var coin = $('hud-coin');
+      var qn = [$('hud-q1'), $('hud-q2'), $('hud-q3'), $('hud-q4'), $('hud-q5')];
+      var eq = [$('hud-eq0'), $('hud-eq1'), $('hud-eq2'), $('hud-eq3'), $('hud-eq4')];
+      gsap.set(bar, { opacity: 0 });
+      gsap.set(fill, { width: 0 });
+      gsap.set(qn.slice(1), { opacity: 0 });
+      gsap.set(eq, { height: 6 });
+
+      // ---------- entrada e saida ----------
+      tl.fromTo(bar, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 0);
+      tl.to(bar, { opacity: 0, duration: 0.3, ease: 'power1.in' }, DUR - 0.3);
+
+      // ---------- progresso 0 -> 100% ----------
+      tl.fromTo(fill, { width: 0 }, { width: innerW, duration: DUR, ease: 'none' }, 0);
+
+      // ---------- quest 01/05 -> 05/05 ----------
+      var k;
+      for (k = 1; k < CUTS.length; k++) {
+        tl.fromTo(qn[k - 1], { opacity: 1 }, { opacity: 0, duration: 0.08, ease: 'none', immediateRender: false }, CUTS[k]);
+        tl.fromTo(qn[k], { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, CUTS[k] + 0.08);
+        tl.fromTo($('hud-qlabel'), { color: '#ffffff' }, { color: '#eab308', duration: 0.5, ease: 'power1.out', immediateRender: false }, CUTS[k] + 0.04);
+      }
+
+      // ---------- ouro: salto + contagem ----------
+      var counter = { v: 0 };
+      var prev = 0;
+      GOLD_EVENTS.forEach(function (ev) {
+        var t = ev[0], target = ev[1], from = prev;
+        tl.fromTo(counter, { v: from }, {
+          v: target, duration: 0.55, ease: 'power2.out', immediateRender: false,
+          onUpdate: function () { gold.textContent = String(Math.round(counter.v)); }
+        }, t);
+        tl.fromTo(coin, { y: 0 }, { y: -7, duration: 0.12, ease: 'power2.out', immediateRender: false }, t);
+        tl.to(coin, { y: 0, duration: 0.3, ease: 'bounce.out' }, t + 0.12);
+        tl.fromTo(gold, { scale: 1, color: '#facc15' }, { scale: 1.22, color: '#ffffff', duration: 0.12, ease: 'power2.out', immediateRender: false }, t);
+        tl.to(gold, { scale: 1, color: '#facc15', duration: 0.4, ease: 'back.out(2)' }, t + 0.12);
+        prev = target;
+      });
+
+      // ---------- equalizador nas batidas (determinista: LCG semeada pelo indice da batida) ----------
+      var BEATS = window.__CODECRAFT_BEATS || [];
+      function lcg(seed) {
+        var s = (seed * 2654435761) >>> 0;
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        return s / 4294967296;
+      }
+      BEATS.forEach(function (bt, bi) {
+        var t = bt - OFFSET;
+        if (t < 0 || t > DUR - 0.5) { return; }
+        eq.forEach(function (el, ei) {
+          var h = 10 + Math.round(lcg(bi * 7 + ei * 131 + 17) * 18);   // 10..28 px
+          if (bi % 4 === 0) { h = Math.min(28, h + 6); }                // acento no 1o tempo do compasso
+          tl.fromTo(el, { height: 6 }, { height: h, duration: 0.09, ease: 'power2.out', repeat: 1, yoyo: true, immediateRender: false }, t);
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['hud-overlay'] = tl;
+    })();
+  </script>
+</template>
