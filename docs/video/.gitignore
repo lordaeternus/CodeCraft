@@ -7,3 +7,5 @@ assets/audio/
 *.mp3
 .cache/
 .debug/
+__pycache__/
+*.pyc

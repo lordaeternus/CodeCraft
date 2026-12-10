@@ -1,0 +1,38 @@
+[
+  {
+    "actId": "act1",
+    "targetStart": 0,
+    "targetEnd": 3.64,
+    "text": "Twelve AI coding agents running... and zero clue who's doing what?"
+  },
+  {
+    "actId": "act2",
+    "targetStart": 3.64,
+    "targetEnd": 14.55,
+    "text": "Meet CodeCraft. A living strategy-game map for your T3 Code agents. Every repo becomes a castle. Every AI chat becomes a fantasy hero — leaders delegating, builders forging, reviewers inspecting, scouts exploring."
+  },
+  {
+    "actId": "act3",
+    "targetStart": 14.55,
+    "targetEnd": 25.45,
+    "text": "Someone needs you? An exclamation pops on the map. Answer AI questions from the Decision Queue, flip to the Kanban board, or teleport anywhere with Control-K."
+  },
+  {
+    "actId": "act4",
+    "targetStart": 25.45,
+    "targetEnd": 38.18,
+    "text": "Want the best code? Throw Claude Opus and Gemini Pro into the A/B Arena. Same prompt, isolated Git worktrees, live diffs, and trust checks. Compare side by side — and crown one winner in a single merge."
+  },
+  {
+    "actId": "act5",
+    "targetStart": 38.18,
+    "targetEnd": 49.09,
+    "text": "Build failed in the Forge? Click once to send the error straight back to an agent. Track PRs, run autonomous squads, and switch tactical dark or parchment."
+  },
+  {
+    "actId": "act6",
+    "targetStart": 49.09,
+    "targetEnd": 60.0,
+    "text": "CodeCraft. Free, local, open source on GitHub. Ready to ditch the tabs?"
+  }
+]

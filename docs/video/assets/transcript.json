@@ -1,0 +1,1084 @@
+{
+  "engine": "edge-tts",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "duration": 60.0,
+  "normalization": "gain 1.23 dB",
+  "acts": [
+    {
+      "id": "act1",
+      "start": 0.25,
+      "end": 3.41,
+      "speechStart": 0.29,
+      "speechEnd": 3.41,
+      "rate": "+30%",
+      "pauseRemoved": 0.313,
+      "tempo": 1.0,
+      "delay": 0.25
+    },
+    {
+      "id": "act2",
+      "start": 3.74,
+      "end": 14.029,
+      "speechStart": 3.776,
+      "speechEnd": 14.029,
+      "rate": "+30%",
+      "pauseRemoved": 1.17,
+      "tempo": 1.12,
+      "delay": 0.1
+    },
+    {
+      "id": "act3",
+      "start": 14.8,
+      "end": 24.041,
+      "speechStart": 14.84,
+      "speechEnd": 24.041,
+      "rate": "+8%",
+      "pauseRemoved": 0.0,
+      "tempo": 1.0,
+      "delay": 0.25
+    },
+    {
+      "id": "act4",
+      "start": 25.7,
+      "end": 37.959,
+      "speechStart": 25.74,
+      "speechEnd": 37.959,
+      "rate": "+20%",
+      "pauseRemoved": 0.0,
+      "tempo": 1.0,
+      "delay": 0.25
+    },
+    {
+      "id": "act5",
+      "start": 38.43,
+      "end": 47.625,
+      "speechStart": 38.47,
+      "speechEnd": 47.625,
+      "rate": "+8%",
+      "pauseRemoved": 0.0,
+      "tempo": 1.0,
+      "delay": 0.25
+    },
+    {
+      "id": "act6",
+      "start": 49.34,
+      "end": 54.357,
+      "speechStart": 49.38,
+      "speechEnd": 54.357,
+      "rate": "+8%",
+      "pauseRemoved": 0.0,
+      "tempo": 1.0,
+      "delay": 0.25
+    }
+  ],
+  "words": [
+    {
+      "id": "w0",
+      "act": "act1",
+      "text": "Twelve",
+      "start": 0.29,
+      "end": 0.578
+    },
+    {
+      "id": "w1",
+      "act": "act1",
+      "text": "AI",
+      "start": 0.675,
+      "end": 1.155
+    },
+    {
+      "id": "w2",
+      "act": "act1",
+      "text": "coding",
+      "start": 1.165,
+      "end": 1.473
+    },
+    {
+      "id": "w3",
+      "act": "act1",
+      "text": "agents",
+      "start": 1.473,
+      "end": 1.771
+    },
+    {
+      "id": "w4",
+      "act": "act1",
+      "text": "running",
+      "start": 1.78,
+      "end": 2.03
+    },
+    {
+      "id": "w5",
+      "act": "act1",
+      "text": "and",
+      "start": 2.15,
+      "end": 2.208
+    },
+    {
+      "id": "w6",
+      "act": "act1",
+      "text": "zero",
+      "start": 2.218,
+      "end": 2.545
+    },
+    {
+      "id": "w7",
+      "act": "act1",
+      "text": "clue",
+      "start": 2.545,
+      "end": 2.814
+    },
+    {
+      "id": "w8",
+      "act": "act1",
+      "text": "who's",
+      "start": 2.823,
+      "end": 2.968
+    },
+    {
+      "id": "w9",
+      "act": "act1",
+      "text": "doing",
+      "start": 2.977,
+      "end": 3.189
+    },
+    {
+      "id": "w10",
+      "act": "act1",
+      "text": "what",
+      "start": 3.189,
+      "end": 3.41
+    },
+    {
+      "id": "w11",
+      "act": "act2",
+      "text": "Meet",
+      "start": 3.776,
+      "end": 3.905
+    },
+    {
+      "id": "w12",
+      "act": "act2",
+      "text": "CodeCraft",
+      "start": 3.905,
+      "end": 4.385
+    },
+    {
+      "id": "w13",
+      "act": "act2",
+      "text": "A",
+      "start": 4.492,
+      "end": 4.527
+    },
+    {
+      "id": "w14",
+      "act": "act2",
+      "text": "living",
+      "start": 4.535,
+      "end": 4.733
+    },
+    {
+      "id": "w15",
+      "act": "act2",
+      "text": "strategy-game",
+      "start": 4.741,
+      "end": 5.265
+    },
+    {
+      "id": "w16",
+      "act": "act2",
+      "text": "map",
+      "start": 5.265,
+      "end": 5.463
+    },
+    {
+      "id": "w17",
+      "act": "act2",
+      "text": "for",
+      "start": 5.557,
+      "end": 5.669
+    },
+    {
+      "id": "w18",
+      "act": "act2",
+      "text": "your",
+      "start": 5.669,
+      "end": 5.746
+    },
+    {
+      "id": "w19",
+      "act": "act2",
+      "text": "T3",
+      "start": 5.754,
+      "end": 6.39
+    },
+    {
+      "id": "w20",
+      "act": "act2",
+      "text": "Code",
+      "start": 6.39,
+      "end": 6.596
+    },
+    {
+      "id": "w21",
+      "act": "act2",
+      "text": "agents",
+      "start": 6.596,
+      "end": 6.974
+    },
+    {
+      "id": "w22",
+      "act": "act2",
+      "text": "Every",
+      "start": 7.081,
+      "end": 7.27
+    },
+    {
+      "id": "w23",
+      "act": "act2",
+      "text": "repo",
+      "start": 7.278,
+      "end": 7.604
+    },
+    {
+      "id": "w24",
+      "act": "act2",
+      "text": "becomes",
+      "start": 7.613,
+      "end": 7.87
+    },
+    {
+      "id": "w25",
+      "act": "act2",
+      "text": "a",
+      "start": 7.871,
+      "end": 7.896
+    },
+    {
+      "id": "w26",
+      "act": "act2",
+      "text": "castle",
+      "start": 7.905,
+      "end": 8.317
+    },
+    {
+      "id": "w27",
+      "act": "act2",
+      "text": "Every",
+      "start": 8.424,
+      "end": 8.622
+    },
+    {
+      "id": "w28",
+      "act": "act2",
+      "text": "AI",
+      "start": 8.622,
+      "end": 8.939
+    },
+    {
+      "id": "w29",
+      "act": "act2",
+      "text": "chat",
+      "start": 8.948,
+      "end": 9.231
+    },
+    {
+      "id": "w30",
+      "act": "act2",
+      "text": "becomes",
+      "start": 9.24,
+      "end": 9.523
+    },
+    {
+      "id": "w31",
+      "act": "act2",
+      "text": "a",
+      "start": 9.532,
+      "end": 9.566
+    },
+    {
+      "id": "w32",
+      "act": "act2",
+      "text": "fantasy",
+      "start": 9.566,
+      "end": 10.03
+    },
+    {
+      "id": "w33",
+      "act": "act2",
+      "text": "hero",
+      "start": 10.03,
+      "end": 10.39
+    },
+    {
+      "id": "w34",
+      "act": "act2",
+      "text": "leaders",
+      "start": 10.497,
+      "end": 10.789
+    },
+    {
+      "id": "w35",
+      "act": "act2",
+      "text": "delegating",
+      "start": 10.875,
+      "end": 11.356
+    },
+    {
+      "id": "w36",
+      "act": "act2",
+      "text": "builders",
+      "start": 11.463,
+      "end": 11.806
+    },
+    {
+      "id": "w37",
+      "act": "act2",
+      "text": "forging",
+      "start": 11.815,
+      "end": 12.261
+    },
+    {
+      "id": "w38",
+      "act": "act2",
+      "text": "reviewers",
+      "start": 12.368,
+      "end": 12.703
+    },
+    {
+      "id": "w39",
+      "act": "act2",
+      "text": "inspecting",
+      "start": 12.703,
+      "end": 13.21
+    },
+    {
+      "id": "w40",
+      "act": "act2",
+      "text": "scouts",
+      "start": 13.317,
+      "end": 13.592
+    },
+    {
+      "id": "w41",
+      "act": "act2",
+      "text": "exploring",
+      "start": 13.6,
+      "end": 14.029
+    },
+    {
+      "id": "w42",
+      "act": "act3",
+      "text": "Someone",
+      "start": 14.84,
+      "end": 15.072
+    },
+    {
+      "id": "w43",
+      "act": "act3",
+      "text": "needs",
+      "start": 15.072,
+      "end": 15.291
+    },
+    {
+      "id": "w44",
+      "act": "act3",
+      "text": "you",
+      "start": 15.303,
+      "end": 15.523
+    },
+    {
+      "id": "w45",
+      "act": "act3",
+      "text": "An",
+      "start": 15.87,
+      "end": 15.94
+    },
+    {
+      "id": "w46",
+      "act": "act3",
+      "text": "exclamation",
+      "start": 15.94,
+      "end": 16.507
+    },
+    {
+      "id": "w47",
+      "act": "act3",
+      "text": "pops",
+      "start": 16.507,
+      "end": 16.947
+    },
+    {
+      "id": "w48",
+      "act": "act3",
+      "text": "on",
+      "start": 16.958,
+      "end": 17.027
+    },
+    {
+      "id": "w49",
+      "act": "act3",
+      "text": "the",
+      "start": 17.039,
+      "end": 17.074
+    },
+    {
+      "id": "w50",
+      "act": "act3",
+      "text": "map",
+      "start": 17.074,
+      "end": 17.444
+    },
+    {
+      "id": "w51",
+      "act": "act3",
+      "text": "Answer",
+      "start": 17.803,
+      "end": 18.139
+    },
+    {
+      "id": "w52",
+      "act": "act3",
+      "text": "AI",
+      "start": 18.22,
+      "end": 18.625
+    },
+    {
+      "id": "w53",
+      "act": "act3",
+      "text": "questions",
+      "start": 18.625,
+      "end": 19.122
+    },
+    {
+      "id": "w54",
+      "act": "act3",
+      "text": "from",
+      "start": 19.122,
+      "end": 19.227
+    },
+    {
+      "id": "w55",
+      "act": "act3",
+      "text": "the",
+      "start": 19.227,
+      "end": 19.273
+    },
+    {
+      "id": "w56",
+      "act": "act3",
+      "text": "Decision",
+      "start": 19.284,
+      "end": 19.69
+    },
+    {
+      "id": "w57",
+      "act": "act3",
+      "text": "Queue",
+      "start": 19.701,
+      "end": 19.99
+    },
+    {
+      "id": "w58",
+      "act": "act3",
+      "text": "flip",
+      "start": 20.372,
+      "end": 20.65
+    },
+    {
+      "id": "w59",
+      "act": "act3",
+      "text": "to",
+      "start": 20.662,
+      "end": 20.743
+    },
+    {
+      "id": "w60",
+      "act": "act3",
+      "text": "the",
+      "start": 20.743,
+      "end": 20.835
+    },
+    {
+      "id": "w61",
+      "act": "act3",
+      "text": "Kanban",
+      "start": 20.835,
+      "end": 21.31
+    },
+    {
+      "id": "w62",
+      "act": "act3",
+      "text": "board",
+      "start": 21.31,
+      "end": 21.634
+    },
+    {
+      "id": "w63",
+      "act": "act3",
+      "text": "or",
+      "start": 22.027,
+      "end": 22.132
+    },
+    {
+      "id": "w64",
+      "act": "act3",
+      "text": "teleport",
+      "start": 22.143,
+      "end": 22.676
+    },
+    {
+      "id": "w65",
+      "act": "act3",
+      "text": "anywhere",
+      "start": 22.803,
+      "end": 23.22
+    },
+    {
+      "id": "w66",
+      "act": "act3",
+      "text": "with",
+      "start": 23.22,
+      "end": 23.324
+    },
+    {
+      "id": "w67",
+      "act": "act3",
+      "text": "Control-K",
+      "start": 23.324,
+      "end": 24.041
+    },
+    {
+      "id": "w68",
+      "act": "act4",
+      "text": "Want",
+      "start": 25.74,
+      "end": 25.823
+    },
+    {
+      "id": "w69",
+      "act": "act4",
+      "text": "the",
+      "start": 25.823,
+      "end": 25.875
+    },
+    {
+      "id": "w70",
+      "act": "act4",
+      "text": "best",
+      "start": 25.875,
+      "end": 26.084
+    },
+    {
+      "id": "w71",
+      "act": "act4",
+      "text": "code",
+      "start": 26.084,
+      "end": 26.365
+    },
+    {
+      "id": "w72",
+      "act": "act4",
+      "text": "Throw",
+      "start": 26.73,
+      "end": 26.969
+    },
+    {
+      "id": "w73",
+      "act": "act4",
+      "text": "Claude",
+      "start": 26.969,
+      "end": 27.375
+    },
+    {
+      "id": "w74",
+      "act": "act4",
+      "text": "Opus",
+      "start": 27.48,
+      "end": 27.834
+    },
+    {
+      "id": "w75",
+      "act": "act4",
+      "text": "and",
+      "start": 27.896,
+      "end": 28.094
+    },
+    {
+      "id": "w76",
+      "act": "act4",
+      "text": "Gemini",
+      "start": 28.105,
+      "end": 28.469
+    },
+    {
+      "id": "w77",
+      "act": "act4",
+      "text": "Pro",
+      "start": 28.469,
+      "end": 28.959
+    },
+    {
+      "id": "w78",
+      "act": "act4",
+      "text": "into",
+      "start": 29.042,
+      "end": 29.157
+    },
+    {
+      "id": "w79",
+      "act": "act4",
+      "text": "the",
+      "start": 29.157,
+      "end": 29.261
+    },
+    {
+      "id": "w80",
+      "act": "act4",
+      "text": "A",
+      "start": 29.323,
+      "end": 29.542
+    },
+    {
+      "id": "w81",
+      "act": "act4",
+      "text": "B",
+      "start": 29.657,
+      "end": 29.782
+    },
+    {
+      "id": "w82",
+      "act": "act4",
+      "text": "Arena",
+      "start": 29.782,
+      "end": 30.167
+    },
+    {
+      "id": "w83",
+      "act": "act4",
+      "text": "Same",
+      "start": 30.49,
+      "end": 30.698
+    },
+    {
+      "id": "w84",
+      "act": "act4",
+      "text": "prompt",
+      "start": 30.698,
+      "end": 31.063
+    },
+    {
+      "id": "w85",
+      "act": "act4",
+      "text": "isolated",
+      "start": 31.417,
+      "end": 31.834
+    },
+    {
+      "id": "w86",
+      "act": "act4",
+      "text": "Git",
+      "start": 31.844,
+      "end": 31.99
+    },
+    {
+      "id": "w87",
+      "act": "act4",
+      "text": "worktrees",
+      "start": 31.99,
+      "end": 32.594
+    },
+    {
+      "id": "w88",
+      "act": "act4",
+      "text": "live",
+      "start": 32.771,
+      "end": 33.032
+    },
+    {
+      "id": "w89",
+      "act": "act4",
+      "text": "diffs",
+      "start": 33.042,
+      "end": 33.438
+    },
+    {
+      "id": "w90",
+      "act": "act4",
+      "text": "and",
+      "start": 33.615,
+      "end": 33.688
+    },
+    {
+      "id": "w91",
+      "act": "act4",
+      "text": "trust",
+      "start": 33.688,
+      "end": 33.969
+    },
+    {
+      "id": "w92",
+      "act": "act4",
+      "text": "checks",
+      "start": 33.969,
+      "end": 34.386
+    },
+    {
+      "id": "w93",
+      "act": "act4",
+      "text": "Compare",
+      "start": 34.719,
+      "end": 35.063
+    },
+    {
+      "id": "w94",
+      "act": "act4",
+      "text": "side",
+      "start": 35.063,
+      "end": 35.323
+    },
+    {
+      "id": "w95",
+      "act": "act4",
+      "text": "by",
+      "start": 35.323,
+      "end": 35.459
+    },
+    {
+      "id": "w96",
+      "act": "act4",
+      "text": "side",
+      "start": 35.459,
+      "end": 35.855
+    },
+    {
+      "id": "w97",
+      "act": "act4",
+      "text": "and",
+      "start": 36.188,
+      "end": 36.261
+    },
+    {
+      "id": "w98",
+      "act": "act4",
+      "text": "crown",
+      "start": 36.261,
+      "end": 36.584
+    },
+    {
+      "id": "w99",
+      "act": "act4",
+      "text": "one",
+      "start": 36.584,
+      "end": 36.782
+    },
+    {
+      "id": "w100",
+      "act": "act4",
+      "text": "winner",
+      "start": 36.782,
+      "end": 37.063
+    },
+    {
+      "id": "w101",
+      "act": "act4",
+      "text": "in",
+      "start": 37.073,
+      "end": 37.157
+    },
+    {
+      "id": "w102",
+      "act": "act4",
+      "text": "a",
+      "start": 37.157,
+      "end": 37.198
+    },
+    {
+      "id": "w103",
+      "act": "act4",
+      "text": "single",
+      "start": 37.209,
+      "end": 37.521
+    },
+    {
+      "id": "w104",
+      "act": "act4",
+      "text": "merge",
+      "start": 37.521,
+      "end": 37.959
+    },
+    {
+      "id": "w105",
+      "act": "act5",
+      "text": "Build",
+      "start": 38.47,
+      "end": 38.702
+    },
+    {
+      "id": "w106",
+      "act": "act5",
+      "text": "failed",
+      "start": 38.702,
+      "end": 39.072
+    },
+    {
+      "id": "w107",
+      "act": "act5",
+      "text": "in",
+      "start": 39.072,
+      "end": 39.118
+    },
+    {
+      "id": "w108",
+      "act": "act5",
+      "text": "the",
+      "start": 39.118,
+      "end": 39.176
+    },
+    {
+      "id": "w109",
+      "act": "act5",
+      "text": "Forge",
+      "start": 39.176,
+      "end": 39.72
+    },
+    {
+      "id": "w110",
+      "act": "act5",
+      "text": "Click",
+      "start": 40.102,
+      "end": 40.264
+    },
+    {
+      "id": "w111",
+      "act": "act5",
+      "text": "once",
+      "start": 40.264,
+      "end": 40.449
+    },
+    {
+      "id": "w112",
+      "act": "act5",
+      "text": "to",
+      "start": 40.449,
+      "end": 40.53
+    },
+    {
+      "id": "w113",
+      "act": "act5",
+      "text": "send",
+      "start": 40.53,
+      "end": 40.739
+    },
+    {
+      "id": "w114",
+      "act": "act5",
+      "text": "the",
+      "start": 40.739,
+      "end": 40.796
+    },
+    {
+      "id": "w115",
+      "act": "act5",
+      "text": "error",
+      "start": 40.843,
+      "end": 41.097
+    },
+    {
+      "id": "w116",
+      "act": "act5",
+      "text": "straight",
+      "start": 41.109,
+      "end": 41.387
+    },
+    {
+      "id": "w117",
+      "act": "act5",
+      "text": "back",
+      "start": 41.387,
+      "end": 41.664
+    },
+    {
+      "id": "w118",
+      "act": "act5",
+      "text": "to",
+      "start": 41.676,
+      "end": 41.803
+    },
+    {
+      "id": "w119",
+      "act": "act5",
+      "text": "an",
+      "start": 41.803,
+      "end": 41.873
+    },
+    {
+      "id": "w120",
+      "act": "act5",
+      "text": "agent",
+      "start": 41.884,
+      "end": 42.255
+    },
+    {
+      "id": "w121",
+      "act": "act5",
+      "text": "Track",
+      "start": 42.625,
+      "end": 42.914
+    },
+    {
+      "id": "w122",
+      "act": "act5",
+      "text": "PRs",
+      "start": 42.926,
+      "end": 43.586
+    },
+    {
+      "id": "w123",
+      "act": "act5",
+      "text": "run",
+      "start": 43.84,
+      "end": 44.164
+    },
+    {
+      "id": "w124",
+      "act": "act5",
+      "text": "autonomous",
+      "start": 44.303,
+      "end": 44.801
+    },
+    {
+      "id": "w125",
+      "act": "act5",
+      "text": "squads",
+      "start": 44.801,
+      "end": 45.426
+    },
+    {
+      "id": "w126",
+      "act": "act5",
+      "text": "and",
+      "start": 45.634,
+      "end": 45.773
+    },
+    {
+      "id": "w127",
+      "act": "act5",
+      "text": "switch",
+      "start": 45.785,
+      "end": 46.097
+    },
+    {
+      "id": "w128",
+      "act": "act5",
+      "text": "tactical",
+      "start": 46.097,
+      "end": 46.595
+    },
+    {
+      "id": "w129",
+      "act": "act5",
+      "text": "dark",
+      "start": 46.595,
+      "end": 46.931
+    },
+    {
+      "id": "w130",
+      "act": "act5",
+      "text": "or",
+      "start": 47.046,
+      "end": 47.116
+    },
+    {
+      "id": "w131",
+      "act": "act5",
+      "text": "parchment",
+      "start": 47.116,
+      "end": 47.625
+    },
+    {
+      "id": "w132",
+      "act": "act6",
+      "text": "CodeCraft",
+      "start": 49.38,
+      "end": 49.982
+    },
+    {
+      "id": "w133",
+      "act": "act6",
+      "text": "Free",
+      "start": 50.387,
+      "end": 50.699
+    },
+    {
+      "id": "w134",
+      "act": "act6",
+      "text": "local",
+      "start": 51.047,
+      "end": 51.498
+    },
+    {
+      "id": "w135",
+      "act": "act6",
+      "text": "open",
+      "start": 51.764,
+      "end": 52.007
+    },
+    {
+      "id": "w136",
+      "act": "act6",
+      "text": "source",
+      "start": 52.007,
+      "end": 52.297
+    },
+    {
+      "id": "w137",
+      "act": "act6",
+      "text": "on",
+      "start": 52.297,
+      "end": 52.389
+    },
+    {
+      "id": "w138",
+      "act": "act6",
+      "text": "GitHub",
+      "start": 52.401,
+      "end": 52.794
+    },
+    {
+      "id": "w139",
+      "act": "act6",
+      "text": "Ready",
+      "start": 53.142,
+      "end": 53.269
+    },
+    {
+      "id": "w140",
+      "act": "act6",
+      "text": "to",
+      "start": 53.269,
+      "end": 53.338
+    },
+    {
+      "id": "w141",
+      "act": "act6",
+      "text": "ditch",
+      "start": 53.338,
+      "end": 53.628
+    },
+    {
+      "id": "w142",
+      "act": "act6",
+      "text": "the",
+      "start": 53.628,
+      "end": 53.709
+    },
+    {
+      "id": "w143",
+      "act": "act6",
+      "text": "tabs",
+      "start": 53.709,
+      "end": 54.357
+    }
+  ]
+}
