@@ -168,17 +168,51 @@ def ensure_server():
     if not (ROOT / "dist" / "index.html").exists():
         print("[server] dist/index.html ausente: npm run build")
         subprocess.run([npm, "run", "build"], cwd=ROOT, check=True)
+    refuse_if_background_work()
     log = open(Path(tempfile.gettempdir()) / "codecraft-capture-server.log", "w", encoding="utf-8")
     proc = subprocess.Popen([npm, "start"], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
     print(f"[server] npm start (pid {proc.pid}) subido temporariamente")
-    deadline = time.time() + 90
-    while time.time() < deadline:
-        if server_up():
-            return proc, log
-        if proc.poll() is not None:
-            raise RuntimeError("npm start encerrou antes de responder")
-        time.sleep(0.5)
-    raise RuntimeError("servidor nao respondeu em 90 s")
+    try:
+        deadline = time.time() + 90
+        while time.time() < deadline:
+            if server_up():
+                return proc, log
+            if proc.poll() is not None:
+                raise RuntimeError("npm start encerrou antes de responder")
+            time.sleep(0.5)
+        raise RuntimeError("servidor nao respondeu em 90 s")
+    except BaseException:
+        stop_server(proc, log)  # nunca deixa para tras o servidor que esta captura subiu
+        raise
+
+
+def refuse_if_background_work() -> None:
+    """O servidor real retoma campanhas, duelos e sentinelas pendentes ao subir (e age no T3 Code de verdade).
+    Se houver qualquer um em data/, nao sobe o servidor: suba-o a mao, sem trabalho pendente, ou esvazie a fila."""
+    data = ROOT / "data"
+    pending = []
+    for name, key in (("squads.json", "campaigns"), ("arenas.json", "arenas")):
+        f = data / name
+        if f.exists() and f.read_text(encoding="utf-8").strip():
+            try:
+                doc = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                pending.append(f"{name} ilegivel")
+                continue
+            items = doc.get(key, doc) if isinstance(doc, dict) else doc
+            if items:
+                pending.append(name)
+    f = data / "sentinels.json"
+    if f.exists() and f.read_text(encoding="utf-8").strip():
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+            if doc.get("globalEnabled") or doc.get("sentinels"):
+                pending.append("sentinels.json")
+        except ValueError:
+            pending.append("sentinels.json ilegivel")
+    if pending:
+        raise RuntimeError("trabalho em segundo plano em data/ (" + ", ".join(pending) + "): "
+                           "subir o servidor agiria no T3 Code real; captura abortada")
 
 
 def stop_server(proc, log) -> None:
@@ -434,6 +468,9 @@ def record_clip(browser, clip, shim: str) -> dict:
     page.on("console", lambda m: errors.append("console.error: " + m.text[:200]) if m.type == "error" else None)
     try:
         page.goto(url, wait_until="networkidle", timeout=60000)
+        final = urlsplit(page.url)  # redirecionamentos nao passam pela guarda: confirma que seguimos no demo local
+        if final.netloc != HOST or "demo=1" not in final.query.split("&"):
+            raise RuntimeError(f"URL final fora do modo demo: {page.url[:120]}")
         if clip["canvas"]:
             map_ready(page)
         page.wait_for_selector("#hud button", timeout=20000)

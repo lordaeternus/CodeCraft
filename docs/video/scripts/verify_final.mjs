@@ -56,6 +56,14 @@ check('video-codec', v?.codec_name === 'h264', String(v?.codec_name));
 check('video-pix_fmt', v?.pix_fmt === 'yuv420p', String(v?.pix_fmt));
 check('audio-codec', a?.codec_name === 'aac', String(a?.codec_name));
 check('duracao-60s', Number.isFinite(duration) && Math.abs(duration - 60) <= 0.25, `${duration.toFixed(3)}s`);
+// Cadência real: conta os frames decodificados do stream de vídeo e mede a duração do próprio stream
+// (o contêiner pode ter 60 s de áudio com menos vídeo; r_frame_rate sozinho não prova CFR).
+const cf = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_frames', '-show_entries', 'stream=nb_read_frames,duration,avg_frame_rate', '-of', 'json', MP4]);
+let vs = null; try { vs = JSON.parse(cf.stdout).streams[0]; } catch { /* tratado abaixo */ }
+const frames = Number(vs?.nb_read_frames); const vdur = Number(vs?.duration);
+check('video-frames-1800', Math.abs(frames - 1800) <= 2, `${frames} frames`);
+check('video-stream-60s', Number.isFinite(vdur) && Math.abs(vdur - 60) <= 0.1, `${Number.isFinite(vdur) ? vdur.toFixed(3) : '?'}s`);
+check('video-cfr-30', vs?.avg_frame_rate === '30/1', String(vs?.avg_frame_rate));
 
 // 2) hyperframes audio --json
 const hfArgs = ['-y', HF, 'audio', MP4, '--json'];
@@ -73,6 +81,8 @@ try {
 }
 check('hyperframes-audio-json', hfJson !== null && hf.status === 0, `exit=${hf.status} json=${hfJson ? 'valido' : 'invalido'}`);
 check('audio-presente', Boolean(a) && hfJson !== null, `stream=${a ? 'sim' : 'nao'} ${a?.sample_rate ?? '?'}Hz ${a?.channels ?? '?'}ch`);
+const onsets = hfJson?.items?.[0]?.onsets?.events ?? [];
+check('audio-onsets', Array.isArray(onsets) && onsets.length >= 50, `${Array.isArray(onsets) ? onsets.length : 0} onsets detectados`);
 
 // 3) loudness (EBU R128) e true peak
 const eb = run('ffmpeg', ['-hide_banner', '-nostats', '-i', MP4, '-map', '0:a:0', '-af', 'ebur128=peak=true', '-f', 'null', '-']);

@@ -241,6 +241,15 @@ const beatsJs = 'window.__CODECRAFT_BEATS = ' + JSON.stringify(beats) + ';\n';
 fs.writeFileSync(A('captions-data.js'), capsJs);
 fs.writeFileSync(A('beats-data.js'), beatsJs);
 fs.writeFileSync(A('ducking.json'), JSON.stringify(ducking, null, 1) + '\n');
+// Mantém o data-automation de #audio-bgm no index.html igual ao ducking.json recém-gerado (senão o render usaria a curva antiga).
+const INDEX = path.join(path.dirname(A('ducking.json')), '..', 'index.html');
+if (fs.existsSync(INDEX)) {
+  const html = fs.readFileSync(INDEX, 'utf8');
+  const re = /(<audio\b[^>]*\bid="audio-bgm"[^>]*\bdata-automation=")[^"]*(")/;
+  if (!re.test(html)) { console.error('ERRO: #audio-bgm sem data-automation no index.html'); process.exit(1); }
+  const synced = html.replace(re, `$1${JSON.stringify(ducking).replace(/"/g, '&quot;')}$2`);
+  if (synced !== html) { fs.writeFileSync(INDEX, synced); console.log('  index.html: data-automation de #audio-bgm sincronizado'); }
+}
 
 if (VERBOSE) for (const g of captions) console.log(`${g.id.padEnd(4)} ${g.start.toFixed(2)}-${g.end.toFixed(2)}  ${g.words.map((w) => w.text).join(' ')}`);
 const sizes = [0, 0, 0, 0, 0];

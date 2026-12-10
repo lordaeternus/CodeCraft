@@ -13,7 +13,8 @@ Canais (estilo NES APU):
 Relogio: 132 BPM, 33 compassos 4/4 = 528 semicolcheias = 60,000 s.
 Arranjo (seis atos): ver ACT_* e PROG abaixo. A fanfarra final cita B5->E6 do "moeda" de src/web/sound.ts.
 
-Uso:  python generate_music.py            (usa ffmpeg do PATH para o loudnorm)
+Uso:  "C:/Users/User/AppData/Local/Programs/Python/Python311/python.exe" docs/video/scripts/generate_music.py
+      (sempre o Python 3.11; usa ffmpeg do PATH para o loudnorm)
 """
 from __future__ import annotations
 
