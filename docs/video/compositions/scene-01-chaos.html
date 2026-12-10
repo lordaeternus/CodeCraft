@@ -1,0 +1,339 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0d13;
+      font-family: 'Space Mono', monospace;
+    }
+    #root * { box-sizing: border-box; }
+
+    /* ---------- camadas de fundo (decorativas) ---------- */
+    .s1-fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+    .s1-bg {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 38% at 50% 38%, rgba(239, 68, 68, 0.22), rgba(239, 68, 68, 0) 70%),
+        linear-gradient(rgba(239, 68, 68, 0.10) 2px, transparent 2px) 0 0 / 54px 54px,
+        linear-gradient(90deg, rgba(239, 68, 68, 0.10) 2px, transparent 2px) 0 0 / 54px 54px,
+        #0b0d13;
+    }
+    .s1-bg::after {
+      content: ''; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0, rgba(0, 0, 0, 0.22) 2px, transparent 2px, transparent 4px);
+    }
+
+    /* ---------- janelas de terminal ---------- */
+    .s1-layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
+    .s1-term {
+      position: absolute; background: #10131c; border: 4px solid #2a3142;
+      box-shadow: 8px 8px 0 #05060a; overflow: hidden;
+    }
+    .s1-term-bar {
+      height: 34px; background: #1e2330; border-bottom: 4px solid #2a3142;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      font-family: 'Press Start 2P', monospace; font-size: 11px; color: #a6b1c7; white-space: nowrap;
+    }
+    .s1-dot { width: 12px; height: 12px; background: #ef4444; flex: none; }
+    .s1-dot.y { background: #facc15; }
+    .s1-dot.g { background: #22c55e; }
+    .s1-term-bar span { margin-left: 8px; }
+    .s1-term-body { padding: 12px 14px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 17px; line-height: 24px; color: #7c8aa5; white-space: nowrap; }
+    .s1-term-body div { overflow: hidden; }
+    .s1-term-body .ok { color: #22c55e; }
+    .s1-term-body .err { color: #ef4444; }
+    .s1-term-body .warn { color: #facc15; }
+    .s1-term-body .dim { color: #55607a; }
+    .s1-term.hot { border-color: #ef4444; }
+    .s1-term.hot .s1-term-bar { background: #3a1217; border-bottom-color: #ef4444; color: #fecaca; }
+    .s1-term.amber { border-color: #facc15; }
+    .s1-term.amber .s1-term-bar { background: #3a300a; border-bottom-color: #facc15; color: #fef3c7; }
+
+    .s1-scrim {
+      position: absolute; left: 0; top: 480px; width: 1080px; height: 400px;
+      background: linear-gradient(180deg, rgba(11, 13, 19, 0), rgba(11, 13, 19, 0.93) 20%, rgba(11, 13, 19, 0.93) 80%, rgba(11, 13, 19, 0));
+    }
+    .s1-scrim::before, .s1-scrim::after {
+      content: ''; position: absolute; left: 0; width: 1080px; height: 6px;
+      background: repeating-linear-gradient(90deg, #ef4444 0, #ef4444 28px, #0b0d13 28px, #0b0d13 56px);
+    }
+    .s1-scrim::before { top: 38px; }
+    .s1-scrim::after { top: 336px; }
+
+    /* ---------- headline ---------- */
+    .s1-head { position: absolute; left: 120px; top: 556px; width: 768px; }
+    .s1-l1 {
+      font-family: 'Press Start 2P', monospace; font-size: 36px; line-height: 44px; color: #ef4444;
+      white-space: nowrap; text-shadow: 4px 4px 0 #0b0d13;
+    }
+    .s1-l2 {
+      margin-top: 22px; font-family: 'Archivo Black', 'Inter', sans-serif; font-size: 64px; line-height: 72px;
+      color: #eef2f7; letter-spacing: -0.5px; white-space: nowrap; text-shadow: 5px 5px 0 #ef4444, 8px 8px 0 #0b0d13;
+    }
+    .s1-l2 span { display: block; }
+
+    /* ---------- bloco estilhaçado ---------- */
+    .s1-blocks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    .s1-block { position: absolute; width: 270px; height: 480px; overflow: hidden; background: #0b0d13; }
+    .s1-block-inner { position: absolute; width: 1080px; height: 1920px; overflow: hidden; }
+
+    /* ---------- revelação do mapa (idêntica ao início da cena 2) ---------- */
+    .s1-reveal { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0d13; }
+    .s1-rv-grid {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 40%, rgba(250, 204, 21, 0.14), rgba(250, 204, 21, 0) 70%),
+        radial-gradient(ellipse 70% 35% at 50% 92%, rgba(45, 212, 191, 0.10), rgba(45, 212, 191, 0) 70%),
+        linear-gradient(rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        linear-gradient(90deg, rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        #0b0d13;
+    }
+    .s1-rv-view { position: absolute; left: 0; top: 270px; width: 1080px; height: 1000px; overflow: hidden; background: #1e2330; }
+    .s1-rv-pan { position: absolute; left: -502px; top: -63px; width: 2150px; height: 1210px; transform-origin: 1042px 563px; }
+    #root .s1-rv-pan video.clip { position: absolute; left: 0; top: 0; width: 2150px; height: 1210px; object-fit: fill; }
+    .s1-rv-vig-top { position: absolute; left: 0; top: 0; width: 1080px; height: 190px; background: linear-gradient(180deg, rgba(11, 13, 19, 0.92), rgba(11, 13, 19, 0)); }
+    .s1-rv-vig-bot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 240px; background: linear-gradient(0deg, rgba(11, 13, 19, 0.92), rgba(11, 13, 19, 0)); }
+    .s1-rv-edge { position: absolute; left: 0; width: 1080px; height: 8px; background: #facc15; box-shadow: 0 0 0 4px #0b0d13, 0 0 28px rgba(250, 204, 21, 0.55); }
+    .s1-rv-edge.t { top: 262px; }
+    .s1-rv-edge.b { top: 1270px; }
+
+    /* ---------- efeitos ---------- */
+    .s1-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #facc15; opacity: 0; }
+    .s1-burst {
+      position: absolute; left: 140px; top: 560px; width: 800px; height: 800px; border-radius: 50%;
+      border: 14px solid #facc15; opacity: 0; box-shadow: 0 0 60px rgba(250, 204, 21, 0.8), inset 0 0 60px rgba(250, 204, 21, 0.5);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920">
+    <div class="s1-reveal" data-layout-ignore>
+      <div class="s1-rv-grid"></div>
+      <div class="s1-rv-view">
+        <div class="s1-rv-pan">
+          <video id="s1-vid-map" class="clip" src="assets/captures/clip_01_map_living.mp4" data-start="2.6" data-duration="1.04" data-media-start="0" muted playsinline></video>
+        </div>
+        <div class="s1-rv-vig-top"></div>
+        <div class="s1-rv-vig-bot"></div>
+      </div>
+      <div class="s1-rv-edge t"></div>
+      <div class="s1-rv-edge b"></div>
+    </div>
+
+    <div class="s1-bg" id="s1-bg" data-layout-ignore></div>
+    <div class="s1-layer" id="s1-live" data-layout-ignore></div>
+    <div class="s1-scrim" id="s1-scrim" data-layout-ignore></div>
+    <div class="s1-head" id="s1-head"></div>
+
+    <div class="s1-blocks" id="s1-blocks" data-layout-ignore></div>
+
+    <div class="s1-burst" id="s1-burst" data-layout-ignore></div>
+    <div class="s1-flash" id="s1-flash" data-layout-ignore></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // PRNG deterministico (LCG)
+      function rng(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      var SHATTER_AT = 2.65;
+      var PUSH_END = 2.6;
+      var PUSH_SCALE = 1.06;
+
+      // ---------- dados dos 7 terminais ----------
+      var TERMS = [
+        { x: 36, y: 206, w: 520, h: 268, r: -4, cls: 'hot', title: 'agent-7 - zsh', lines: [
+          ['dim', '$ git rebase origin/main'], ['warn', 'CONFLICT (content): src/app.ts'], ['err', '[agent-7] ERR_CONFLICT'],
+          ['dim', 'error: could not apply 3f9a1c2'], ['err', 'ERR_TIMEOUT after 120s'], ['dim', 'hint: resolve and continue'], ['warn', 'retrying... retrying...'] ] },
+        { x: 506, y: 150, w: 548, h: 250, r: 3, cls: 'amber', title: 'agent-3 - claude', lines: [
+          ['ok', '> Plan ready. Apply changes?'], ['warn', '[agent-3] WAITING FOR APPROVAL...'], ['dim', '  edit src/billing.ts (+42 -7)'],
+          ['warn', 'WAITING FOR INPUT'], ['dim', '  idle 14m 02s'], ['err', 'no one answered'] ] },
+        { x: 190, y: 640, w: 470, h: 246, r: 2, cls: '', title: 'agent-5 - codex', lines: [
+          ['ok', '$ npm test'], ['err', 'FAIL  tests/checkout.spec.ts'], ['warn', 'WHICH WORKTREE?'], ['dim', 'cwd: ../wt-12 ?? ../wt-4'],
+          ['err', '[agent-5] ERR_TIMEOUT'], ['dim', 'exit code 1'] ] },
+        { x: -34, y: 930, w: 560, h: 300, r: 3, cls: 'hot', title: 'agent-11 - zsh', lines: [
+          ['dim', '$ git status'], ['err', '[agent-11] DETACHED HEAD?!'], ['warn', 'HEAD detached at 8b2e0d1'], ['dim', 'nothing to commit'],
+          ['err', 'who pushed to main??'], ['warn', 'WHICH WORKTREE?'], ['dim', '$ _'] ] },
+        { x: 504, y: 952, w: 600, h: 292, r: -3, cls: '', title: 'agent-9 - gemini', lines: [
+          ['warn', '[agent-9] rate limit 429'], ['dim', 'backoff 30s... 60s... 120s'], ['err', 'ERR_QUOTA_EXCEEDED'], ['dim', '  tokens: 998,412 / 1,000,000'],
+          ['warn', 'WAITING FOR INPUT'], ['dim', '$ _'] ] },
+        { x: 70, y: 1300, w: 540, h: 290, r: -2, cls: 'amber', title: 'agent-2 - claude', lines: [
+          ['ok', '> Which branch should I use?'], ['warn', '[agent-2] WAITING FOR APPROVAL...'], ['dim', '  (3 other agents asking)'],
+          ['err', 'ERR_CONFLICT: package-lock.json'], ['dim', '  merge aborted'], ['warn', 'stuck for 31 min'] ] },
+        { x: 486, y: 1380, w: 580, h: 318, r: 4, cls: 'hot', title: 'agent-12 - zsh', lines: [
+          ['err', '[agent-12] ERR_CONFLICT'], ['dim', '$ git worktree list'], ['warn', '12 worktrees, 0 labels'], ['err', 'WHICH WORKTREE?'],
+          ['dim', 'prunable: ../wt-6'], ['err', 'ERR_TIMEOUT'], ['warn', 'WAITING FOR INPUT'], ['dim', '$ _'] ] }
+      ];
+
+      function termHTML(t) {
+        var rows = '';
+        for (var i = 0; i < t.lines.length; i++) {
+          rows += '<div class="' + t.lines[i][0] + '">' + t.lines[i][1] + '</div>';
+        }
+        return '<div class="s1-term-bar"><i class="s1-dot"></i><i class="s1-dot y"></i><i class="s1-dot g"></i><span>' + t.title + '</span></div>' +
+               '<div class="s1-term-body">' + rows + '</div>';
+      }
+
+      function makeTerm(t, rotateInline) {
+        var el = document.createElement('div');
+        el.className = 's1-term ' + t.cls;
+        el.style.left = t.x + 'px';
+        el.style.top = t.y + 'px';
+        el.style.width = t.w + 'px';
+        el.style.height = t.h + 'px';
+        if (rotateInline) { el.style.transform = 'rotate(' + t.r + 'deg)'; }
+        el.innerHTML = termHTML(t);
+        return el;
+      }
+
+      var HEAD_HTML =
+        '<div class="s1-l1">12 AI AGENTS RUNNING.</div>' +
+        '<div class="s1-l2"><span>ZERO IDEA</span><span>WHO\'S DOING WHAT.</span></div>';
+
+      // ---------- cena viva ----------
+      var live = document.getElementById('s1-live');
+      var head = document.getElementById('s1-head');
+      head.innerHTML = HEAD_HTML;
+      var termEls = [];
+      for (var i = 0; i < TERMS.length; i++) {
+        var el = makeTerm(TERMS[i], false);
+        live.appendChild(el);
+        termEls.push(el);
+      }
+
+      // ---------- 16 blocos (clones estaticos do estado final do caos) ----------
+      var blocksHost = document.getElementById('s1-blocks');
+      var blockEls = [];
+      for (var b = 0; b < 16; b++) {
+        var col = b % 4, row = Math.floor(b / 4);
+        var blk = document.createElement('div');
+        blk.className = 's1-block';
+        blk.style.left = (col * 270) + 'px';
+        blk.style.top = (row * 480) + 'px';
+        var inner = document.createElement('div');
+        inner.className = 's1-block-inner';
+        inner.style.left = (-col * 270) + 'px';
+        inner.style.top = (-row * 480) + 'px';
+        var bgc = document.createElement('div');
+        bgc.className = 's1-bg';
+        inner.appendChild(bgc);
+        var lay = document.createElement('div');
+        lay.className = 's1-layer';
+        lay.style.transform = 'scale(' + PUSH_SCALE + ')';
+        for (var k = 0; k < TERMS.length; k++) { lay.appendChild(makeTerm(TERMS[k], true)); }
+        inner.appendChild(lay);
+        var scr = document.createElement('div');
+        scr.className = 's1-scrim';
+        inner.appendChild(scr);
+        var hd = document.createElement('div');
+        hd.className = 's1-head';
+        hd.innerHTML = HEAD_HTML;
+        inner.appendChild(hd);
+        blk.appendChild(inner);
+        blocksHost.appendChild(blk);
+        blockEls.push(blk);
+      }
+
+      // ---------- estado inicial ----------
+            for (var ti = 0; ti < termEls.length; ti++) {
+        gsap.set(termEls[ti], { rotation: TERMS[ti].r, x: 0, y: 0 });
+      }
+
+      // push-in da camera (tensao crescente) ate o instante do estilhaco
+      tl.fromTo(live, { scale: 1 }, { scale: PUSH_SCALE, duration: PUSH_END, ease: 'power1.in' }, 0);
+
+      // ---------- tremor + piscadas dos terminais (steps deterministicos) ----------
+      var STEP = 0.075;
+      for (var n = 0; n < termEls.length; n++) {
+        var r = rng(7919 * (n + 3));
+        var T = 0.0;
+        var step = 0;
+        while (T < 2.45) {
+          var amp = 1.5 + 7 * (T / 2.45);
+          var jx = Math.round((r() * 2 - 1) * amp);
+          var jy = Math.round((r() * 2 - 1) * amp);
+          tl.set(termEls[n], { x: jx, y: jy }, T);
+          T += STEP + (step % 3 === 0 ? 0.03 : 0);
+          step++;
+        }
+        // assentar na posicao base antes do estilhaco (clone estatico precisa casar)
+        tl.set(termEls[n], { x: 0, y: 0 }, 2.5);
+
+        // piscadas de opacidade
+        var flickers = 7 + (n % 3);
+        for (var f = 0; f < flickers; f++) {
+          var ft = 0.08 + r() * 2.2;
+          var low = 0.18 + r() * 0.3;
+          tl.set(termEls[n], { opacity: low }, ft);
+          tl.set(termEls[n], { opacity: 1 }, ft + 0.045 + r() * 0.06);
+        }
+        tl.set(termEls[n], { opacity: 1 }, 2.5);
+      }
+
+      // glitch leve na headline (deslocamentos curtos, resolve antes do estilhaco)
+      var GL = [0.62, 1.04, 1.37, 1.71, 2.02, 2.31];
+      for (var g = 0; g < GL.length; g++) {
+        var dir = (g % 2 === 0) ? 1 : -1;
+        tl.set(head, { x: dir * (4 + g * 1.5) }, GL[g]);
+        tl.set(head, { x: 0 }, GL[g] + 0.06);
+      }
+
+      // ---------- ESTILHACO 4x4 ----------
+      tl.set(live, { opacity: 0 }, SHATTER_AT);
+      tl.set(head, { opacity: 0 }, SHATTER_AT);
+      tl.set(document.getElementById('s1-bg'), { opacity: 0 }, SHATTER_AT);
+      tl.set(document.getElementById('s1-scrim'), { opacity: 0 }, SHATTER_AT);
+      tl.set(blocksHost, { opacity: 1 }, SHATTER_AT);
+
+      var pr = rng(424242);
+      for (var q = 0; q < blockEls.length; q++) {
+        var c = q % 4, rw = Math.floor(q / 4);
+        var cx = (c - 1.5);
+        var cy = (rw - 1.5);
+        var dist = Math.sqrt(cx * cx + cy * cy);
+        var len = dist === 0 ? 1 : dist;
+        var dx = cx / len, dy = cy / len;
+        var push = 560 + pr() * 520;
+        var delay = pr() * 0.12;
+        var dur = 0.62 + pr() * 0.2;
+        var spin = (pr() < 0.5 ? -1 : 1) * (70 + pr() * 170);
+        var endScale = 0.25 + pr() * 1.25;
+        tl.fromTo(blockEls[q],
+          { x: 0, y: 0, rotation: 0, scale: 1 },
+          { x: dx * push, y: dy * push + 60, rotation: spin, scale: endScale, duration: dur, ease: 'power3.out' },
+          SHATTER_AT + delay);
+        tl.fromTo(blockEls[q],
+          { opacity: 1 },
+          { opacity: 0, duration: 0.3, ease: 'power1.in' },
+          SHATTER_AT + delay + dur - 0.32);
+      }
+
+      // flash dourado + anel de choque
+      tl.fromTo(document.getElementById('s1-flash'), { opacity: 0 }, { opacity: 0.95, duration: 0.05, ease: 'power2.out' }, SHATTER_AT);
+      tl.fromTo(document.getElementById('s1-flash'), { opacity: 0.95 }, { opacity: 0, duration: 0.45, ease: 'power2.out', immediateRender: false }, SHATTER_AT + 0.05);
+      tl.fromTo(document.getElementById('s1-burst'),
+        { opacity: 0.9, scale: 0.15 },
+        { opacity: 0, scale: 2.3, duration: 0.7, ease: 'power2.out' }, SHATTER_AT);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-01'] = tl;
+    })();
+  </script>
+</template>

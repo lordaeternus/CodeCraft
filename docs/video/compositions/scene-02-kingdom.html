@@ -1,0 +1,394 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0d13;
+      font-family: 'Space Mono', monospace;
+      color: #eef2f7;
+    }
+    #root * { box-sizing: border-box; }
+
+    /* ---------- fundo ---------- */
+    .s2-bg {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 40%, rgba(250, 204, 21, 0.14), rgba(250, 204, 21, 0) 70%),
+        radial-gradient(ellipse 70% 35% at 50% 92%, rgba(45, 212, 191, 0.10), rgba(45, 212, 191, 0) 70%),
+        linear-gradient(rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        linear-gradient(90deg, rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        #0b0d13;
+    }
+    .s2-part { position: absolute; background: #facc15; }
+    .s2-part.t { background: #2dd4bf; }
+
+    /* ---------- mapa vivo (fase 1) ---------- */
+    .s2-map { position: absolute; left: 0; top: 270px; width: 1080px; height: 1000px; overflow: hidden; background: #1e2330; }
+    .s2-map-pan { position: absolute; left: -502px; top: -63px; width: 2150px; height: 1210px; transform-origin: 1042px 563px; }
+    #root .s2-map-pan video.clip { position: absolute; left: 0; top: 0; width: 2150px; height: 1210px; object-fit: fill; }
+    .s2-vig-top { position: absolute; left: 0; top: 0; width: 1080px; height: 190px; background: linear-gradient(180deg, rgba(11, 13, 19, 0.92), rgba(11, 13, 19, 0)); }
+    .s2-vig-bot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 240px; background: linear-gradient(0deg, rgba(11, 13, 19, 0.92), rgba(11, 13, 19, 0)); }
+    .s2-edge { position: absolute; left: 0; width: 1080px; height: 8px; background: #facc15; box-shadow: 0 0 0 4px #0b0d13; }
+    .s2-edge.t { top: 262px; }
+    .s2-edge.b { top: 1270px; }
+
+    /* ---------- moldura 2.5D (heróis / horda) ---------- */
+    .s2-frame {
+      position: absolute; left: 120px; top: 372px; width: 768px; height: 432px;
+      border: 6px solid #facc15; background: #11141d;
+      box-shadow: 10px 10px 0 #a16207, 18px 18px 0 #0b0d13;
+    }
+    .s2-frame-view { position: absolute; left: 0; top: 0; width: 756px; height: 420px; overflow: hidden; }
+    .s2-frame-pan { position: absolute; }
+    .s2-hero-pan { left: -12px; top: -160px; width: 1510px; height: 1133px; transform-origin: 200px 520px; }
+    .s2-horde-pan { left: -170px; top: -40px; width: 1114px; height: 626px; transform-origin: 238px 157px; }
+    #root .s2-frame-pan video.clip { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+    .s2-stud { position: absolute; width: 18px; height: 18px; background: #eab308; border: 3px solid #0b0d13; }
+    .s2-stud.a { left: -12px; top: -12px; } .s2-stud.b { right: -12px; top: -12px; }
+    .s2-stud.c { left: -12px; bottom: -12px; } .s2-stud.d { right: -12px; bottom: -12px; }
+    .s2-frame-shade { position: absolute; left: 0; top: 0; width: 756px; height: 420px; box-shadow: inset 0 0 70px rgba(11, 13, 19, 0.55); }
+
+    /* ---------- lockup MEET CODECRAFT ---------- */
+    .s2-lock {
+      position: absolute; left: 120px; top: 392px; width: 736px; padding: 22px 28px 26px 30px;
+      background: rgba(11, 13, 19, 0.86); border-left: 10px solid #facc15; box-shadow: 8px 8px 0 #05060a;
+    }
+    .s2-lock-k { font-family: 'Press Start 2P', monospace; font-size: 18px; line-height: 22px; color: #2dd4bf; letter-spacing: 2px; }
+    .s2-lock-t {
+      margin-top: 12px; font-family: 'Archivo Black', 'Inter', sans-serif; font-size: 96px; line-height: 100px;
+      color: #facc15; letter-spacing: -1px; white-space: nowrap; text-shadow: 5px 5px 0 #a16207, 8px 8px 0 #05060a;
+    }
+    .s2-lock-s { margin-top: 14px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 20px; line-height: 28px; color: #eef2f7; }
+
+    /* ---------- callouts ---------- */
+    .s2-call {
+      position: absolute; left: 120px; display: flex; align-items: center; gap: 22px;
+      padding: 18px 28px 18px 20px; background: rgba(11, 13, 19, 0.9); border: 4px solid #facc15; box-shadow: 8px 8px 0 #05060a;
+    }
+    .s2-call.c1 { top: 392px; }
+    .s2-call.c2 { top: 548px; border-color: #2dd4bf; }
+    .s2-call-ic { flex: none; width: 72px; height: 64px; display: flex; align-items: center; justify-content: center; }
+    .s2-call-ic img { width: 64px; height: 64px; image-rendering: pixelated; border: 4px solid #2dd4bf; background: #1e2330; }
+    .s2-call-k { font-family: 'Press Start 2P', monospace; font-size: 18px; line-height: 22px; color: #a6b1c7; white-space: nowrap; }
+    .s2-call-v { margin-top: 10px; font-family: 'Archivo Black', 'Inter', sans-serif; font-size: 54px; line-height: 56px; color: #facc15; white-space: nowrap; transform-origin: 0 50%; }
+    .s2-call.c2 .s2-call-v { color: #2dd4bf; }
+
+    /* ---------- cartões de ofício ---------- */
+    .s2-card {
+      position: absolute; top: 840px; width: 153px; height: 198px; background: #161922;
+      border: 4px solid #2a3142; box-shadow: 0 8px 0 #05060a; transform-origin: 50% 100%;
+    }
+    .s2-card-stripe { position: absolute; left: 0; top: 0; width: 145px; height: 8px; }
+    .s2-card-face { position: absolute; left: 20px; top: 22px; width: 96px; height: 96px; image-rendering: pixelated; background: #1e2330; }
+    .s2-card-acc {
+      position: absolute; left: 80px; top: 64px; width: 64px; height: 64px; border: 3px solid #0b0d13; background-color: #1e2330;
+      background-repeat: no-repeat; background-size: 288px 96px; background-position: -15px -16px; image-rendering: pixelated;
+    }
+    .s2-card-name { position: absolute; left: 0; top: 130px; width: 145px; text-align: center; font-family: 'Press Start 2P', monospace; font-size: 16px; line-height: 18px; color: #a6b1c7; white-space: nowrap; }
+    .s2-card-sub { position: absolute; left: 0; top: 158px; width: 145px; text-align: center; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 19px; line-height: 24px; color: #eef2f7; white-space: nowrap; }
+    .s2-card-in { position: absolute; left: 0; top: 0; width: 145px; height: 190px; }
+    .s2-card-ping { position: absolute; left: -4px; top: -4px; width: 153px; height: 198px; border: 5px solid #facc15; opacity: 0; }
+
+    /* ---------- badge da horda ---------- */
+    .s2-horde-badge {
+      position: absolute; left: 138px; top: 676px; padding: 14px 22px 16px 20px; display: flex; align-items: center; gap: 18px;
+      background: rgba(11, 13, 19, 0.92); border: 4px solid #ef4444; box-shadow: 6px 6px 0 #05060a;
+    }
+    .s2-horde-ic { width: 52px; height: 60px; flex: none; }
+    .s2-horde-k { font-family: 'Press Start 2P', monospace; font-size: 16px; line-height: 20px; color: #facc15; white-space: nowrap; }
+    .s2-horde-v { margin-top: 8px; font-family: 'Archivo Black', 'Inter', sans-serif; font-size: 50px; line-height: 52px; color: #eef2f7; white-space: nowrap; }
+    .s2-horde-v i { font-style: normal; color: #ef4444; display: inline-block; min-width: 96px; }
+
+    /* ---------- efeitos ---------- */
+    .s2-sweep { position: absolute; left: 0; top: 0; width: 420px; height: 1920px; background: linear-gradient(90deg, rgba(250, 204, 21, 0), rgba(250, 204, 21, 0.9) 55%, rgba(255, 247, 194, 0.95) 62%, rgba(250, 204, 21, 0)); opacity: 0; }
+    .s2-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff7c2; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene-02" data-width="1080" data-height="1920">
+    <div class="s2-bg" data-layout-ignore></div>
+    <div id="s2-parts" data-layout-ignore></div>
+
+    <!-- FASE 1: mapa vivo -->
+    <div id="s2-mapwrap" data-layout-ignore>
+      <div class="s2-map">
+        <div class="s2-map-pan" id="s2-mappan">
+          <video id="s2-vid-map" class="clip" src="assets/captures/clip_01_map_living.mp4" data-start="0" data-duration="6.5" data-media-start="1.04" muted playsinline></video>
+        </div>
+        <div class="s2-vig-top"></div>
+        <div class="s2-vig-bot"></div>
+      </div>
+      <div class="s2-edge t"></div>
+      <div class="s2-edge b"></div>
+    </div>
+
+    <!-- FASE 2: heróis em ofício -->
+    <div class="s2-frame" id="s2-hero" data-layout-ignore>
+      <div class="s2-frame-view">
+        <div class="s2-frame-pan s2-hero-pan" id="s2-heropan">
+          <video id="s2-vid-hero" class="clip" src="assets/captures/clip_02_hero_crafts.mp4" data-start="6.4" data-duration="2.9" data-media-start="3.2" muted playsinline></video>
+        </div>
+        <div class="s2-frame-shade"></div>
+      </div>
+      <i class="s2-stud a"></i><i class="s2-stud b"></i><i class="s2-stud c"></i><i class="s2-stud d"></i>
+    </div>
+
+    <!-- FASE 3: horda -->
+    <div class="s2-frame" id="s2-horde" data-layout-ignore>
+      <div class="s2-frame-view">
+        <div class="s2-frame-pan s2-horde-pan" id="s2-hordepan">
+          <video id="s2-vid-horde" class="clip" src="assets/captures/clip_03_stress_army.mp4" data-start="9.3" data-duration="1.61" data-media-start="0.6" muted playsinline></video>
+        </div>
+        <div class="s2-frame-shade"></div>
+      </div>
+      <i class="s2-stud a"></i><i class="s2-stud b"></i><i class="s2-stud c"></i><i class="s2-stud d"></i>
+    </div>
+
+    <!-- lockup + callouts (fase 1) -->
+    <div class="s2-lock" id="s2-lock">
+      <div class="s2-lock-k" id="s2-lock-k">MEET</div>
+      <div class="s2-lock-t" id="s2-lock-t">CODECRAFT</div>
+      <div class="s2-lock-s" id="s2-lock-s">A living strategy-game map for your T3 Code agents.</div>
+    </div>
+
+    <div class="s2-call c1" id="s2-call1">
+      <div class="s2-call-ic" id="s2-castle-ic"></div>
+      <div>
+        <div class="s2-call-k">EVERY REPO</div>
+        <div class="s2-call-v" id="s2-call1-v">= A CASTLE</div>
+      </div>
+    </div>
+    <div class="s2-call c2" id="s2-call2">
+      <div class="s2-call-ic"><img src="assets/sprites/face_orc_Red.png" alt=""></div>
+      <div>
+        <div class="s2-call-k">EVERY CHAT</div>
+        <div class="s2-call-v" id="s2-call2-v">= A HERO</div>
+      </div>
+    </div>
+
+    <!-- cartões de ofício (criados por script) -->
+    <div id="s2-cards"></div>
+
+    <!-- badge horda -->
+    <div class="s2-horde-badge" id="s2-badge">
+      <svg class="s2-horde-ic" viewBox="0 0 13 15" shape-rendering="crispEdges" aria-hidden="true" id="s2-flame"></svg>
+      <div>
+        <div class="s2-horde-k">SCALES TO</div>
+        <div class="s2-horde-v"><i id="s2-count">12</i>+ HEROES</div>
+      </div>
+    </div>
+
+    <div class="s2-sweep" id="s2-sweep" data-layout-ignore></div>
+    <div class="s2-flash" id="s2-flash" data-layout-ignore></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // ---------- tempos (s LOCAIS da cena = global - 3.64), lidos de transcript.json ----------
+      var T_REPO = 3.638;   // "repo"      7.278 global
+      var T_CHAT = 5.308;   // "chat"      8.948
+      var T_LEAD = 6.857;   // "leaders"   10.497
+      var T_BUILD = 7.823;  // "builders"  11.463
+      var T_REV = 8.728;    // "reviewers" 12.368
+      var T_SCOUT = 9.677;  // "scouts"    13.317
+      var CUT_HERO = 6.4;
+      var CUT_HORDE = 9.3;
+
+      function rng(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      // fromTo com protecao: so o 1o tween de cada propriedade renderiza imediatamente
+      var used = new Map();
+      function ft(el, from, to, at) {
+        var u = used.get(el);
+        if (!u) { u = {}; used.set(el, u); }
+        var imm = true, k;
+        for (k in from) { if (u[k]) { imm = false; } }
+        for (k in from) { u[k] = true; }
+        if (!imm) { to.immediateRender = false; }
+        tl.fromTo(el, from, to, at);
+      }
+      function $(id) { return document.getElementById(id); }
+
+      // ---------- pixel art em SVG inline ----------
+      function pixelSVG(grid, pal, px) {
+        var w = grid[0].length, h = grid.length, out = '';
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var c = grid[y].charAt(x);
+            if (pal[c]) { out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[c] + '"/>'; }
+          }
+        }
+        return { w: w, h: h, body: out };
+      }
+      var CASTLE = [
+        '#.#.#..#.#.#',
+        '###.####.###',
+        '###.####.###',
+        '###.#dd#.###',
+        '#d#.####.#d#',
+        '###.####.###',
+        '############',
+        '#####dd#####',
+        '#####dd#####',
+        '#####dd#####'
+      ];
+      var cs = pixelSVG(CASTLE, { '#': '#cbd5e1', 'd': '#3a4358' });
+      $('s2-castle-ic').innerHTML = '<svg viewBox="0 0 ' + cs.w + ' ' + cs.h + '" width="66" height="55" shape-rendering="crispEdges" aria-hidden="true">' + cs.body + '</svg>';
+
+      var FLAME = [
+        '......#......',
+        '.....##......',
+        '.....###..#..',
+        '....#####.##.',
+        '...######.###',
+        '..#########.#',
+        '..###oo#####.',
+        '.####oo######',
+        '.####ooo#####',
+        '.###ooooo####',
+        '.###oooyo####',
+        '..##ooyyo###.',
+        '..###oyyo###.',
+        '...###oo###..',
+        '.....####....'
+      ];
+      var fl = pixelSVG(FLAME, { '#': '#ef4444', 'o': '#f97316', 'y': '#facc15' });
+      $('s2-flame').innerHTML = fl.body;
+
+      // ---------- cartões ----------
+      var ROLES = [
+        { name: 'LEADER', sub: 'delegating', face: 'face_orc_Red', acc: 'order', color: '#ef4444', t: T_LEAD },
+        { name: 'BUILDER', sub: 'forging', face: 'face_dwarf_Blue', acc: 'bench', color: '#60a5fa', t: T_BUILD },
+        { name: 'REVIEWER', sub: 'inspecting', face: 'face_elf_Purple', acc: 'lens', color: '#c084fc', t: T_REV },
+        { name: 'SCOUT', sub: 'exploring', face: 'face_minotaur_Yellow', acc: 'compass', color: '#facc15', t: T_SCOUT }
+      ];
+      var cardsHost = $('s2-cards');
+      var cardEls = [];
+      for (var i = 0; i < ROLES.length; i++) {
+        var R = ROLES[i];
+        var card = document.createElement('div');
+        card.className = 's2-card';
+        card.style.left = (120 + i * 169) + 'px';
+        card.innerHTML =
+          '<div class="s2-card-in">' +
+          '<div class="s2-card-stripe" style="background:' + R.color + '"></div>' +
+          '<img class="s2-card-face" src="assets/sprites/' + R.face + '.png" alt="">' +
+          '<div class="s2-card-acc" style="background-image:url(\'assets/sprites/' + R.acc + '.png\')"></div>' +
+          '<div class="s2-card-name">' + R.name + '</div>' +
+          '<div class="s2-card-sub">' + R.sub + '</div>' +
+          '</div>' +
+          '<div class="s2-card-ping" style="border-color:' + R.color + '"></div>';
+        cardsHost.appendChild(card);
+        cardEls.push(card);
+      }
+
+      // ---------- particulas (fundo, fora do foco) ----------
+      var parts = $('s2-parts');
+      var pr = rng(20260614);
+      var partEls = [];
+      for (var p = 0; p < 18; p++) {
+        var d = document.createElement('i');
+        var sz = 6 + Math.floor(pr() * 3) * 3;
+        d.className = 's2-part' + (p % 3 === 0 ? ' t' : '');
+        d.style.width = sz + 'px'; d.style.height = sz + 'px';
+        d.style.left = Math.floor(pr() * 1040) + 'px';
+        d.style.top = (pr() < 0.5 ? Math.floor(pr() * 260) : 1290 + Math.floor(pr() * 600)) + 'px';
+        parts.appendChild(d);
+        partEls.push({ el: d, dy: 120 + pr() * 220, a: 0.25 + pr() * 0.4 });
+      }
+      for (var q = 0; q < partEls.length; q++) {
+        ft(partEls[q].el, { y: 0, opacity: partEls[q].a }, { y: -partEls[q].dy, opacity: partEls[q].a, duration: 10.9, ease: 'none' }, 0);
+      }
+
+      // ---------- FASE 1: mapa vivo (continuidade exata com o fim da cena 1) ----------
+      var mapWrap = $('s2-mapwrap');
+      ft($('s2-mappan'), { x: 0, scale: 1 }, { x: -30, scale: 1.05, duration: 6.4, ease: 'none' }, 0);
+      ft(mapWrap, { opacity: 1 }, { opacity: 0, duration: 0.22, ease: 'power2.in' }, 6.3);
+
+      // lockup MEET CODECRAFT (voz: "Meet CodeCraft" 0.14-0.75)
+      var lock = $('s2-lock');
+      ft(lock, { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'expo.out' }, 0.06);
+      ft($('s2-lock-k'), { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' }, 0.14);
+      ft($('s2-lock-t'), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power4.out' }, 0.2);
+      ft($('s2-lock-s'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.62);
+      ft(lock, { x: 0, opacity: 1 }, { x: -60, opacity: 0, duration: 0.22, ease: 'power3.in' }, 3.15);
+
+      // callout 1: EVERY REPO = A CASTLE
+      var c1 = $('s2-call1');
+      ft(c1, { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'expo.out' }, T_REPO - 0.2);
+      ft($('s2-call1-v'), { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.38, ease: 'back.out(2.2)' }, 4.0);
+      ft(c1, { x: 0, opacity: 1 }, { x: -50, opacity: 0, duration: 0.2, ease: 'power3.in' }, 6.2);
+
+      // callout 2: EVERY CHAT = A HERO
+      var c2 = $('s2-call2');
+      ft(c2, { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'expo.out' }, 4.78);
+      ft($('s2-call2-v'), { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.38, ease: 'back.out(2.2)' }, 5.6);
+      ft(c2, { x: 0, opacity: 1 }, { x: -50, opacity: 0, duration: 0.2, ease: 'power3.in' }, 6.2);
+
+      // transicao: varredura dourada
+      ft($('s2-sweep'), { x: -460, opacity: 1 }, { x: 1120, opacity: 1, duration: 0.46, ease: 'power2.inOut' }, 6.18);
+      ft($('s2-sweep'), { opacity: 1 }, { opacity: 0, duration: 0.01 }, 6.65);
+
+      // ---------- FASE 2: heróis em ofício ----------
+      var hero = $('s2-hero');
+      ft(hero, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.5)' }, 6.4);
+      ft($('s2-heropan'), { scale: 1, x: 0 }, { scale: 1.07, x: -14, duration: 2.9, ease: 'power1.inOut' }, 6.4);
+      ft(hero, { opacity: 1 }, { opacity: 0, duration: 0.05, ease: 'none' }, CUT_HORDE);
+
+      for (var k = 0; k < cardEls.length; k++) {
+        var ce = cardEls[k];
+        var role = ROLES[k];
+        var dim = ce.querySelector('.s2-card-in');
+        var ping = ce.querySelector('.s2-card-ping');
+        var nm = ce.querySelector('.s2-card-name');
+        // entrada (dimmed)
+        ft(ce, { y: 46, opacity: 0, scale: 1 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, CUT_HERO + 0.04 + k * 0.07);
+        // acende exatamente no inicio da palavra
+        ft(ce, { y: 0, scale: 1 }, { y: -12, scale: 1.1, duration: 0.14, ease: 'power2.out' }, role.t);
+        ft(ce, { y: -12, scale: 1.1 }, { y: -6, scale: 1.03, duration: 0.34, ease: 'power2.inOut' }, role.t + 0.14);
+        ft(dim, { opacity: 0.5 }, { opacity: 1, duration: 0.16, ease: 'power2.out' }, role.t);
+        ft(ce, { borderColor: '#2a3142' }, { borderColor: role.color, duration: 0.12, ease: 'none' }, role.t);
+        ft(nm, { color: '#a6b1c7' }, { color: role.color, duration: 0.12, ease: 'none' }, role.t);
+        ft(ping, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 1.45, duration: 0.5, ease: 'power2.out' }, role.t);
+      }
+
+      // ---------- FASE 3: horda de 156 heróis ----------
+      var horde = $('s2-horde');
+      var flash = $('s2-flash');
+      ft(horde, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: 'none' }, CUT_HORDE);
+      ft(flash, { opacity: 0 }, { opacity: 0.85, duration: 0.05, ease: 'power2.out' }, CUT_HORDE);
+      ft(flash, { opacity: 0.85 }, { opacity: 0, duration: 0.3, ease: 'power2.out' }, CUT_HORDE + 0.05);
+      // punch-in na horda
+      ft($('s2-hordepan'), { scale: 1, x: 0, y: 0 }, { scale: 2.05, x: 300, y: 8, duration: 1.1, ease: 'expo.out' }, CUT_HORDE + 0.04);
+
+      var badge = $('s2-badge');
+      ft(badge, { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, CUT_HORDE + 0.16);
+      ft($('s2-flame'), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)' }, CUT_HORDE + 0.22);
+      var cnt = { n: 12 };
+      var cntEl = $('s2-count');
+      tl.fromTo(cnt, { n: 12 }, {
+        n: 156, duration: 1.0, ease: 'expo.out',
+        onUpdate: function () { cntEl.textContent = String(Math.round(cnt.n)); }
+      }, CUT_HORDE + 0.18);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-02'] = tl;
+    })();
+  </script>
+</template>
