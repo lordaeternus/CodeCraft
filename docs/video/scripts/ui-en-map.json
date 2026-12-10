@@ -298,6 +298,25 @@
     "Ocioso": "Idle",
     "Sem atividade no momento": "No activity right now",
     "exemplo": "example",
-    "ProjetosExemplo": "ExampleProjects"
+    "ProjetosExemplo": "ExampleProjects",
+    "Alternar tema (Escuro Tático / Pergaminho)": "Toggle theme (Tactical Dark / Parchment)",
+    "Próxima pendência": "Next pending item",
+    "Configurar CodeCraft": "Configure CodeCraft",
+    "Ajustar câmera": "Reset camera",
+    "Desligar som": "Mute sound",
+    "Ligar som": "Unmute sound",
+    "Escuro → Pergaminho": "Dark → Parchment",
+    "Pergaminho → Escuro": "Parchment → Dark",
+    "Escuro Tático": "Tactical Dark",
+    "Pergaminho": "Parchment",
+    "Abrir Console & Scripts": "Open Forge & Scripts",
+    "Abrir Split View (dividir conversa atual)": "Open Split View (split current chat)",
+    "Abrir Fila de Decisões": "Open Decision Queue",
+    "Abrir Esquadrões automáticos": "Open Auto Squads",
+    "Abrir Sentinelas e Jornal da Manhã": "Open Sentinels & Morning Brief",
+    "Abrir Energia dos provedores": "Open Provider Quota",
+    "Rodar script…": "Run script…",
+    "Rodar script": "Run script",
+    "Painéis": "Panels"
   }
 }
