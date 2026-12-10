@@ -1,0 +1,553 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0d13;
+      font-family: 'Space Mono', monospace;
+      color: #eef2f7;
+    }
+    #root * { box-sizing: border-box; }
+
+    /* ---------- fundo ---------- */
+    .s5-bg {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background:
+        radial-gradient(ellipse 78% 40% at 50% 40%, rgba(250, 204, 21, 0.12), rgba(250, 204, 21, 0) 70%),
+        linear-gradient(rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        linear-gradient(90deg, rgba(250, 204, 21, 0.05) 2px, transparent 2px) 0 0 / 54px 54px,
+        #0b0d13;
+    }
+    .s5-glow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    .s5-glow.r { background: radial-gradient(ellipse 80% 38% at 50% 42%, rgba(239, 68, 68, 0.34), rgba(239, 68, 68, 0) 72%); }
+    .s5-glow.g { background: radial-gradient(ellipse 80% 38% at 50% 42%, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0) 72%); }
+    .s5-part { position: absolute; background: #facc15; }
+    .s5-part.t { background: #2dd4bf; }
+    .s5-scan { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0, rgba(0, 0, 0, 0.18) 2px, transparent 2px, transparent 4px); }
+    .s5-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    .s5-flash.r { background: #ef4444; }
+    .s5-flash.g { background: #bbf7d0; }
+
+    /* ---------- fluxo BUILD ERROR -> SEND TO AI ---------- */
+    .s5-flow { position: absolute; left: 120px; top: 356px; height: 76px; width: 768px; display: flex; align-items: center; gap: 12px; }
+    .s5-chip {
+      height: 64px; padding: 0 14px; display: flex; align-items: center; justify-content: center;
+      background: #0b0d13; border: 4px solid #ef4444; box-shadow: 6px 6px 0 #05060a; opacity: 0;
+    }
+    .s5-chip span { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #ef4444; white-space: nowrap; }
+    .s5-chip2 {
+      height: 76px; padding: 0 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #0b0d13; border: 4px solid #facc15; box-shadow: 6px 6px 0 #05060a; opacity: 0; position: relative;
+    }
+    .s5-chip2 .tag { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 30px; color: #facc15; white-space: nowrap; }
+    .s5-chip2 .main { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 30px; color: #eef2f7; white-space: nowrap; }
+    .s5-chip2 .tint { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #22c55e; opacity: 0; }
+    .s5-chip2 .txt { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .s5-arrow { opacity: 0; flex: none; }
+
+    /* ---------- chips GitHub / tema ---------- */
+    .s5-chips { position: absolute; left: 120px; top: 366px; height: 64px; width: 768px; display: flex; align-items: center; gap: 12px; }
+    .s5-ch {
+      height: 60px; padding: 0 14px 0 12px; display: flex; align-items: center; gap: 10px;
+      background: #0b0d13; border: 4px solid #22c55e; box-shadow: 6px 6px 0 #05060a; opacity: 0;
+    }
+    .s5-ch span.t { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #eef2f7; white-space: nowrap; }
+    .s5-ch.b { border-color: #2dd4bf; }
+    .s5-ch.y { border-color: #facc15; }
+    .s5-theme { position: absolute; left: 120px; top: 366px; height: 60px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 12px; background: #0b0d13; border: 4px solid #facc15; box-shadow: 6px 6px 0 #05060a; opacity: 0; }
+    .s5-theme span.t { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #eef2f7; white-space: nowrap; }
+    .s5-theme span.t i { font-style: normal; color: #facc15; }
+
+    /* ---------- janela ---------- */
+    .s5-win {
+      position: absolute; left: 120px; top: 446px; width: 650px; height: 630px;
+      background: #11141d; border: 3px solid #facc15;
+      box-shadow: 10px 10px 0 #a16207, 18px 18px 0 #0b0d13;
+    }
+    .s5-vp { position: absolute; left: 0; top: 0; width: 644px; height: 624px; overflow: hidden; background: #0b0d13; }
+    .s5-view { position: absolute; left: 0; top: 0; width: 644px; height: 624px; overflow: hidden; }
+    .s5-pan { position: absolute; left: 0; top: 0; width: 900px; height: 1200px; transform-origin: 0 0; }
+    .s5-pan.w { width: 1920px; height: 1080px; }
+    #root .s5-pan video.clip { position: absolute; left: 0; top: 0; width: 900px; height: 1200px; object-fit: fill; }
+    #root .s5-pan.w video.clip { width: 1920px; height: 1080px; }
+    .s5-curtain { position: absolute; left: 0; top: 0; width: 644px; height: 624px; overflow: hidden; }
+    .s5-bars { position: absolute; left: 0; top: 0; width: 644px; height: 624px; clip-path: polygon(0px 0px, 644px 0px, 644px 32px, 0px 32px, 0px 555px, 644px 555px, 644px 624px, 0px 624px); }
+    .s5-shade { position: absolute; left: 0; top: 0; width: 644px; height: 624px; box-shadow: inset 0 0 60px rgba(11, 13, 19, 0.55); }
+    .s5-stud { position: absolute; width: 18px; height: 18px; background: #eab308; border: 3px solid #0b0d13; }
+    .s5-stud.a { left: -13px; top: -13px; } .s5-stud.b { right: -13px; top: -13px; }
+    .s5-stud.c { left: -13px; bottom: -13px; } .s5-stud.d { right: -13px; bottom: -13px; }
+    .s5-bord { position: absolute; left: 114px; top: 440px; width: 662px; height: 642px; border: 6px solid #ef4444; opacity: 0; }
+    .s5-bord.g { border-color: #22c55e; }
+
+    /* ---------- legendas na janela ---------- */
+    .s5-ban {
+      position: absolute; left: 135px; top: 462px; height: 56px; padding: 0 22px 0 18px; display: flex; align-items: center;
+      background: rgba(11, 13, 19, 0.95); border-left: 10px solid #22c55e; box-shadow: 6px 6px 0 #05060a; opacity: 0;
+    }
+    .s5-ban span { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: #eef2f7; white-space: nowrap; }
+    .s5-ban span i { font-style: normal; color: #22c55e; }
+    .s5-lab {
+      position: absolute; padding: 10px 18px 10px 16px; background: rgba(11, 13, 19, 0.95); box-shadow: 6px 6px 0 #05060a; opacity: 0;
+    }
+    .s5-lab span { display: block; font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 36px; color: #eef2f7; white-space: nowrap; }
+    #s5-labP { left: 134px; top: 492px; border-left: 10px solid #d97706; }
+    #s5-labD { left: 488px; top: 492px; border-left: 10px solid #2dd4bf; }
+    #s5-labD span { color: #2dd4bf; }
+    #s5-labP span { color: #fbbf24; }
+
+    /* ---------- cursor, aneis, divisor ---------- */
+    .s5-cursor { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 0 0; }
+    .s5-ring { position: absolute; border: 4px solid #facc15; opacity: 0; }
+    .s5-ring.g { border-color: #22c55e; }
+    .s5-btnflash { position: absolute; left: 281px; top: 963px; width: 160px; height: 32px; background: #22c55e; opacity: 0; }
+    .s5-div { position: absolute; left: 120px; top: 449px; width: 6px; height: 624px; background: #facc15; box-shadow: 0 0 0 3px #0b0d13, 0 0 18px 4px rgba(250, 204, 21, 0.7); opacity: 0; }
+    .s5-knob { position: absolute; left: 111px; top: 748px; width: 24px; height: 24px; background: #fff7c2; border: 4px solid #a16207; opacity: 0; }
+    .s5-spark { position: absolute; width: 12px; height: 12px; background: #facc15; opacity: 0; }
+    .s5-spark.w { background: #fff7c2; }
+    .s5-wipe { position: absolute; left: 120px; top: 446px; width: 650px; height: 630px; }
+    .s5-cell { position: absolute; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920">
+    <div class="s5-bg" data-layout-ignore></div>
+    <div class="s5-glow r" id="s5-glowR" data-layout-ignore></div>
+    <div class="s5-glow g" id="s5-glowG" data-layout-ignore></div>
+    <div id="s5-parts" data-layout-ignore></div>
+    <div class="s5-scan" data-layout-ignore></div>
+
+    <!-- fluxo: BUILD ERROR -> 1-CLICK SEND TO AI -->
+    <div class="s5-flow" id="s5-flow">
+      <div class="s5-chip" id="s5-chip1"><span>BUILD ERROR</span></div>
+      <div class="s5-arrow" id="s5-arrow"></div>
+      <div class="s5-chip2" id="s5-chip2">
+        <div class="tint" id="s5-tint"></div>
+        <div class="txt">
+          <div class="tag" id="s5-tag">1-CLICK</div>
+          <div class="main" id="s5-chip2t">SEND TO AI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- chips GitHub -->
+    <div class="s5-chips" id="s5-chips">
+      <div class="s5-ch" id="s5-ch1"><span id="s5-icA"></span><span class="t">PRs</span></div>
+      <div class="s5-ch b" id="s5-ch2"><span id="s5-icB"></span><span class="t">CI STATUS</span></div>
+      <div class="s5-ch y" id="s5-ch3"><span id="s5-icC"></span><span class="t">SQUADS</span></div>
+    </div>
+
+    <!-- chip do tema -->
+    <div class="s5-theme" id="s5-theme"><span id="s5-icD"></span><span class="t">SWITCH <i>THEME</i></span></div>
+
+    <!-- janela -->
+    <div class="s5-win" id="s5-win" data-layout-ignore>
+      <div class="s5-vp">
+        <!-- A Forja -->
+        <div class="s5-view" id="s5-viewF">
+          <div class="s5-pan" id="s5-panF">
+            <video id="s5-vid-forge" class="clip" src="assets/captures/clip_07_forge_console.mp4" data-start="0" data-duration="3.8" data-media-start="0.6" muted playsinline></video>
+          </div>
+          <div class="s5-shade"></div>
+        </div>
+        <!-- GitHub X-Ray -->
+        <div class="s5-view" id="s5-viewG">
+          <div class="s5-pan" id="s5-panG">
+            <video id="s5-vid-gh" class="clip" src="assets/captures/clip_08_github_xray.mp4" data-start="3.8" data-duration="3.4" data-media-start="1.2" muted playsinline></video>
+          </div>
+          <div class="s5-shade"></div>
+        </div>
+        <!-- Morph: escuro (atras, inteiro) + pergaminho (frente, so as barras de interface, dentro da cortina) -->
+        <div class="s5-view" id="s5-viewM">
+          <div class="s5-pan w" id="s5-panD">
+            <video id="s5-vid-dark" class="clip" src="assets/captures/clip_01_map_living.mp4" data-start="7.2" data-duration="3.71" data-media-start="2.2" muted playsinline></video>
+          </div>
+          <div class="s5-curtain" id="s5-curtain">
+            <div class="s5-bars">
+              <div class="s5-pan w" id="s5-panP">
+                <video id="s5-vid-par" class="clip" src="assets/captures/clip_09_theme_parchment.mp4" data-start="7.2" data-duration="3.71" data-media-start="1" muted playsinline></video>
+              </div>
+            </div>
+          </div>
+          <div class="s5-shade"></div>
+        </div>
+      </div>
+      <i class="s5-stud a"></i><i class="s5-stud b"></i><i class="s5-stud c"></i><i class="s5-stud d"></i>
+    </div>
+    <div class="s5-bord" id="s5-bordR" data-layout-ignore></div>
+    <div class="s5-bord g" id="s5-bordG" data-layout-ignore></div>
+
+    <div class="s5-ban" id="s5-ban"><span><i>ERROR SENT</i> TO AGENT</span></div>
+    <div class="s5-lab" id="s5-labP"><span>PARCHMENT</span></div>
+    <div class="s5-lab" id="s5-labD"><span>TACTICAL</span><span>DARK</span></div>
+
+    <div class="s5-btnflash" id="s5-btnflash" data-layout-ignore></div>
+    <div class="s5-ring" id="s5-btnring" style="left:269px;top:951px;width:184px;height:56px" data-layout-ignore></div>
+    <div class="s5-ring g" id="s5-clickring" style="left:341px;top:959px;width:40px;height:40px" data-layout-ignore></div>
+    <div class="s5-ring g" id="s5-ciring" style="left:217px;top:527px;width:286px;height:52px" data-layout-ignore></div>
+
+    <div class="s5-div" id="s5-div" data-layout-ignore></div>
+    <div class="s5-knob" id="s5-knob" data-layout-ignore></div>
+    <div id="s5-sparks" data-layout-ignore></div>
+
+    <div class="s5-wipe" id="s5-wipe" data-layout-ignore></div>
+    <div class="s5-cursor" id="s5-cursor" data-layout-ignore></div>
+    <div class="s5-flash r" id="s5-flashR" data-layout-ignore></div>
+    <div class="s5-flash g" id="s5-flashG" data-layout-ignore></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // ---------- tempos (s LOCAIS = global - 38.18), lidos de transcript.json ----------
+      var T_FAIL = 0.29;     // "Build failed"
+      var T_CLICKONCE = 1.92;// "Click once"
+      var T_SEND = 2.35;     // "send the error" -> clique
+      var T_BACK = 3.2;      // "back to an agent"
+      var T_GH = 3.8;        // corte para GitHub
+      var T_PRS = 4.45;      // "Track PRs"
+      var T_SQUADS = 5.66;   // "run autonomous squads"
+      var T_MORPH = 7.2;     // corte para o morph
+      var T_DARKW = 7.6;     // "switch tactical dark"
+      var T_PARCH = 8.94;    // "parchment"
+      var CURT_OPEN = 8.85, CURT_FULL = 9.55, CURT_CLOSE = 9.9, CURT_HALF = 10.5;
+
+      function rng(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+      var used = new Map();
+      function ft(el, from, to, at) {
+        var u = used.get(el);
+        if (!u) { u = {}; used.set(el, u); }
+        var imm = true, k;
+        for (k in from) { if (u[k]) { imm = false; } }
+        for (k in from) { u[k] = true; }
+        if (!imm) { to.immediateRender = false; }
+        tl.fromTo(el, from, to, at);
+      }
+      function $(id) { return document.getElementById(id); }
+
+      // ---------- pixel art SVG inline ----------
+      function pixelSVG(grid, pal) {
+        var w = 0, h = grid.length, out = '', y, x, c;
+        for (y = 0; y < h; y++) { if (grid[y].length > w) { w = grid[y].length; } }
+        for (y = 0; y < h; y++) {
+          for (x = 0; x < grid[y].length; x++) {
+            c = grid[y].charAt(x);
+            if (pal[c]) { out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[c] + '"/>'; }
+          }
+        }
+        return { w: w, h: h, body: out };
+      }
+      function svgOf(grid, pal, px) {
+        var g = pixelSVG(grid, pal);
+        return '<svg viewBox="0 0 ' + g.w + ' ' + g.h + '" width="' + (g.w * px) + '" height="' + (g.h * px) + '" shape-rendering="crispEdges" aria-hidden="true">' + g.body + '</svg>';
+      }
+      var ARROW = [
+        '.........#...',
+        '.........##..',
+        '.........###.',
+        '#############',
+        '#############',
+        '.........###.',
+        '.........##..',
+        '.........#...'
+      ];
+      var CHECK = [
+        '......##',
+        '.....##.',
+        '##..##..',
+        '.####...',
+        '..##....'
+      ];
+      var SHIELD = [
+        '#########',
+        '#.......#',
+        '#.#####.#',
+        '#.#####.#',
+        '#.#####.#',
+        '.#.###.#.',
+        '..#...#..',
+        '...###...'
+      ];
+      var SQUAD = [
+        '..##...##..',
+        '.####.####.',
+        '.####.####.',
+        '..##...##..',
+        '#########.#',
+        '###########',
+        '.#########.',
+        '..#.....#..'
+      ];
+      var SWATCH = [
+        '#######.........',
+        '#######.........',
+        '#######.........',
+        '#######.........',
+        '#######.........',
+        '#######.........',
+        '#######.........'
+      ];
+      var CURSOR = [
+        'b............',
+        'bb...........',
+        'bwb..........',
+        'bwwb.........',
+        'bwwwb........',
+        'bwwwwb.......',
+        'bwwwwwb......',
+        'bwwwwwwb.....',
+        'bwwwwwwwb....',
+        'bwwwwwwwwb...',
+        'bwwwwwwwwwb..',
+        'bwwwwwwbbbbb.',
+        'bwwwbwwb.....',
+        'bwwb.bwwb....',
+        'bwb..bwwb....',
+        'bb....bwwb...',
+        'b.....bwwb...',
+        '......bb.....'
+      ];
+      $('s5-arrow').innerHTML = svgOf(ARROW, { '#': '#facc15' }, 4);
+      $('s5-icA').innerHTML = svgOf(CHECK, { '#': '#22c55e' }, 4);
+      $('s5-icB').innerHTML = svgOf(SHIELD, { '#': '#2dd4bf' }, 4);
+      $('s5-icC').innerHTML = svgOf(SQUAD, { '#': '#facc15' }, 4);
+      $('s5-icD').innerHTML = svgOf([
+        '#######.#######',
+        '#######.#######',
+        '#######.#######',
+        '#######.#######',
+        '#######.#######',
+        '#######.#######'
+      ], { '#': '#facc15' }, 4);
+      $('s5-cursor').innerHTML = svgOf(CURSOR, { b: '#0b0d13', w: '#ffffff' }, 3);
+
+      // ---------- particulas ----------
+      var parts = $('s5-parts');
+      var pr = rng(20260538);
+      var partEls = [];
+      for (var p = 0; p < 18; p++) {
+        var d = document.createElement('i');
+        var sz = 6 + Math.floor(pr() * 3) * 3;
+        d.className = 's5-part' + (p % 3 === 0 ? ' t' : '');
+        d.style.width = sz + 'px'; d.style.height = sz + 'px';
+        d.style.left = Math.floor(pr() * 1040) + 'px';
+        d.style.top = (pr() < 0.45 ? Math.floor(pr() * 250) : 1300 + Math.floor(pr() * 580)) + 'px';
+        parts.appendChild(d);
+        partEls.push({ el: d, dy: 120 + pr() * 220, a: 0.25 + pr() * 0.4 });
+      }
+      for (var q = 0; q < partEls.length; q++) {
+        ft(partEls[q].el, { y: 0, opacity: partEls[q].a }, { y: -partEls[q].dy, opacity: partEls[q].a, duration: 10.9, ease: 'none' }, 0);
+      }
+
+      // ================= FASE 1: A FORJA (0 - 3.8) =================
+      // zoom no botao "Send error to AI" mantendo o botao fixo em (238, 530) do viewport
+      var BX = 238, BY = 530, SX = 328, SY = 1043;
+      function panAt(s) { return { scale: s, x: BX - SX * s, y: BY - SY * s }; }
+      var pF0 = panAt(0.72), pF1 = panAt(1.0);
+      ft($('s5-panF'), { scale: pF0.scale, x: pF0.x, y: pF0.y }, { scale: pF1.scale, x: pF1.x, y: pF1.y, duration: 2.2, ease: 'power2.inOut' }, 0);
+
+      // fundo vermelho -> verde
+      ft($('s5-glowR'), { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'power2.out' }, T_FAIL);
+      ft($('s5-glowR'), { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'power2.out' }, T_SEND);
+      ft($('s5-glowG'), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, T_SEND);
+      ft($('s5-glowG'), { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'power2.in' }, T_GH);
+
+      // flash vermelho na falha
+      ft($('s5-flashR'), { opacity: 0 }, { opacity: 0.5, duration: 0.05, ease: 'power2.out' }, T_FAIL);
+      ft($('s5-flashR'), { opacity: 0.5 }, { opacity: 0, duration: 0.35, ease: 'power2.out' }, T_FAIL + 0.05);
+
+      // borda vermelha pulsando
+      var bR = $('s5-bordR');
+      ft(bR, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: 'none' }, T_FAIL);
+      for (var pu = 0; pu < 6; pu++) {
+        var t0 = T_FAIL + 0.06 + pu * 0.33;
+        ft(bR, { opacity: 1 }, { opacity: 0.4, duration: 0.17, ease: 'power1.inOut' }, t0);
+        ft(bR, { opacity: 0.4 }, { opacity: 1, duration: 0.16, ease: 'power1.inOut' }, t0 + 0.17);
+      }
+      ft(bR, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: 'none' }, T_SEND);
+      // borda verde
+      var bG = $('s5-bordG');
+      ft(bG, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: 'none' }, T_SEND);
+      ft(bG, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, T_GH);
+      ft(bG, { x: 0, scale: 1 }, { x: 0, scale: 1.02, duration: 0.12, ease: 'power2.out' }, T_SEND);
+      ft(bG, { x: 0, scale: 1.02 }, { x: 0, scale: 1, duration: 0.3, ease: 'power2.inOut' }, T_SEND + 0.12);
+
+      // chips do fluxo
+      var chip1 = $('s5-chip1');
+      ft(chip1, { opacity: 0, x: -50, scale: 1.25 }, { opacity: 1, x: 0, scale: 1, duration: 0.25, ease: 'back.out(2)' }, T_FAIL);
+      ft(chip1, { x: 0 }, { x: 8, duration: 0.04, ease: 'none' }, T_FAIL + 0.3);
+      ft(chip1, { x: 8 }, { x: -8, duration: 0.06, ease: 'none' }, T_FAIL + 0.34);
+      ft(chip1, { x: -8 }, { x: 0, duration: 0.06, ease: 'none' }, T_FAIL + 0.4);
+      ft(chip1, { opacity: 1 }, { opacity: 0.5, duration: 0.2, ease: 'power2.out' }, T_SEND);
+      var arrow = $('s5-arrow');
+      ft(arrow, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 1.05);
+      var chip2 = $('s5-chip2');
+      ft(chip2, { opacity: 0, x: 40, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 1.15);
+      ft($('s5-tag'), { opacity: 1 }, { opacity: 1, duration: 0.01, ease: 'none' }, T_CLICKONCE);
+      // pulso no chip em "Click once"
+      ft(arrow, { x: 0 }, { x: 10, duration: 0.1, ease: 'power2.out' }, T_CLICKONCE);
+      ft(arrow, { x: 10 }, { x: 0, duration: 0.22, ease: 'power2.inOut' }, T_CLICKONCE + 0.1);
+      // vira verde
+      ft($('s5-tint'), { opacity: 0 }, { opacity: 1, duration: 0.1, ease: 'none' }, T_SEND);
+      chip2.style.borderColor = '#facc15';
+      ft(chip2, { borderColor: '#facc15' }, { borderColor: '#22c55e', duration: 0.1, ease: 'none' }, T_SEND);
+      ft($('s5-chip2t'), { color: '#eef2f7' }, { color: '#0b0d13', duration: 0.1, ease: 'none' }, T_SEND);
+      ft($('s5-tag'), { color: '#facc15' }, { color: '#0b0d13', duration: 0.1, ease: 'none' }, T_SEND);
+
+      // anel do botao + cursor
+      var btnring = $('s5-btnring');
+      ft(btnring, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.18, ease: 'power3.out' }, 1.95);
+      for (var bp = 0; bp < 1; bp++) {
+        ft(btnring, { scale: 1 }, { scale: 1.07, duration: 0.15, ease: 'power2.out' }, 2.15);
+        ft(btnring, { scale: 1.07 }, { scale: 1, duration: 0.15, ease: 'power2.in' }, 2.3);
+      }
+      ft(btnring, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: 'none' }, T_SEND + 0.05);
+
+      var cur = $('s5-cursor');
+      ft(cur, { opacity: 0, x: 640, y: 760, scale: 1 }, { opacity: 1, x: 640, y: 760, scale: 1, duration: 0.15, ease: 'none' }, 1.5);
+      ft(cur, { x: 640, y: 760 }, { x: 361, y: 979, duration: 0.8, ease: 'power3.inOut' }, 1.5);
+      ft(cur, { scale: 1 }, { scale: 0.8, duration: 0.07, ease: 'power2.in' }, T_SEND - 0.04);
+      ft(cur, { scale: 0.8 }, { scale: 1, duration: 0.14, ease: 'power2.out' }, T_SEND + 0.03);
+      ft(cur, { x: 361, y: 979 }, { x: 420, y: 1030, duration: 0.5, ease: 'power2.out' }, T_SEND + 0.3);
+      ft(cur, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.05);
+
+      // clique
+      var bflash = $('s5-btnflash');
+      ft(bflash, { opacity: 0 }, { opacity: 0.85, duration: 0.05, ease: 'none' }, T_SEND);
+      ft(bflash, { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: 'power2.out' }, T_SEND + 0.05);
+      var cring = $('s5-clickring');
+      ft(cring, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 0.6, duration: 0.01, ease: 'none' }, T_SEND);
+      ft(cring, { opacity: 1, scale: 0.6 }, { opacity: 0, scale: 3.6, duration: 0.5, ease: 'power2.out' }, T_SEND + 0.01);
+      ft($('s5-flashG'), { opacity: 0 }, { opacity: 0.4, duration: 0.05, ease: 'power2.out' }, T_SEND);
+      ft($('s5-flashG'), { opacity: 0.4 }, { opacity: 0, duration: 0.3, ease: 'power2.out' }, T_SEND + 0.05);
+
+      // legenda verde na janela
+      var ban = $('s5-ban');
+      ft(ban, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, T_SEND + 0.05);
+      ft(ban, { x: 0, scale: 1 }, { x: 0, scale: 1.05, duration: 0.1, ease: 'power2.out' }, T_BACK);
+      ft(ban, { x: 0, scale: 1.05 }, { x: 0, scale: 1, duration: 0.2, ease: 'power2.inOut' }, T_BACK + 0.1);
+      ft(ban, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, T_GH);
+
+      // fluxo some no corte
+      var flowEls = [chip1, arrow, chip2];
+      for (var fe = 0; fe < flowEls.length; fe++) {
+        ft(flowEls[fe], { opacity: flowEls[fe] === chip1 ? 0.5 : 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, T_GH);
+      }
+
+      // ================= TRANSICOES: pixel-wipe =================
+      var wipe = $('s5-wipe');
+      var COLS = 13, ROWS = 10, CW = 50, CH = 63;
+      var wr = rng(5151);
+      var CELLS = [];
+      for (var rr = 0; rr < ROWS; rr++) {
+        for (var cc = 0; cc < COLS; cc++) {
+          var cell = document.createElement('i');
+          cell.className = 's5-cell';
+          cell.style.left = (cc * CW) + 'px'; cell.style.top = (rr * CH) + 'px';
+          cell.style.width = CW + 'px'; cell.style.height = CH + 'px';
+          wipe.appendChild(cell);
+          CELLS.push({ el: cell, dl: cc * 0.008 + wr() * 0.022, k: Math.floor(wr() * 4) });
+        }
+      }
+      var PAL1 = ['#22c55e', '#facc15', '#16a34a', '#facc15'];
+      var PAL2 = ['#facc15', '#2dd4bf', '#eab308', '#fbbf24'];
+      function doWipe(tin, tswap, pal) {
+        for (var i = 0; i < CELLS.length; i++) {
+          var c = CELLS[i];
+          c.el.style.background = pal[c.k];
+          ft(c.el, { opacity: 0 }, { opacity: 1, duration: 0.07, ease: 'none' }, tin + c.dl);
+          ft(c.el, { opacity: 1 }, { opacity: 0, duration: 0.07, ease: 'none' }, tswap + c.dl);
+        }
+      }
+      doWipe(3.55, T_GH, PAL1);
+      doWipe(T_MORPH - 0.26, T_MORPH, PAL2);
+
+      // trocas de conteudo atras do wipe
+      var viewF = $('s5-viewF'), viewG = $('s5-viewG'), viewM = $('s5-viewM');
+      ft(viewG, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: 'none' }, T_GH);
+      ft(viewF, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, T_GH);
+      ft(viewM, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: 'none' }, T_MORPH);
+      ft(viewG, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, T_MORPH);
+      // Forja ja nasce visivel; GitHub e morph escondidos
+      gsap.set(viewG, { opacity: 0 });
+      gsap.set(viewM, { opacity: 0 });
+
+      // ================= FASE 2: GITHUB (3.8 - 7.2) =================
+      ft($('s5-panG'), { scale: 1.5, x: -706, y: -560 }, { scale: 1.5, x: -706, y: -1000, duration: 3.4, ease: 'none' }, T_GH);
+
+      var ch1 = $('s5-ch1'), ch2 = $('s5-ch2'), ch3 = $('s5-ch3');
+      var chs = [[ch1, T_PRS - 0.1], [ch2, T_PRS + 0.5], [ch3, T_SQUADS - 0.1]];
+      for (var ci = 0; ci < chs.length; ci++) {
+        ft(chs[ci][0], { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(2.2)' }, chs[ci][1]);
+        ft(chs[ci][0], { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, T_MORPH);
+      }
+      // anel no selo "CI green 4/4"
+      var ciring = $('s5-ciring');
+      ft(ciring, { opacity: 0, scale: 1.3, y: 0 }, { opacity: 1, scale: 1, y: -3, duration: 0.2, ease: 'power3.out' }, T_PRS + 0.5);
+      ft(ciring, { y: -3 }, { y: -130, duration: 1.0, ease: 'none' }, T_PRS + 0.7);
+      ft(ciring, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: 'power2.in' }, T_PRS + 1.45);
+
+      // ================= FASE 3: MORPH (7.2 - 10.91) =================
+      // enquadramento: altura inteira do video (624/1080) para mostrar barra superior e dock dos dois temas
+      var S = 624 / 1080;
+      gsap.set($("s5-panD"), { scale: S, x: -380 * S, y: 0 });
+      gsap.set($("s5-panP"), { scale: S, x: -380 * S, y: 0 });
+
+      // cortina (clip-path somente no wrapper)
+      var curtain = $('s5-curtain');
+      gsap.set(curtain, { clipPath: 'inset(0% 100% 0% 0%)' });
+      var dv = $('s5-div'), knob = $('s5-knob');
+      ft(curtain, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: CURT_FULL - CURT_OPEN, ease: 'power2.inOut' }, CURT_OPEN);
+      ft(curtain, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 50% 0% 0%)', duration: CURT_HALF - CURT_CLOSE, ease: 'power3.inOut' }, CURT_CLOSE);
+      // linha dourada acompanha a borda da cortina
+      ft(dv, { opacity: 0, x: 0 }, { opacity: 1, x: 0, duration: 0.05, ease: 'none' }, CURT_OPEN);
+      ft(dv, { x: 0 }, { x: 644, duration: CURT_FULL - CURT_OPEN, ease: 'power2.inOut' }, CURT_OPEN);
+      ft(dv, { x: 644 }, { x: 322, duration: CURT_HALF - CURT_CLOSE, ease: 'power3.inOut' }, CURT_CLOSE);
+      ft(knob, { opacity: 0, x: 0, scale: 1 }, { opacity: 1, x: 0, scale: 1, duration: 0.05, ease: 'none' }, CURT_OPEN);
+      ft(knob, { x: 0 }, { x: 644, duration: CURT_FULL - CURT_OPEN, ease: 'power2.inOut' }, CURT_OPEN);
+      ft(knob, { x: 644 }, { x: 322, duration: CURT_HALF - CURT_CLOSE, ease: 'power3.inOut' }, CURT_CLOSE);
+      ft(knob, { scale: 1 }, { scale: 1.5, duration: 0.1, ease: 'power2.out' }, CURT_HALF);
+      ft(knob, { scale: 1.5 }, { scale: 1, duration: 0.25, ease: 'back.out(2.4)' }, CURT_HALF + 0.1);
+
+      // fagulhas na linha divisoria ao fechar
+      var spHost = $('s5-sparks');
+      var spr = rng(9090);
+      for (var sp = 0; sp < 10; sp++) {
+        var sdiv = document.createElement('i');
+        sdiv.className = 's5-spark' + (sp % 2 ? ' w' : '');
+        sdiv.style.left = '439px'; sdiv.style.top = (700 + Math.floor(spr() * 150)) + 'px';
+        spHost.appendChild(sdiv);
+        var ang = (sp / 10) * Math.PI * 2 + spr() * 0.4;
+        var dist = 60 + spr() * 70;
+        ft(sdiv, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.01, ease: 'none' }, CURT_HALF);
+        ft(sdiv, { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: Math.round(Math.cos(ang) * dist), y: Math.round(Math.sin(ang) * dist), duration: 0.4, ease: 'power3.out' }, CURT_HALF + 0.01);
+      }
+
+      // chip + rotulos
+      var theme = $('s5-theme');
+      ft(theme, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, T_DARKW - 0.1);
+      var labD = $('s5-labD'), labP = $('s5-labP');
+      ft(labD, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, T_DARKW);
+      ft(labD, { opacity: 1 }, { opacity: 0.3, duration: 0.2, ease: 'power2.out' }, CURT_FULL - 0.15);
+      ft(labD, { opacity: 0.3 }, { opacity: 1, duration: 0.25, ease: 'power2.out' }, CURT_CLOSE);
+      ft(labP, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, T_PARCH);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-05'] = tl;
+    })();
+  </script>
+</template>

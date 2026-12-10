@@ -1,0 +1,363 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+    }
+
+    #root {
+      --s6-acc: #facc15;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0d13;
+      font-family: 'Space Mono', monospace;
+      color: #eef2f7;
+    }
+    #root * { box-sizing: border-box; }
+    .s6-fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s6-content { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+    /* ---------- fundo ---------- */
+    .s6-bg {
+      background:
+        radial-gradient(ellipse 70% 30% at 50% 29%, rgba(250, 204, 21, 0.26), rgba(250, 204, 21, 0) 70%),
+        radial-gradient(ellipse 80% 26% at 50% 66%, rgba(45, 212, 191, 0.14), rgba(45, 212, 191, 0) 70%),
+        linear-gradient(rgba(250, 204, 21, 0.045) 2px, transparent 2px) 0 0 / 54px 54px,
+        linear-gradient(90deg, rgba(250, 204, 21, 0.045) 2px, transparent 2px) 0 0 / 54px 54px,
+        #0b0d13;
+    }
+    .s6-halo { position: absolute; left: 90px; top: 340px; width: 720px; height: 400px; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 224, 120, 0.5), rgba(250, 204, 21, 0) 70%); opacity: 0; }
+    .s6-scan { background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0, rgba(0, 0, 0, 0.18) 2px, transparent 2px, transparent 4px); }
+    .s6-star { position: absolute; opacity: 0; }
+    .s6-burst { position: absolute; width: 14px; height: 14px; background: #facc15; opacity: 0; }
+    .s6-burst.w { background: #fff7c2; }
+    .s6-burst.t { background: #2dd4bf; }
+    .s6-flash { background: #fff7c2; opacity: 0; }
+
+    /* ---------- banner ---------- */
+    .s6-banner { position: absolute; left: 120px; top: 368px; width: 660px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 16px; opacity: 0; }
+    .s6-banner .t { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 32px; color: var(--s6-acc, #facc15); white-space: nowrap; text-shadow: 4px 4px 0 #a16207, 7px 7px 0 #05060a; }
+
+    /* ---------- logo ---------- */
+    .s6-logowrap { position: absolute; left: 140px; top: 444px; width: 620px; height: 180px; opacity: 0; transform-origin: 50% 60%; }
+    .s6-logo { position: absolute; left: 0; top: 0; width: 620px; height: 180px; display: block; }
+    .s6-shine {
+      position: absolute; left: 0; top: 0; width: 620px; height: 180px; overflow: hidden;
+      -webkit-mask-image: url('assets/brand/codecraft-logo.svg'); mask-image: url('assets/brand/codecraft-logo.svg');
+      -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    }
+    .s6-beam {
+      position: absolute; left: -120px; top: -40px; width: 90px; height: 260px; opacity: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 247, 194, 0.95) 45%, rgba(255, 255, 255, 1) 55%, rgba(255, 255, 255, 0));
+    }
+    .s6-beam.b { width: 34px; }
+
+    /* ---------- estatisticas ---------- */
+    .s6-stats { position: absolute; left: 120px; top: 656px; width: 660px; height: 96px; display: flex; gap: 18px; }
+    .s6-stat { width: 208px; height: 96px; background: #11141d; border: 4px solid var(--s6-acc, #facc15); box-shadow: 6px 6px 0 #a16207, 10px 10px 0 #05060a; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+    .s6-stat.b { border-color: #2dd4bf; box-shadow: 6px 6px 0 #0f766e, 10px 10px 0 #05060a; }
+    .s6-num { font-family: 'Press Start 2P', monospace; font-size: 32px; line-height: 36px; color: #eef2f7; white-space: nowrap; }
+    .s6-lbl { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 22px; line-height: 26px; color: #a6b1c7; white-space: nowrap; margin-top: 6px; }
+
+    /* ---------- pill ---------- */
+    .s6-pill { position: absolute; left: 120px; top: 782px; width: 660px; height: 56px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .s6-pill div { height: 56px; padding: 0 22px; display: flex; align-items: center; background: #0b0d13; border: 4px solid var(--s6-acc, #facc15); box-shadow: 6px 6px 0 #05060a; }
+    .s6-pill span { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 28px; line-height: 32px; color: #eef2f7; white-space: nowrap; }
+    .s6-pill span i { font-style: normal; color: var(--s6-acc, #facc15); }
+
+    /* ---------- cartao GitHub ---------- */
+    .s6-gh { position: absolute; left: 120px; top: 866px; width: 660px; height: 84px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .s6-ghbox { position: relative; height: 84px; padding: 0 20px 0 18px; display: flex; align-items: center; gap: 14px; background: #eef2f7; border: 5px solid #0b0d13; box-shadow: 0 0 0 4px var(--s6-acc, #facc15), 10px 10px 0 4px #05060a; }
+    .s6-ghbox span.u { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 26px; line-height: 30px; color: #0b0d13; white-space: nowrap; }
+    .s6-ghring { position: absolute; left: 112px; top: 858px; width: 676px; height: 100px; border: 5px solid #facc15; opacity: 0; }
+
+    /* ---------- CTA ---------- */
+    .s6-cta { position: absolute; left: 120px; top: 982px; width: 660px; height: 92px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .s6-ctabox { width: 660px; height: 92px; padding: 0 20px; display: flex; align-items: center; justify-content: center; gap: 16px; background: var(--s6-acc, #facc15); border: 5px solid #0b0d13; box-shadow: 0 8px 0 #a16207, 0 8px 0 5px #0b0d13; }
+    .s6-ctabox span.c { font-family: 'Press Start 2P', monospace; font-size: 28px; line-height: 34px; color: #0b0d13; text-align: center; text-wrap: balance; }
+    .s6-ctaglow { position: absolute; left: 112px; top: 974px; width: 676px; height: 108px; border: 5px solid #fff7c2; opacity: 0; }
+
+    /* ---------- creditos ---------- */
+    .s6-credits { position: absolute; left: 120px; top: 1187px; width: 660px; height: 48px; text-align: center; font-family: 'Space Mono', monospace; font-size: 18px; line-height: 24px; color: #a6b1c7; text-wrap: balance; opacity: 0; }
+    .s6-credits .cr { display: inline-block; }
+    .s6-rule { position: absolute; left: 270px; top: 1160px; width: 360px; height: 4px; background: #a16207; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene-06" data-width="1080" data-height="1920">
+    <div id="s6-content">
+      <div class="s6-fill s6-bg" data-layout-ignore></div>
+      <div class="s6-halo" id="s6-halo" data-layout-ignore></div>
+      <div id="s6-stars" data-layout-ignore></div>
+      <div class="s6-fill s6-scan" data-layout-ignore></div>
+
+      <div class="s6-banner" id="s6-banner">
+        <span id="s6-starL"></span><span class="t">QUEST COMPLETE</span><span id="s6-starR"></span>
+      </div>
+
+      <div class="s6-logowrap" id="s6-logowrap">
+        <img class="s6-logo" id="s6-logo" src="assets/brand/codecraft-logo.svg" alt="CodeCraft">
+        <div class="s6-shine" data-layout-ignore>
+          <div class="s6-beam" id="s6-beam"></div>
+          <div class="s6-beam b" id="s6-beam2"></div>
+        </div>
+      </div>
+      <div id="s6-burst" data-layout-ignore></div>
+
+      <div class="s6-stats" id="s6-stats">
+        <div class="s6-stat" id="s6-st1"><div class="s6-num" id="s6-n1">0</div><div class="s6-lbl">LOST TABS</div></div>
+        <div class="s6-stat b" id="s6-st2"><div class="s6-num" id="s6-n2">500</div><div class="s6-lbl">GOLD</div></div>
+        <div class="s6-stat" id="s6-st3"><div class="s6-num" id="s6-n3">100%</div><div class="s6-lbl">LOCAL</div></div>
+      </div>
+
+      <div class="s6-pill" id="s6-pill"><div><span><i>OPEN SOURCE</i> · FREE · FOR T3 CODE</span></div></div>
+
+      <div class="s6-ghring" id="s6-ghring" data-layout-ignore></div>
+      <div class="s6-gh" id="s6-gh">
+        <div class="s6-ghbox" id="s6-ghbox"><span id="s6-icGH"></span><span class="u" id="s6-url" data-var-text="githubUrl">github.com/lordaeternus/CodeCraft</span></div>
+      </div>
+
+      <div class="s6-ctaglow" id="s6-ctaglow" data-layout-ignore></div>
+      <div class="s6-cta" id="s6-cta">
+        <div class="s6-ctabox" id="s6-ctabox"><span id="s6-icS1"></span><span class="c" id="s6-ctat" data-var-text="ctaLabel">STAR &amp; TRY DEMO MODE TODAY</span><span id="s6-icS2"></span></div>
+      </div>
+
+      <div class="s6-rule" id="s6-rule" data-layout-ignore></div>
+      <div class="s6-credits" id="s6-credits"><span class="cr">Map Art: Tiny Swords by Pixel Frog ·</span> <span class="cr">Characters: Universal LPC</span></div>
+    </div>
+    <div class="s6-fill s6-flash" id="s6-flash" data-layout-ignore></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // ---------- tempos (s LOCAIS = global - 49.09), lidos de transcript.json ----------
+      var T_CODECRAFT = 0.29; // "CodeCraft"
+      var T_FREE = 1.30;      // "Free"
+      var T_LOCAL = 1.96;     // "local"
+      var T_OSS = 2.67;       // "open source"
+      var T_GITHUB = 3.31;    // "GitHub"
+      var T_DITCH = 4.05;     // "Ready to ditch the tabs?"
+      var T_CREDITS = 5.6;    // creditos so depois da ultima legenda
+      var T_FADE = 10.51;     // fade final p/ emendar no loop
+      var DUR = 10.91;
+
+      function rng(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+      var used = new Map();
+      function ft(el, from, to, at) {
+        var u = used.get(el);
+        if (!u) { u = {}; used.set(el, u); }
+        var imm = true, k;
+        for (k in from) { if (u[k]) { imm = false; } }
+        for (k in from) { u[k] = true; }
+        if (!imm) { to.immediateRender = false; }
+        tl.fromTo(el, from, to, at);
+      }
+      function $(id) { return document.getElementById(id); }
+
+      // ---------- pixel art ----------
+      function pixelSVG(grid, pal) {
+        var w = 0, h = grid.length, out = '', y, x, c;
+        for (y = 0; y < h; y++) { if (grid[y].length > w) { w = grid[y].length; } }
+        for (y = 0; y < h; y++) {
+          for (x = 0; x < grid[y].length; x++) {
+            c = grid[y].charAt(x);
+            if (pal[c]) { out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[c] + '"/>'; }
+          }
+        }
+        return { w: w, h: h, body: out };
+      }
+      function svgOf(grid, pal, px) {
+        var g = pixelSVG(grid, pal);
+        return '<svg viewBox="0 0 ' + g.w + ' ' + g.h + '" width="' + (g.w * px) + '" height="' + (g.h * px) + '" shape-rendering="crispEdges" aria-hidden="true">' + g.body + '</svg>';
+      }
+      var STAR = [
+        '.....#.....',
+        '....###....',
+        '....###....',
+        '###########',
+        '.#########.',
+        '..#######..',
+        '..#######..',
+        '.####.####.',
+        '.###...###.',
+        '.##.....##.'
+      ];
+      var CAT = [
+        '##.......##',
+        '###.....###',
+        '###########',
+        '###.###.###',
+        '###########',
+        '.#########.',
+        '..#######..',
+        '...#####...'
+      ];
+      $('s6-starL').innerHTML = svgOf(STAR, { '#': '#facc15' }, 3);
+      $('s6-starR').innerHTML = svgOf(STAR, { '#': '#facc15' }, 3);
+      $('s6-icGH').innerHTML = svgOf(CAT, { '#': '#0b0d13' }, 5);
+      $('s6-icS1').innerHTML = svgOf(STAR, { '#': '#0b0d13' }, 3);
+      $('s6-icS2').innerHTML = svgOf(STAR, { '#': '#0b0d13' }, 3);
+
+      // ---------- variaveis (opcionais) ----------
+      try {
+        var hf = window.__hyperframes;
+        if (hf && typeof hf.getVariables === 'function') {
+          var vars = hf.getVariables() || {};
+          if (vars.githubUrl) { $('s6-url').textContent = String(vars.githubUrl); }
+          if (vars.ctaLabel) { $('s6-ctat').textContent = String(vars.ctaLabel); }
+          if (vars.accentColor) { document.querySelector('[data-composition-id="scene-06"]').style.setProperty('--s6-acc', String(vars.accentColor)); }
+        }
+      } catch (e) { /* sem variaveis: mantem os padroes do HTML */ }
+
+      // ---------- 12 estrelas/faiscas subindo (deterministicas) ----------
+      var starsHost = $('s6-stars');
+      var rs = rng(60606);
+      var STARCOL = ['#facc15', '#fff7c2', '#2dd4bf', '#facc15'];
+      for (var i = 0; i < 12; i++) {
+        var el = document.createElement('i');
+        el.className = 's6-star';
+        var sz = 8 + Math.floor(rs() * 3) * 4;
+        el.style.width = sz + 'px'; el.style.height = sz + 'px';
+        el.style.background = STARCOL[i % 4];
+        el.style.left = (30 + Math.floor(rs() * 1000)) + 'px';
+        el.style.top = (1000 + Math.floor(rs() * 900)) + 'px';
+        starsHost.appendChild(el);
+        var rise = 700 + rs() * 600;
+        var delay = rs() * 1.6;
+        var amax = 0.45 + rs() * 0.45;
+        ft(el, { y: 0, opacity: 0 }, { y: -rise * 0.18, opacity: amax, duration: 0.6, ease: 'power1.out' }, delay);
+        ft(el, { y: -rise * 0.18, opacity: amax }, { y: -rise, opacity: 0, duration: DUR - delay - 0.6, ease: 'none' }, delay + 0.6);
+      }
+
+      // ---------- flash de entrada ----------
+      var flash = $('s6-flash');
+      ft(flash, { opacity: 0.85 }, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0);
+
+      // ---------- banner ----------
+      var banner = $('s6-banner');
+      ft(banner, { opacity: 0, y: -40, scale: 1.2 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 0.05);
+      // brilho pulsando nas estrelas do banner (batida de 132 BPM ~ 0.4545 s)
+      var sL = $('s6-starL'), sR = $('s6-starR');
+      for (var bp = 0; bp < 8; bp++) {
+        var tb = 0.5 + bp * 0.909;
+        ft(sL, { scale: 1, rotation: 0 }, { scale: 1.3, rotation: 0, duration: 0.12, ease: 'power2.out' }, tb);
+        ft(sL, { scale: 1.3 }, { scale: 1, duration: 0.3, ease: 'power2.inOut' }, tb + 0.12);
+        ft(sR, { scale: 1, rotation: 0 }, { scale: 1.3, rotation: 0, duration: 0.12, ease: 'power2.out' }, tb);
+        ft(sR, { scale: 1.3 }, { scale: 1, duration: 0.3, ease: 'power2.inOut' }, tb + 0.12);
+      }
+
+      // ---------- logo: salto elastico + espada ----------
+      var halo = $('s6-halo');
+      ft(halo, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, T_CODECRAFT);
+      ft(halo, { opacity: 1 }, { opacity: 0.75, duration: 1.0, ease: 'sine.inOut' }, 1.5);
+      for (var hp = 0; hp < 4; hp++) {
+        var th = 2.5 + hp * 1.9;
+        ft(halo, { opacity: 0.75 }, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, th);
+        ft(halo, { opacity: 1 }, { opacity: 0.75, duration: 0.45, ease: 'sine.inOut' }, th + 0.95);
+      }
+      var logo = $('s6-logowrap');
+      ft(logo, { opacity: 0, scale: 0.15, y: 90, rotation: -6 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.7, ease: 'back.out(1.4)' }, T_CODECRAFT);
+      // flutuacao suave (explicita, sem repeat infinito)
+      for (var fl = 0; fl < 5; fl++) {
+        var tf = 1.2 + fl * 1.9;
+        ft(logo, { y: 0 }, { y: -7, duration: 0.95, ease: 'sine.inOut' }, tf);
+        ft(logo, { y: -7 }, { y: 0, duration: 0.95, ease: 'sine.inOut' }, tf + 0.95);
+      }
+      // feixe diagonal atravessando o logo (duas passagens)
+      var beam = $('s6-beam'), beam2 = $('s6-beam2');
+      var passes = [0.95, 5.9];
+      for (var ps = 0; ps < passes.length; ps++) {
+        var tp = passes[ps];
+        ft(beam, { x: 0, opacity: 0, skewX: -24 }, { x: 0, opacity: 1, skewX: -24, duration: 0.01, ease: 'none' }, tp);
+        ft(beam, { x: 0, opacity: 1 }, { x: 860, opacity: 1, duration: 0.7, ease: 'power2.inOut' }, tp);
+        ft(beam, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, tp + 0.7);
+        ft(beam2, { x: 0, opacity: 0, skewX: -24 }, { x: 0, opacity: 1, skewX: -24, duration: 0.01, ease: 'none' }, tp + 0.08);
+        ft(beam2, { x: 0, opacity: 1 }, { x: 830, opacity: 1, duration: 0.7, ease: 'power2.inOut' }, tp + 0.08);
+        ft(beam2, { opacity: 1 }, { opacity: 0, duration: 0.01, ease: 'none' }, tp + 0.78);
+      }
+
+      // 12 faiscas radiais no salto do logo
+      var bHost = $('s6-burst');
+      var rb = rng(31337);
+      for (var bi = 0; bi < 12; bi++) {
+        var bd = document.createElement('i');
+        bd.className = 's6-burst' + (bi % 3 === 0 ? ' w' : (bi % 3 === 1 ? '' : ' t'));
+        var bsz = 10 + Math.floor(rb() * 3) * 4;
+        bd.style.width = bsz + 'px'; bd.style.height = bsz + 'px';
+        bd.style.left = (450 - bsz / 2) + 'px'; bd.style.top = (534 - bsz / 2) + 'px';
+        bHost.appendChild(bd);
+        var ang = (bi / 12) * Math.PI * 2 + rb() * 0.25;
+        var dist = 250 + rb() * 150;
+        var tbst = T_CODECRAFT + 0.28;
+        ft(bd, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.01, ease: 'none' }, tbst);
+        ft(bd, { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: Math.round(Math.cos(ang) * dist * 1.0), y: Math.round(Math.sin(ang) * dist * 0.55), duration: 0.8, ease: 'power3.out' }, tbst + 0.01);
+      }
+
+      // ---------- estatisticas em cascata ----------
+      var stats = [['s6-st1', 's6-n1', 0.95, 12, 0, '', ''], ['s6-st2', 's6-n2', T_FREE, 0, 500, '', ''], ['s6-st3', 's6-n3', T_LOCAL, 0, 100, '', '%']];
+      function bindCount(numEl, a, b, suffix, at, dur) {
+        var o = { v: a };
+        numEl.textContent = Math.round(a) + suffix;
+        tl.fromTo(o, { v: a }, {
+          v: b, duration: dur, ease: 'power2.out', immediateRender: false,
+          onUpdate: function () { numEl.textContent = Math.round(o.v) + suffix; }
+        }, at);
+      }
+      for (var st = 0; st < stats.length; st++) {
+        var s = stats[st];
+        var card = $(s[0]);
+        ft(card, { opacity: 0, y: 50, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2)' }, s[2]);
+        bindCount($(s[1]), s[3], s[4], s[6], s[2] + 0.05, 0.7);
+      }
+
+      // ---------- pill ----------
+      var pill = $('s6-pill');
+      ft(pill, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, T_OSS - 0.12);
+      ft(pill, { scale: 1 }, { scale: 1.06, duration: 0.1, ease: 'power2.out' }, T_OSS);
+      ft(pill, { scale: 1.06 }, { scale: 1, duration: 0.25, ease: 'power2.inOut' }, T_OSS + 0.1);
+
+      // ---------- cartao GitHub ----------
+      var gh = $('s6-gh'), ghring = $('s6-ghring');
+      ft(gh, { opacity: 0, y: 50, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2)' }, T_GITHUB - 0.12);
+      ft(gh, { scale: 1 }, { scale: 1.07, duration: 0.12, ease: 'power2.out' }, T_GITHUB + 0.1);
+      ft(gh, { scale: 1.07 }, { scale: 1, duration: 0.35, ease: 'back.out(2.4)' }, T_GITHUB + 0.22);
+      ft(ghring, { opacity: 0, scale: 1 }, { opacity: 1, scale: 1, duration: 0.01, ease: 'none' }, T_GITHUB + 0.1);
+      ft(ghring, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.12, duration: 0.6, ease: 'power2.out' }, T_GITHUB + 0.11);
+
+      // ---------- CTA ----------
+      var cta = $('s6-cta'), ctaglow = $('s6-ctaglow');
+      ft(cta, { opacity: 0, y: 60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'back.out(2)' }, T_DITCH - 0.1);
+      ft(ctaglow, { opacity: 0, scale: 1 }, { opacity: 1, scale: 1, duration: 0.01, ease: 'none' }, T_DITCH + 0.1);
+      ft(ctaglow, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.12, duration: 0.6, ease: 'power2.out' }, T_DITCH + 0.11);
+      // pulso a cada 2 batidas (0.909 s)
+      for (var cp = 0; cp < 6; cp++) {
+        var tc = 4.7 + cp * 0.909;
+        ft(cta, { scale: 1 }, { scale: 1.045, duration: 0.14, ease: 'power2.out' }, tc);
+        ft(cta, { scale: 1.045 }, { scale: 1, duration: 0.3, ease: 'power2.inOut' }, tc + 0.14);
+        ft(ctaglow, { opacity: 0, scale: 1 }, { opacity: 0.9, scale: 1, duration: 0.01, ease: 'none' }, tc);
+        ft(ctaglow, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.1, duration: 0.45, ease: 'power2.out' }, tc + 0.01);
+      }
+
+      // ---------- creditos ----------
+      ft($('s6-credits'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, T_CREDITS);
+      ft($('s6-rule'), { opacity: 0, scale: 0.2 }, { opacity: 0.8, scale: 1, duration: 0.4, ease: 'power2.out' }, T_CREDITS);
+
+      // ---------- fade final para emendar no loop (fundo #0b0d13 do frame 0) ----------
+      ft($('s6-content'), { opacity: 1 }, { opacity: 0, duration: DUR - T_FADE, ease: 'power1.in' }, T_FADE);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-06'] = tl;
+    })();
+  </script>
+</template>
