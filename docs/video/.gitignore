@@ -9,3 +9,4 @@ assets/audio/
 .debug/
 __pycache__/
 *.pyc
+.hyperframes/

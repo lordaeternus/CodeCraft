@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-composition-variables="[{&quot;id&quot;:&quot;githubUrl&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;GitHub URL&quot;,&quot;default&quot;:&quot;github.com/lordaeternus/CodeCraft&quot;},{&quot;id&quot;:&quot;ctaLabel&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Final CTA&quot;,&quot;default&quot;:&quot;STAR &amp; TRY DEMO MODE TODAY&quot;},{&quot;id&quot;:&quot;accentColor&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;Accent Gold&quot;,&quot;default&quot;:&quot;#facc15&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>CodeCraft Social 9x16</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0d13; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30" style="position:relative;width:1080px;height:1920px;overflow:hidden;">
+    <div id="bg" style="position:absolute;inset:0;background:#0b0d13;" data-layout-ignore></div>
+
+    <!-- Track 1: 6 cenas back-to-back -->
+    <div id="scene-01" data-composition-id="scene-01" data-composition-src="compositions/scene-01-chaos.html" data-start="0" data-duration="3.64" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;"></div>
+    <div id="scene-02" data-composition-id="scene-02" data-composition-src="compositions/scene-02-kingdom.html" data-start="3.64" data-duration="10.91" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;"></div>
+    <div id="scene-03" data-composition-id="scene-03" data-composition-src="compositions/scene-03-command.html" data-start="14.55" data-duration="10.9" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;"></div>
+    <div id="scene-04" data-composition-id="scene-04" data-composition-src="compositions/scene-04-arena.html" data-start="25.45" data-duration="12.73" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;"></div>
+    <div id="scene-05" data-composition-id="scene-05" data-composition-src="compositions/scene-05-forge.html" data-start="38.18" data-duration="10.91" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;"></div>
+    <div id="scene-06" data-composition-id="scene-06" data-composition-src="compositions/scene-06-victory.html" data-start="49.09" data-duration="10.91" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;"></div>
+
+    <!-- Track 2: HUD RPG -->
+    <div id="hud-overlay" data-composition-id="hud-overlay" data-composition-src="compositions/hud-overlay.html" data-start="3.64" data-duration="50.36" data-track-index="2" data-track-kind="graphics" style="position:absolute;inset:0;z-index:30;"></div>
+
+    <!-- Track 3: legendas karaoke -->
+    <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="58" data-track-index="3" data-track-kind="captions" style="position:absolute;inset:0;z-index:40;"></div>
+
+    <!-- Buses de audio -->
+    <hf-audio-group id="voiceover" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;vhp&quot;,&quot;params&quot;:{&quot;frequency&quot;:85}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;vpres&quot;,&quot;params&quot;:{&quot;frequency&quot;:3000,&quot;gain&quot;:2.5,&quot;q&quot;:1.1}},{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;vlim&quot;,&quot;params&quot;:{&quot;limit&quot;:-1}}]}"></hf-audio-group>
+    <hf-audio-group id="music" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;mcarve&quot;,&quot;params&quot;:{&quot;frequency&quot;:2800,&quot;gain&quot;:-3.5,&quot;q&quot;:1.2}},{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;mlim&quot;,&quot;params&quot;:{&quot;limit&quot;:-1}}]}"></hf-audio-group>
+    <hf-audio-group id="sfx" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;slim&quot;,&quot;params&quot;:{&quot;limit&quot;:-1}}]}"></hf-audio-group>
+
+    <audio id="audio-vo" src="assets/audio/voiceover.wav" data-audio-group="voiceover" data-start="0" data-duration="60" data-volume="1.0" data-track-index="4"></audio>
+    <audio id="audio-bgm" src="assets/audio/music_8bit.wav" data-audio-group="music" data-start="0" data-duration="60" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.78},{&quot;t&quot;:0.17,&quot;v&quot;:0.78},{&quot;t&quot;:0.32,&quot;v&quot;:0.24},{&quot;t&quot;:3.45,&quot;v&quot;:0.24},{&quot;t&quot;:3.553,&quot;v&quot;:0.438},{&quot;t&quot;:3.656,&quot;v&quot;:0.438},{&quot;t&quot;:3.806,&quot;v&quot;:0.24},{&quot;t&quot;:14.069,&quot;v&quot;:0.24},{&quot;t&quot;:14.319,&quot;v&quot;:0.72},{&quot;t&quot;:14.72,&quot;v&quot;:0.72},{&quot;t&quot;:14.87,&quot;v&quot;:0.24},{&quot;t&quot;:24.081,&quot;v&quot;:0.24},{&quot;t&quot;:24.331,&quot;v&quot;:0.72},{&quot;t&quot;:25.62,&quot;v&quot;:0.72},{&quot;t&quot;:25.77,&quot;v&quot;:0.24},{&quot;t&quot;:37.999,&quot;v&quot;:0.24},{&quot;t&quot;:38.175,&quot;v&quot;:0.577},{&quot;t&quot;:38.35,&quot;v&quot;:0.577},{&quot;t&quot;:38.5,&quot;v&quot;:0.24},{&quot;t&quot;:47.665,&quot;v&quot;:0.24},{&quot;t&quot;:47.915,&quot;v&quot;:0.72},{&quot;t&quot;:49.26,&quot;v&quot;:0.72},{&quot;t&quot;:49.41,&quot;v&quot;:0.24},{&quot;t&quot;:54.397,&quot;v&quot;:0.24},{&quot;t&quot;:54.747,&quot;v&quot;:0.78},{&quot;t&quot;:59.2,&quot;v&quot;:0.78},{&quot;t&quot;:60,&quot;v&quot;:0}]}]}" data-fade-out="0.8" data-track-index="5"></audio>
+
+    <!-- SFX: 1 frame (0.033 s) depois do impacto visual -->
+    <audio id="sfx-shatter" src="assets/audio/sfx_glitch_shatter.wav" data-audio-group="sfx" data-start="2.76" data-duration="0.55" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-coin-1" src="assets/audio/sfx_coin.wav" data-audio-group="sfx" data-start="13.05" data-duration="0.32" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-alert" src="assets/audio/sfx_alert.wav" data-audio-group="sfx" data-start="15.97" data-duration="0.38" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-whoosh-1" src="assets/audio/sfx_whoosh_1.wav" data-audio-group="sfx" data-start="19.78" data-duration="0.28" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-vs" src="assets/audio/sfx_vs_slam.wav" data-audio-group="sfx" data-start="25.83" data-duration="0.6" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-coin-2" src="assets/audio/sfx_coin.wav" data-audio-group="sfx" data-start="36.29" data-duration="0.32" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-fail" src="assets/audio/sfx_fail.wav" data-audio-group="sfx" data-start="38.5" data-duration="0.45" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-whoosh-2" src="assets/audio/sfx_whoosh_2.wav" data-audio-group="sfx" data-start="45.4" data-duration="0.28" data-volume="0.65" data-track-index="6"></audio>
+    <audio id="sfx-victory" src="assets/audio/sfx_victory_fanfare.wav" data-audio-group="sfx" data-start="49.15" data-duration="1.6" data-volume="0.65" data-track-index="6"></audio>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>
