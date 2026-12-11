@@ -112,4 +112,4 @@ Com `npm run dev`, a interface abre em `http://127.0.0.1:5173`. Use dados de dem
 - **Personagens:** [Universal LPC Spritesheet Character Generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator). Veja os [autores e as licenças por camada](public/assets/races/CREDITS.md).
 - **Ofícios e marca:** [acessórios dos heróis](public/assets/hero-props/CREDITS.md) e [créditos do logotipo](public/assets/brand/CREDITS.md).
 
-Os créditos acima não concedem uma licença para o código do CodeCraft. Este repositório ainda não tem uma licença de software declarada.
+O código do CodeCraft é distribuído sob a [Licença MIT](LICENSE). A arte creditada acima mantém as próprias licenças e não é coberta pela Licença MIT.

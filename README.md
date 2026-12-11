@@ -112,4 +112,4 @@ With `npm run dev`, open the UI at `http://127.0.0.1:5173`. When reporting an is
 - **Characters:** [Universal LPC Spritesheet Character Generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator). See the [authors and licenses for each layer](public/assets/races/CREDITS.md).
 - **Props and branding:** [hero prop credits](public/assets/hero-props/CREDITS.md) and [logo credits](public/assets/brand/CREDITS.md).
 
-The asset credits above don't grant a license for the CodeCraft source code. This repository does not yet declare a software license.
+The CodeCraft source code is released under the [MIT License](LICENSE). The art credited above keeps its own licenses and is not covered by the MIT License.
